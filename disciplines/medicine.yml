@@ -1,0 +1,337 @@
+discipline:
+  slug: medicine
+  name: 医学
+  name_en: Medicine
+  blurb: 临床医学各主要专科规模最大、最具影响力的年会与学术大会。
+  subs:
+    ONC: 肿瘤
+    HEM: 血液
+    CARD: 心血管
+    ENDO: 内分泌与代谢
+    RESP: 呼吸
+    GI: 消化
+
+series:
+  # ---------------------------------------------------------------- ONC
+  - title: ASCO Annual Meeting
+    description: American Society of Clinical Oncology Annual Meeting
+    title_zh: 美国临床肿瘤学会年会
+    sub: ONC
+    tier: 1
+    society: American Society of Clinical Oncology
+    link: https://www.asco.org/annual-meeting
+    confs:
+      - year: 2026
+        id: asco-2026
+        link: https://www.asco.org/annual-meeting
+        date: May 29-June 2, 2026
+        place: McCormick Place, Chicago, Illinois, USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2026-01-27 23:59:59'
+            comment: Abstract submission
+        source: https://www.asco.org/about-asco/press-center/news-releases/new-research-highlights-lifestyle-treatment-strategies-2026-annual-meeting
+      - year: 2027
+        id: asco-2027
+        link: https://www.asco.org/annual-meeting
+        date: June 4-8, 2027
+        place: McCormick Place, Chicago, Illinois, USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2027-01-26 23:59:59'
+            comment: Abstract submission
+        source: https://www.asco.org/meetings-education/meetings/abstract-submissions
+
+  - title: ESMO Congress
+    description: European Society for Medical Oncology Congress
+    title_zh: 欧洲肿瘤内科学会年会
+    sub: ONC
+    tier: 1
+    society: European Society for Medical Oncology
+    link: https://www.esmo.org/meeting-calendar
+    confs:
+      - year: 2026
+        id: esmo-2026
+        link: https://www.esmo.org/meeting-calendar/esmo-congress-2026
+        date: October 23-27, 2026
+        place: IFEMA Madrid, Madrid, Spain
+        source: https://www.esmo.org/meeting-calendar/esmo-congress-2026
+      - year: 2027
+        id: esmo-2027
+        link: https://www.esmo.org/meeting-calendar/esmo-congress-2027
+        date: September 17-21, 2027
+        place: Fira Barcelona Gran Via, Barcelona, Spain
+        source: https://www.firabarcelona.com/sector-sal%C3%B3/salut-i-benestar/
+
+  - title: AACR Annual Meeting
+    description: American Association for Cancer Research Annual Meeting
+    title_zh: 美国癌症研究协会年会
+    sub: ONC
+    tier: 1
+    society: American Association for Cancer Research
+    link: https://www.aacr.org/
+    confs:
+      - year: 2026
+        id: aacr-2026
+        link: https://www.aacr.org/meeting/aacr-annual-meeting-2026/
+        date: April 17-22, 2026
+        place: San Diego Convention Center, San Diego, California, USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2025-11-18 23:59:59'
+            comment: Regular abstracts
+        source: https://www.aacr.org/meeting/aacr-annual-meeting-2026/
+      - year: 2027
+        id: aacr-2027
+        link: https://www.aacr.org/meeting/aacr-annual-meeting-2027/
+        date: April 2-7, 2027
+        place: Orange County Convention Center, Orlando, Florida, USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2026-11-10 23:59:59'
+            comment: Regular abstracts
+        source: https://www.aacr.org/meeting/aacr-annual-meeting-2027/key-dates/
+
+  # ---------------------------------------------------------------- HEM
+  - title: ASH Annual Meeting
+    description: American Society of Hematology Annual Meeting and Exposition
+    title_zh: 美国血液学会年会
+    sub: HEM
+    tier: 1
+    society: American Society of Hematology
+    link: https://www.hematology.org/meetings/annual-meeting
+    confs:
+      - year: 2026
+        id: ash-2026
+        link: https://www.hematology.org/meetings/annual-meeting
+        date: December 12-15, 2026
+        place: Ernest N. Morial Convention Center, New Orleans, Louisiana, USA
+        timezone: America/Los_Angeles
+        timeline:
+          - abstract_deadline: '2026-08-04 23:59:59'
+            comment: Abstract submission
+        source: https://www.hematology.org/meetings/annual-meeting/abstracts/call-for-abstracts
+      - year: 2027
+        id: ash-2027
+        link: https://www.hematology.org/meetings/annual-meeting
+        date: TBD
+        place: TBD
+        source: https://www.hematology.org/career-advancement/awards-and-training-programs/career-enhancement-and-training/clinical-research-training-institute
+
+  # ---------------------------------------------------------------- CARD
+  - title: AHA Scientific Sessions
+    description: American Heart Association Scientific Sessions
+    title_zh: 美国心脏协会科学年会
+    sub: CARD
+    tier: 1
+    society: American Heart Association
+    link: https://professional.heart.org/en/meetings/scientific-sessions
+    confs:
+      - year: 2026
+        id: aha-2026
+        link: https://professional.heart.org/en/meetings/scientific-sessions
+        date: November 6-9, 2026
+        place: McCormick Place, Chicago, Illinois, USA
+        timezone: America/Chicago
+        timeline:
+          - abstract_deadline: '2026-06-08 18:00:00'
+            comment: Abstract submission (extended deadline)
+        source: https://professional.heart.org/en/-/media/PHD-Files/Meetings/Scientific-Sessions/2026/Abstract-docs/AHA26-General-Abstract-Submission-Guidelines-2026.pdf
+      - year: 2027
+        id: aha-2027
+        link: https://professional.heart.org/en/meetings/scientific-sessions
+        date: November 5-8, 2027
+        place: Thomas M. Menino Convention & Exhibition Center, Boston, Massachusetts, USA
+        source: https://professional.heart.org/en/meetings
+
+  - title: ESC Congress
+    description: European Society of Cardiology Congress
+    title_zh: 欧洲心脏病学会年会
+    sub: CARD
+    tier: 1
+    society: European Society of Cardiology
+    link: https://www.escardio.org/events/congresses/esc-congress/
+    confs:
+      - year: 2026
+        id: esc-2026
+        link: https://www.escardio.org/events/congresses/past-congresses/esc-congress-2026/
+        date: August 28-31, 2026
+        place: Messe München, Munich, Germany
+        timezone: Europe/Paris
+        timeline:
+          - abstract_deadline: '2026-03-01 12:00:00'
+            comment: Abstract submission
+        source: https://www.escardio.org/events/congresses/esc-congress/call-for-science/abstracts/rules/
+      - year: 2027
+        id: esc-2027
+        link: https://www.escardio.org/events/congresses/esc-congress/
+        date: August 27-30, 2027
+        place: Milan, Italy
+        timezone: Europe/Paris
+        timeline:
+          - abstract_deadline: '2027-03-01 23:59:59'
+            comment: Abstract submission (date announced, closing time not yet published)
+        source: https://www.escardio.org/events/congresses/esc-congress/
+      - year: 2028
+        id: esc-2028
+        link: https://www.escardio.org/events/congresses/esc-congress/future-destinations/
+        date: August 25-28, 2028
+        place: Paris, France
+        source: https://www.escardio.org/events/congresses/esc-congress/future-destinations/
+
+  # ---------------------------------------------------------------- ENDO
+  - title: ADA Scientific Sessions
+    description: American Diabetes Association Scientific Sessions
+    title_zh: 美国糖尿病协会科学年会
+    sub: ENDO
+    tier: 1
+    society: American Diabetes Association
+    link: https://professional.diabetes.org/scientific-sessions
+    confs:
+      - year: 2026
+        id: ada-2026
+        link: https://professional.diabetes.org/scientific-sessions
+        date: June 5-8, 2026
+        place: Ernest N. Morial Convention Center, New Orleans, Louisiana, USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2026-01-05 17:00:00'
+            comment: Abstract submission
+        source: https://professional.diabetes.org/sites/dpro/files/2025-09/2026-Abstract-Submission-Guidelines-09-25.pdf
+      - year: 2027
+        id: ada-2027
+        link: https://professional.diabetes.org/scientific-sessions
+        date: June 18-21, 2027
+        place: Washington, D.C., USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2027-01-05 17:00:00'
+            comment: Abstract submission
+        source: https://professional.diabetes.org/sites/dpro/files/2026-09/2027-Abstract-Submission-Guidelines.pdf
+
+  - title: EASD Annual Meeting
+    description: Annual Meeting of the European Association for the Study of Diabetes
+    title_zh: 欧洲糖尿病研究协会年会
+    sub: ENDO
+    tier: 1
+    society: European Association for the Study of Diabetes
+    link: https://www.easd.org/annual-meeting/
+    confs:
+      - year: 2026
+        id: easd-2026
+        link: https://www.easd.org/annual-meeting/easd-2026/
+        date: September 28-October 2, 2026
+        place: Allianz MiCo, Milan, Italy
+        timezone: Europe/Berlin
+        timeline:
+          - abstract_deadline: '2026-04-01 18:00:00'
+            comment: General abstract submission
+        source: https://www.easd.org/annual-meeting/easd-2026/scientific-submissions/
+      - year: 2027
+        id: easd-2027
+        link: https://www.easd.org/annual-meeting/easd-2027/
+        date: September 20-24, 2027
+        place: HUNGEXPO Budapest Congress and Exhibition Centre, Budapest, Hungary
+        source: https://www.easd.org/annual-meeting/easd-2027/
+
+  # ---------------------------------------------------------------- RESP
+  - title: ERS Congress
+    description: European Respiratory Society International Congress
+    title_zh: 欧洲呼吸学会年会
+    sub: RESP
+    tier: 1
+    society: European Respiratory Society
+    link: https://www.ersnet.org/congress-and-events/congress/
+    confs:
+      - year: 2026
+        id: ers-2026
+        link: https://www.ersnet.org/congress-and-events/congress/
+        date: September 5-9, 2026
+        place: Fira Gran Via, Barcelona, Spain
+        timezone: Europe/Zurich
+        timeline:
+          - abstract_deadline: '2026-02-12 23:59:59'
+            comment: Abstract and clinical case submission
+        source: https://www.ersnet.org/news-and-features/news/registration-opens-for-ers-congress-2026-barcelona/
+      - year: 2027
+        id: ers-2027
+        link: https://www.ersnet.org/congress-and-events/congress/
+        date: September 11-14, 2027
+        place: Allianz MiCo, Milan, Italy
+        timezone: Europe/Zurich
+        timeline:
+          - abstract_deadline: '2027-02-04 23:59:59'
+            comment: Abstract and clinical case submission
+        source: https://www.ersnet.org/congress-and-events/congress/abstract-and-clinical-case-submission/
+
+  - title: ATS International Conference
+    description: American Thoracic Society International Conference
+    title_zh: 美国胸科学会国际会议
+    sub: RESP
+    tier: 1
+    society: American Thoracic Society
+    link: https://site.thoracic.org/events/ats-international-conference
+    confs:
+      - year: 2026
+        id: ats-2026
+        link: https://site.thoracic.org/events/ats-2026-international-conference
+        date: May 15-20, 2026
+        place: Orange County Convention Center, Orlando, Florida, USA
+        source: https://site.thoracic.org/events/ats-2026-international-conference
+      - year: 2027
+        id: ats-2027
+        link: https://site.thoracic.org/events/ats-international-conference
+        date: May 14-19, 2027
+        place: New Orleans, Louisiana, USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2026-11-04 17:00:00'
+            comment: Scientific abstracts and case reports
+        source: https://site.thoracic.org/conference/program/call-for-scientific-abstracts-and-case-reports
+
+  # ---------------------------------------------------------------- GI
+  - title: DDW
+    description: Digestive Disease Week
+    title_zh: 美国消化疾病周
+    sub: GI
+    tier: 1
+    society: AASLD, AGA, ASGE and SSAT
+    link: https://ddw.org/
+    confs:
+      - year: 2026
+        id: ddw-2026
+        link: https://ddw.org/
+        date: May 2-5, 2026
+        place: McCormick Place, Chicago, Illinois, USA
+        source: https://news.ddw.org/news/mark-your-calendar-dates-for-ddw-2026-you-need-to-know/
+      - year: 2027
+        id: ddw-2027
+        link: https://ddw.org/
+        date: May 15-18, 2027
+        place: Washington, D.C., USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2026-12-02 21:00:00'
+            comment: General abstract submission
+        source: https://news.ddw.org/news/save-the-date-for-ddw-2027/
+
+  - title: UEG Week
+    description: United European Gastroenterology Week
+    title_zh: 欧洲消化病周
+    sub: GI
+    tier: 2
+    society: United European Gastroenterology
+    link: https://ueg.eu/week
+    confs:
+      - year: 2026
+        id: ueg-2026
+        link: https://ueg.eu/week
+        date: October 17-20, 2026
+        place: Barcelona, Spain
+        source: https://ueg.eu/week/programme/hands-on
+      - year: 2027
+        id: ueg-2027
+        link: https://ueg.eu/week
+        date: October 16-19, 2027
+        place: Bella Center, Copenhagen, Denmark
+        source: https://ueg.eu/week

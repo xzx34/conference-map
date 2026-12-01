@@ -1,0 +1,238 @@
+discipline:
+  slug: engineering
+  name: 工程技术
+  name_en: Engineering
+  blurb: 集成电路、光通信、微波、电力与控制等非计算机工程领域最具影响力的年会。
+  subs:
+    IC: 集成电路与器件
+    PHOT: 光电、微波与通信
+    EE: 电力与电气
+    CTRL: 控制
+
+series:
+  # ---------------------------------------------------------------- IC
+  - title: ISSCC
+    description: IEEE International Solid-State Circuits Conference
+    title_zh: 国际固态电路会议
+    sub: IC
+    tier: 1
+    society: IEEE Solid-State Circuits Society
+    link: https://www.isscc.org/
+    confs:
+      - year: 2026
+        id: isscc-2026
+        link: https://www.isscc.org/
+        date: February 15-19, 2026
+        place: San Francisco Marriott Marquis, San Francisco, California, USA
+        source: https://www.isscc.org/s/isscc2026call_for_papers_final.pdf
+      - year: 2027
+        id: isscc-2027
+        link: https://www.isscc.org/
+        date: February 14-18, 2027
+        place: San Francisco Marriott Marquis, San Francisco, California, USA
+        timezone: America/New_York
+        timeline:
+          - deadline: '2026-09-09 15:00:00'
+            comment: Paper submission (3:00 PM EDT)
+        source: https://www.isscc.org/call-for-papers-overview-26
+
+  - title: IEDM
+    description: IEEE International Electron Devices Meeting
+    title_zh: 国际电子器件会议
+    sub: IC
+    tier: 1
+    society: IEEE Electron Devices Society
+    link: https://ieee-iedm.org/
+    confs:
+      - year: 2026
+        id: iedm-2026
+        link: https://ieee-iedm.org/
+        date: December 12-16, 2026
+        place: Hilton San Francisco Union Square, San Francisco, California, USA
+        timezone: America/Los_Angeles
+        timeline:
+          - deadline: '2026-07-19 23:59:59'
+            comment: Paper submission (extended from July 16, per ieee-iedm.org/submission-details)
+        source: https://ieee-iedm.org/wp-content/uploads/2026/07/IEDM-2026-Call-for-Papers-FINAL.pdf
+      - year: 2027
+        id: iedm-2027
+        link: https://ieee-iedm.org/about/future-conferences/
+        date: December 4-8, 2027
+        place: Hilton San Francisco Union Square, San Francisco, California, USA
+        source: https://ieee-iedm.org/about/future-conferences/
+      - year: 2028
+        id: iedm-2028
+        link: https://ieee-iedm.org/about/future-conferences/
+        date: December 2-6, 2028
+        place: Hilton San Francisco Union Square, San Francisco, California, USA
+        source: https://ieee-iedm.org/about/future-conferences/
+
+  - title: VLSI Symposium
+    description: Symposium on VLSI Technology and Circuits
+    title_zh: VLSI 技术与电路研讨会
+    sub: IC
+    tier: 2
+    society: IEEE and Japan Society of Applied Physics (JSAP)
+    link: https://www.vlsisymposium.org/
+    confs:
+      - year: 2026
+        id: vlsi-symposium-2026
+        link: https://www.vlsisymposium.org/about
+        date: June 14-18, 2026
+        place: Hilton Hawaiian Village, Honolulu, Hawaii, USA
+        source: https://www.vlsisymposium.org/about
+      - year: 2027
+        id: vlsi-symposium-2027
+        link: https://www.vlsisymposium.org/
+        date: June 20-24, 2027
+        place: Rihga Royal Hotel Kyoto, Kyoto, Japan
+        timezone: Asia/Tokyo
+        timeline:
+          - deadline: '2027-01-25 23:59:59'
+            comment: Paper submission
+        source: https://www.vlsisymposium.org/assets/pdf/VLSI2027_1stCFP.pdf
+      - year: 2028
+        id: vlsi-symposium-2028
+        link: https://www.vlsisymposium.org/future-symposia/
+        date: June 11-15, 2028
+        place: Hilton Hawaiian Village, Honolulu, Hawaii, USA
+        source: https://www.vlsisymposium.org/future-symposia/
+
+  # ---------------------------------------------------------------- PHOT
+  - title: OFC
+    description: Optical Fiber Communication Conference and Exhibition
+    title_zh: 光纤通信会议
+    sub: PHOT
+    tier: 1
+    society: Optica, IEEE Communications Society and IEEE Photonics Society
+    link: https://www.ofcconference.org/
+    confs:
+      - year: 2026
+        id: ofc-2026
+        link: https://www.ofcconference.org/
+        date: March 15-19, 2026
+        place: Los Angeles Convention Center, Los Angeles, California, USA
+        source: https://www.ofcconference.org/news-media/news-releases/2026/ofc-2026-opens-next-week-in-los-angeles-with-sold-out-exhibition-as-ai-driven-network-demand-fuels/
+      - year: 2027
+        id: ofc-2027
+        link: https://www.ofcconference.org/
+        date: March 7-11, 2027
+        place: Los Angeles Convention Center, Los Angeles, California, USA
+        timezone: America/New_York
+        timeline:
+          - deadline: '2026-10-20 12:00:00'
+            comment: Abstract and summary submission, 12:00 noon ET (ofcconference.org/submit-a-paper/author-timeline)
+        source: https://www.ofcconference.org/about/
+
+  - title: ECOC
+    description: European Conference on Optical Communication
+    title_zh: 欧洲光通信会议
+    sub: PHOT
+    tier: 2
+    society: ECOC Steering Committee
+    link: https://www.ecocexhibition.com/future-dates/
+    confs:
+      - year: 2026
+        id: ecoc-2026
+        link: https://www.ecoc2026.org/ECOC2026
+        date: September 20-24, 2026
+        place: FYCMA, Málaga, Spain
+        source: https://www.ecoc2026.org/ECOC2026
+      - year: 2027
+        id: ecoc-2027
+        link: https://www.ecocexhibition.com/future-dates/
+        date: October 10-14, 2027
+        place: MiCo Milano Convention Centre, Milan, Italy
+        source: https://www.ecocexhibition.com/future-dates/
+      - year: 2028
+        id: ecoc-2028
+        link: https://www.ecocexhibition.com/future-dates/
+        date: September 24-28, 2028
+        place: Rotterdam Ahoy Convention Centre, Rotterdam, Netherlands
+        source: https://www.ecocexhibition.com/future-dates/
+
+  - title: IMS
+    description: IEEE MTT-S International Microwave Symposium
+    title_zh: 国际微波研讨会
+    sub: PHOT
+    tier: 1
+    society: IEEE Microwave Theory and Technology Society (MTT-S)
+    link: https://ims-ieee.org/
+    confs:
+      - year: 2026
+        id: ims-2026
+        link: https://ims-ieee.org/about-ims/past-and-future-ims
+        date: June 7-12, 2026
+        place: Thomas M. Menino Convention and Exhibition Center, Boston, Massachusetts, USA
+        source: https://ims-ieee.org/about-ims/past-and-future-ims
+      - year: 2027
+        id: ims-2027
+        link: https://ims-ieee.org/ims2027-sanantonio
+        date: May 23-28, 2027
+        place: Henry B. Gonzalez Convention Center, San Antonio, Texas, USA
+        source: https://ims-ieee.org/ims2027-sanantonio
+
+  # ---------------------------------------------------------------- EE
+  - title: IEEE PES GM
+    description: IEEE Power & Energy Society General Meeting
+    title_zh: IEEE 电力与能源学会年会
+    sub: EE
+    tier: 1
+    society: IEEE Power & Energy Society
+    link: https://pes-gm.org/
+    confs:
+      - year: 2026
+        id: ieee-pes-gm-2026
+        link: https://pes-gm.org/2026-montreal/
+        date: July 19-23, 2026
+        place: Palais des congrès de Montréal, Montréal, Quebec, Canada
+        source: https://pes-gm.org/2026-montreal/
+      - year: 2027
+        id: ieee-pes-gm-2027
+        link: https://pes-gm.org/2027-san-francisco/
+        date: July 25-29, 2027
+        place: San Francisco, California, USA
+        source: https://pes-gm.org/2027-san-francisco/2027-call-for-papers/
+
+  # ---------------------------------------------------------------- CTRL
+  - title: CDC
+    description: IEEE Conference on Decision and Control
+    title_zh: IEEE 决策与控制会议
+    sub: CTRL
+    tier: 1
+    society: IEEE Control Systems Society
+    link: https://ieeecss.org/conferences/full-conference-listing
+    confs:
+      - year: 2026
+        id: cdc-2026
+        link: https://cdc2026.ieeecss.org/
+        date: December 15-18, 2026
+        place: Hilton Hawaiian Village, Honolulu, Hawaii, USA
+        source: https://cdc2026.ieeecss.org/
+      - year: 2027
+        id: cdc-2027
+        link: https://cdc2027.ieeecss.org/
+        date: December 14-17, 2027
+        place: Lisbon Congress Center, Lisbon, Portugal
+        source: https://cdc2027.ieeecss.org/
+
+  - title: ACC
+    description: American Control Conference
+    title_zh: 美国控制会议
+    sub: CTRL
+    tier: 2
+    society: American Automatic Control Council (AACC)
+    link: https://a2c2.org/events/acc
+    confs:
+      - year: 2026
+        id: acc-2026
+        link: https://acc2026.a2c2.org/
+        date: May 26-29, 2026
+        place: Hilton New Orleans Riverside, New Orleans, Louisiana, USA
+        source: https://acc2026.a2c2.org/
+      - year: 2027
+        id: acc-2027
+        link: https://acc2027.a2c2.org/
+        date: July 7-9, 2027
+        place: Philadelphia Marriott Downtown, Philadelphia, Pennsylvania, USA
+        source: https://acc2027.a2c2.org/

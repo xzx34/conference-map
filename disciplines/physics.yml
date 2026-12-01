@@ -1,0 +1,242 @@
+discipline:
+  slug: physics
+  name: 物理与天文
+  name_en: Physics & Astronomy
+  blurb: 物理学与天文学各分支规模最大、最具影响力的年会与系列大会。
+  subs:
+    GEN: 综合
+    HEP: 粒子与核物理
+    ASTRO: 天文与天体物理
+    AMO: 原子分子与光学
+    PLASMA: 等离子体
+
+series:
+  # Since 2025 the APS March Meeting and April Meeting are held together as the
+  # Global Physics Summit, so there is no separate April Meeting series any more.
+  - title: APS Global Physics Summit
+    description: American Physical Society Global Physics Summit (joint March Meeting and April Meeting)
+    title_zh: 美国物理学会全球物理峰会（原三月会议与四月会议）
+    sub: GEN
+    tier: 1
+    society: American Physical Society
+    link: https://summit.aps.org/
+    confs:
+      - year: 2026
+        id: aps-summit-2026
+        link: https://schedule.aps.org/smt/2026/
+        date: March 15-20, 2026
+        place: Colorado Convention Center, Denver, Colorado, USA
+        source: https://www.aps.org/about/news/2026/01/largest-conference-denver-online-march
+      - year: 2027
+        id: aps-summit-2027
+        link: https://www.aps.org/events/2027/summit
+        date: April 11-16, 2027
+        place: Georgia World Congress Center, Atlanta, Georgia, USA
+        source: https://www.aps.org/events/2027/summit
+
+  - title: AAS Winter Meeting
+    description: Winter Meeting of the American Astronomical Society
+    title_zh: 美国天文学会冬季会议
+    sub: ASTRO
+    tier: 1
+    society: American Astronomical Society
+    link: https://aas.org/meetings
+    confs:
+      - year: 2026
+        id: aas-winter-2026
+        link: https://aas.org/meetings/aas247
+        date: January 4-8, 2026
+        place: Phoenix Convention Center, Phoenix, Arizona, USA
+        source: https://aas.org/meetings/aas247
+      - year: 2027
+        id: aas-winter-2027
+        link: https://aas.org/meetings/aas249
+        date: January 10-14, 2027
+        place: Salt Palace Convention Center, Salt Lake City, Utah, USA
+        source: https://aas.org/meetings/aas249
+      - year: 2028
+        id: aas-winter-2028
+        link: https://aas.org/meetings/future-aas-meetings
+        date: January 9-13, 2028
+        place: America's Center, St. Louis, Missouri, USA
+        source: https://aas.org/meetings/future-aas-meetings
+
+  - title: AAS Summer Meeting
+    description: Summer Meeting of the American Astronomical Society
+    title_zh: 美国天文学会夏季会议
+    sub: ASTRO
+    tier: 2
+    society: American Astronomical Society
+    link: https://aas.org/meetings
+    confs:
+      - year: 2026
+        id: aas-summer-2026
+        link: https://aas.org/meetings/aas248
+        date: June 14-18, 2026
+        place: Pasadena Convention Center, Pasadena, California, USA
+        source: https://aas.org/meetings/aas248
+      - year: 2027
+        id: aas-summer-2027
+        link: https://aas.org/meetings/future-aas-meetings
+        date: June 21-25, 2027
+        place: Online
+        source: https://aas.org/meetings/future-aas-meetings
+      - year: 2028
+        id: aas-summer-2028
+        link: https://aas.org/meetings/future-aas-meetings
+        date: June 11-15, 2028
+        place: Monona Terrace, Madison, Wisconsin, USA
+        source: https://aas.org/meetings/future-aas-meetings
+
+  - title: DAMOP
+    description: Annual Meeting of the APS Division of Atomic, Molecular and Optical Physics
+    title_zh: 美国物理学会原子分子与光物理分会年会
+    sub: AMO
+    tier: 2
+    society: American Physical Society
+    link: https://engage.aps.org/damop/annual
+    confs:
+      - year: 2026
+        id: damop-2026
+        link: https://meetings-archive.aps.org/damop/2026/
+        date: June 1-5, 2026
+        place: Rhode Island Convention Center, Providence, Rhode Island, USA
+        source: https://meetings-archive.aps.org/damop/2026/
+      - year: 2027
+        id: damop-2027
+        link: https://www.aps.org/events/2027/damop-2027
+        date: May 31-June 4, 2027
+        place: Chicago, Illinois, USA
+        source: https://www.aps.org/about/partner/division-molecular-optical-2027
+      - year: 2028
+        id: damop-2028
+        link: https://www.aps.org/about/partner/division-molecular-optical-2028
+        date: June 5-9, 2028
+        place: Denver, Colorado, USA
+        source: https://www.aps.org/about/partner/division-molecular-optical-2028
+
+  - title: APS DPP
+    description: Annual Meeting of the APS Division of Plasma Physics
+    title_zh: 美国物理学会等离子体物理分会年会
+    sub: PLASMA
+    tier: 1
+    society: American Physical Society
+    link: https://engage.aps.org/dpp/meetings/annual-meeting
+    confs:
+      - year: 2026
+        id: dpp-2026
+        link: https://www.aps.org/events/2026/68th-annual-meeting-dpp-gec
+        date: November 2-6, 2026
+        place: Hilton Chicago, Chicago, Illinois, USA
+        source: https://engage.aps.org/dpp/meetings/annual-meeting
+      - year: 2027
+        id: dpp-2027
+        link: https://www.aps.org/events/2027/division-plasma-physics-meeting-2027
+        date: November 15-19, 2027
+        place: Louisville, Kentucky, USA
+        source: https://www.aps.org/events/2027/division-plasma-physics-meeting-2027
+
+  # Biennial (even years). The 2028 host has not been officially announced.
+  - title: ICHEP
+    description: International Conference on High Energy Physics
+    title_zh: 国际高能物理大会
+    sub: HEP
+    tier: 1
+    society: International Union of Pure and Applied Physics (IUPAP)
+    link: https://ictp-saifr.org/ichep2026/ichep.html
+    confs:
+      - year: 2026
+        id: ichep-2026
+        link: https://indico.cern.ch/event/1522800/
+        date: July 30-August 5, 2026
+        place: Natal, Brazil
+        source: https://indico.cern.ch/event/1522800/overview
+
+  # Biennial (odd years), alternating with ICHEP.
+  - title: EPS-HEP
+    description: European Physical Society Conference on High Energy Physics
+    title_zh: 欧洲物理学会高能物理大会
+    sub: HEP
+    tier: 2
+    society: European Physical Society, High Energy and Particle Physics Division
+    link: https://eps-hepp.web.cern.ch/
+    confs:
+      - year: 2027
+        id: eps-hep-2027
+        link: https://indico.cern.ch/event/1748914/
+        date: July 26-30, 2027
+        place: University of Bucharest, Bucharest, Romania
+        source: https://eps-hepp.web.cern.ch/
+
+  # Annual; no permanent series homepage, so the series link is the latest edition.
+  - title: Lattice
+    description: International Symposium on Lattice Field Theory
+    title_zh: 国际格点场论研讨会
+    sub: HEP
+    tier: 2
+    link: https://indico.global/event/16853/
+    confs:
+      - year: 2026
+        id: lattice-2026
+        link: https://indico.global/event/16565/
+        date: July 26-August 1, 2026
+        place: University of Maryland, College Park, Maryland, USA
+        source: https://indico.global/event/16565/
+      - year: 2027
+        id: lattice-2027
+        link: https://indico.global/event/16853/
+        date: June 20-26, 2027
+        place: European University Cyprus, Nicosia, Cyprus
+        source: https://indico.global/event/16853/
+
+  # Roughly every 1.5-2 years: QM2025 Frankfurt (April 2025), none in 2026, QM2027 Jeju.
+  - title: Quark Matter
+    description: International Conference on Ultra-relativistic Nucleus-Nucleus Collisions (Quark Matter)
+    title_zh: 夸克物质国际会议（极端相对论性核-核碰撞国际会议）
+    sub: HEP
+    tier: 2
+    link: https://indico.cern.ch/event/1622375/
+    confs:
+      - year: 2027
+        id: qm-2027
+        link: https://indico.cern.ch/event/1622375/
+        date: March 21-27, 2027
+        place: Jeju International Convention Center, Jeju, South Korea
+        source: https://indico.cern.ch/event/1622375/
+
+  # Biennial (odd years).
+  - title: ICRC
+    description: International Cosmic Ray Conference
+    title_zh: 国际宇宙线大会
+    sub: ASTRO
+    tier: 2
+    society: IUPAP Commission C4 (Astroparticle Physics)
+    link: https://www.icrc2027.ar/
+    confs:
+      - year: 2027
+        id: icrc-2027
+        link: https://www.icrc2027.ar/
+        date: July 20-29, 2027
+        place: Universidad Católica Argentina, Buenos Aires, Argentina
+        source: https://www.icrc2027.ar/overview/
+
+  - title: CLEO
+    description: Conference on Lasers and Electro-Optics
+    title_zh: 激光与电光学会议
+    sub: AMO
+    tier: 1
+    society: Optica, IEEE Photonics Society and American Physical Society
+    link: https://www.cleoconference.org/
+    confs:
+      - year: 2026
+        id: cleo-2026
+        link: https://www.optica.org/events/global_calendar/events/2026/charlotte_convention_center/
+        date: May 17-21, 2026
+        place: Charlotte Convention Center, Charlotte, North Carolina, USA
+        source: https://www.optica.org/events/global_calendar/events/2026/charlotte_convention_center/
+      - year: 2027
+        id: cleo-2027
+        link: https://www.cleoconference.org/
+        date: May 2-7, 2027
+        place: Long Beach Convention & Entertainment Center, Long Beach, California, USA
+        source: https://www.optica.org/events/global_calendar/events/2027/conference_on_lasers_and_electro-optics_(1)

@@ -1,0 +1,10 @@
+# Manual coordinates for place strings the offline geocoder cannot resolve.
+# Keys are matched case/accent/punctuation-insensitively against one location
+# of a conference's `place` (multi-city places are split on ';').
+# Add an entry whenever build_data.py reports an unresolved place.
+"Bali, Indonesia":                      {city: Bali (Nusa Dua), cc: ID, lat: -8.8008, lon: 115.2326}
+"Hengqin, China":                       {city: Hengqin (Zhuhai), cc: CN, lat: 22.1319, lon: 113.5257}
+"Maui, Hawaii, USA":                    {city: Maui (Wailea), cc: US, lat: 20.6873, lon: -156.4426}
+"Big Island, Hawaii, USA":              {city: Big Island (Waikoloa), cc: US, lat: 19.9192, lon: -155.8869}
+"Snowbird, Utah, United States":        {city: Snowbird, cc: US, lat: 40.5830, lon: -111.6556}
+"Disney Springs, Buena Vista, FL, USA": {city: Lake Buena Vista, cc: US, lat: 28.3700, lon: -81.5190}

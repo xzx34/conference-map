@@ -1,0 +1,59 @@
+discipline:
+  slug: earth
+  name: 地球与环境
+  name_en: Earth & Environmental Sciences
+  blurb: 地球科学、大气海洋与生态环境领域规模最大、最具影响力的年会与系列大会。
+  subs:
+    GEO: 地质与地球化学
+    ATM: 大气与气候
+    OCEAN: 海洋
+    ECO: 生态与环境
+    RS: 遥感与地理
+    GEN: 综合地球科学
+
+series:
+  - title: AGU Annual Meeting
+    description: American Geophysical Union Annual Meeting (formerly AGU Fall Meeting)
+    title_zh: 美国地球物理联合会年会
+    sub: GEN
+    tier: 1
+    society: American Geophysical Union
+    link: https://www.agu.org/annual-meeting
+    confs:
+      - year: 2026
+        id: agu-2026
+        link: https://www.agu.org/annual-meeting
+        date: December 7-11, 2026
+        place: Moscone Center, San Francisco, California, USA
+        source: https://www.agu.org/annual-meeting
+      - year: 2027
+        id: agu-2027
+        link: https://www.agu.org/meetings
+        date: TBD
+        place: TBD
+        source: https://www.agu.org/meetings
+
+  - title: EGU General Assembly
+    description: European Geosciences Union General Assembly
+    title_zh: 欧洲地球科学联合会大会
+    sub: GEN
+    tier: 1
+    society: European Geosciences Union
+    link: https://www.egu.eu/meetings/general-assembly/meetings/
+    confs:
+      - year: 2026
+        id: egu-2026
+        link: https://www.egu26.eu/
+        date: May 3-8, 2026
+        place: Austria Center Vienna, Vienna, Austria
+        source: https://www.egu.eu/meetings/general-assembly/meetings/
+      - year: 2027
+        id: egu-2027
+        link: https://www.egu27.eu/
+        date: April 4-9, 2027
+        place: Austria Center Vienna, Vienna, Austria
+        timezone: Europe/Vienna
+        timeline:
+          - abstract_deadline: '2027-01-12 13:00:00'
+            comment: Abstract submission
+        source: https://www.egu27.eu/

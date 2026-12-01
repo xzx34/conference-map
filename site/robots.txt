@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xzx34.github.io/conference-map/sitemap.xml

@@ -1,0 +1,336 @@
+discipline:
+  slug: social
+  name: 人文社科
+  name_en: Social Sciences & Humanities
+  blurb: 心理、社会、政治、传播、教育、语言与文史哲领域的旗舰年会与世界大会。
+  subs:
+    PSY: 心理学
+    SOC: 社会学
+    POL: 政治与国际关系
+    COMM: 传播学
+    EDU: 教育学
+    LING: 语言学
+    HUM: 文史哲
+
+series:
+  # ---------------------------------------------------------------- PSY
+  - title: APA Convention
+    description: American Psychological Association Convention
+    title_zh: 美国心理学会年会
+    sub: PSY
+    tier: 1
+    society: American Psychological Association
+    link: https://convention.apa.org/
+    confs:
+      - year: 2026
+        id: apa-convention-2026
+        link: https://www.apa.org/events/convention
+        date: August 6-8, 2026
+        place: Walter E. Washington Convention Center, Washington, DC, USA
+        source: https://convention.apa.org/attend/faqs
+      - year: 2027
+        id: apa-convention-2027
+        link: https://convention.apa.org/
+        date: August 12-14, 2027
+        place: San Francisco, California, USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2027-01-13 17:00:00'
+            comment: Proposal submission (all formats)
+        source: https://convention.apa.org/proposals
+
+  - title: APS Annual Convention
+    description: Association for Psychological Science Annual Convention
+    title_zh: 心理科学协会年会
+    sub: PSY
+    tier: 1
+    society: Association for Psychological Science
+    link: https://www.psychologicalscience.org/
+    confs:
+      - year: 2026
+        id: aps-convention-2026
+        link: https://www.psychologicalscience.org/conventions/2026-aps-annual-convention
+        date: May 28-30, 2026
+        place: Barcelona International Convention Centre (CCIB), Barcelona, Spain
+        source: https://www.psychologicalscience.org/conventions/2026-aps-annual-convention/venue-information
+      - year: 2027
+        id: aps-convention-2027
+        link: https://www.psychologicalscience.org/conventions/2027-aps-annual-convention
+        date: May 27-30, 2027
+        place: Seattle, Washington, USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2026-12-03 17:00:00'
+            comment: Submission deadline (extended)
+        source: https://www.psychologicalscience.org/conventions/2027-aps-annual-convention/call-for-submissions
+      - year: 2028
+        id: aps-convention-2028
+        link: https://www.psychologicalscience.org/conventions/archive
+        date: May 25-28, 2028
+        place: Washington, DC, USA
+        source: https://www.psychologicalscience.org/conventions/2026-aps-annual-convention/aps-2026-faqs
+
+  - title: ICAP
+    description: International Congress of Applied Psychology
+    title_zh: 国际应用心理学大会
+    sub: PSY
+    tier: 2
+    society: International Association of Applied Psychology
+    link: https://iaapsy.org/icap
+    confs:
+      - year: 2026
+        id: icap-2026
+        link: https://www.iaapsy.org/events/icap-2026
+        date: July 21-25, 2026
+        place: Florence, Italy
+        source: https://www.iaapsy.org/events/icap-2026
+
+  # ---------------------------------------------------------------- SOC
+  - title: ASA Annual Meeting
+    description: American Sociological Association Annual Meeting
+    title_zh: 美国社会学会年会
+    sub: SOC
+    tier: 1
+    society: American Sociological Association
+    link: https://www.asanet.org/annual-meeting/future-annual-meetings1/
+    confs:
+      - year: 2026
+        id: asa-2026
+        link: https://www.asanet.org/2026-annual-meeting/
+        date: August 7-11, 2026
+        place: New York, New York, USA
+        source: https://www.asanet.org/2026-annual-meeting/
+      - year: 2027
+        id: asa-2027
+        link: https://www.asanet.org/annual-meeting/2027-annual-meeting-overview/
+        date: August 6-10, 2027
+        place: Chicago, Illinois, USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2027-02-25 23:59:59'
+            comment: Full paper or extended abstract submission
+        source: https://www.asanet.org/annual-meeting/2027-annual-meeting-overview/
+      - year: 2028
+        id: asa-2028
+        link: https://www.asanet.org/annual-meeting/future-annual-meetings1/
+        date: August 11-15, 2028
+        place: Baltimore, Maryland, USA
+        source: https://www.asanet.org/annual-meeting/future-annual-meetings1/
+
+  - title: ISA World Congress of Sociology
+    description: World Congress of Sociology of the International Sociological Association
+    title_zh: 世界社会学大会
+    sub: SOC
+    tier: 1
+    society: International Sociological Association
+    link: https://www.isa-sociology.org/
+    confs:
+      - year: 2027
+        id: isa-wcs-2027
+        link: https://www.isa-sociology.org/isa-events/xxi-world-congress-of-sociology
+        date: July 4-10, 2027
+        place: Gwangju, South Korea
+        timezone: UTC
+        timeline:
+          - abstract_deadline: '2026-10-14 23:59:59'
+            comment: Abstract submission
+        source: https://www.isa-sociology.org/isa-events/xxi-world-congress-of-sociology/faq
+
+  # ---------------------------------------------------------------- POL
+  - title: APSA Annual Meeting
+    description: American Political Science Association Annual Meeting & Exhibition
+    title_zh: 美国政治学会年会
+    sub: POL
+    tier: 1
+    society: American Political Science Association
+    link: https://apsanet.org/events/annual-meeting-exhibition/
+    confs:
+      - year: 2026
+        id: apsa-2026
+        link: https://connect.apsanet.org/apsa2026/
+        date: September 3-6, 2026
+        place: Hynes Convention Center, Boston, Massachusetts, USA
+        source: https://connect.apsanet.org/apsa2026/
+      - year: 2027
+        id: apsa-2027
+        link: https://connect.apsanet.org/apsa2027/
+        date: September 2-5, 2027
+        place: Washington, DC, USA
+        timezone: America/Los_Angeles
+        timeline:
+          - abstract_deadline: '2027-01-13 23:59:59'
+            comment: Proposal submission
+        source: https://connect.apsanet.org/apsa2027/
+      - year: 2028
+        id: apsa-2028
+        link: https://apsanet.org/events/upcoming-apsa-conferences/
+        date: September 14-17, 2028
+        place: Denver, Colorado, USA
+        source: https://apsanet.org/events/upcoming-apsa-conferences/
+
+  - title: ISA Annual Convention
+    description: International Studies Association Annual Convention
+    title_zh: 国际研究协会年会
+    sub: POL
+    tier: 2
+    society: International Studies Association
+    link: https://www.isanet.org/Conferences/Upcoming
+    confs:
+      - year: 2026
+        id: isa-convention-2026
+        link: https://www.isanet.org/Conferences/ISA2026
+        date: March 22-25, 2026
+        place: Greater Columbus Convention Center, Columbus, Ohio, USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2025-06-01 23:59:59'
+            comment: Proposal submission
+        source: https://www.isanet.org/Conferences/ISA2026
+      - year: 2027
+        id: isa-convention-2027
+        link: https://www.isanet.org/Conferences/ISA2027
+        date: March 21-24, 2027
+        place: Atlanta, Georgia, USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2026-06-01 23:59:59'
+            comment: Proposal submission
+        source: https://www.isanet.org/News/ID/6696/ISA-2027-Convention--Preliminary-Program-Launched
+
+  - title: IPSA World Congress
+    description: IPSA World Congress of Political Science
+    title_zh: 世界政治学大会
+    sub: POL
+    tier: 1
+    society: International Political Science Association
+    link: https://www.ipsa.org/
+    confs:
+      - year: 2027
+        id: ipsa-wc-2027
+        link: https://wc2027.ipsa.org/
+        date: July 24-28, 2027
+        place: Luiss Guido Carli University, Rome, Italy
+        timezone: America/Toronto
+        timeline:
+          - abstract_deadline: '2026-11-11 23:59:59'
+            comment: Paper and closed-panel proposals (extended)
+        source: https://www.ipsa.org/na/news/mark-your-calendar-ipsa2027-world-congress-24-28-july
+
+  # ---------------------------------------------------------------- COMM
+  - title: ICA Annual Conference
+    description: International Communication Association Annual Conference
+    title_zh: 国际传播学会年会
+    sub: COMM
+    tier: 1
+    society: International Communication Association
+    link: https://www.icahdq.org/general/custom.asp?page=annual-conference
+    confs:
+      - year: 2026
+        id: ica-2026
+        link: https://www.icahdq.org/mpage/ICA26
+        date: June 4-8, 2026
+        place: Cape Town International Convention Centre, Cape Town, South Africa
+        source: https://www.icahdq.org/mpage/ICA26
+      - year: 2027
+        id: ica-2027
+        link: https://www.icahdq.org/mpage/ICA27-calls-for-papers
+        date: June 3-7, 2027
+        place: Glasgow, Scotland, United Kingdom
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2026-11-02 12:00:00'
+            comment: Paper submission
+        source: https://cdn.ymaws.com/www.icahdq.org/resource/resmgr/conference/2027/ica27_cfp.pdf
+
+  # ---------------------------------------------------------------- EDU
+  - title: AERA Annual Meeting
+    description: American Educational Research Association Annual Meeting
+    title_zh: 美国教育研究协会年会
+    sub: EDU
+    tier: 1
+    society: American Educational Research Association
+    link: https://www.aera.net/Events-Meetings/Annual-Meeting
+    confs:
+      - year: 2026
+        id: aera-2026
+        link: https://www.aera.net/Events-Meetings/Annual-Meeting/2026-Annual-Meeting
+        date: April 8-12, 2026
+        place: Los Angeles Convention Center, Los Angeles, California, USA
+        timezone: America/Los_Angeles
+        timeline:
+          - abstract_deadline: '2025-08-01 23:59:59'
+            comment: Paper and session submission (extended)
+        source: https://www.aera.net/Events-Meetings/Annual-Meeting/2026-Annual-Meeting
+      - year: 2027
+        id: aera-2027
+        link: https://www.aera.net/Events-Meetings/Annual-Meeting/2027-Annual-Meeting
+        date: April 14-18, 2027
+        place: Toronto Convention Centre, Toronto, Ontario, Canada
+        timezone: America/Los_Angeles
+        timeline:
+          - abstract_deadline: '2026-07-24 23:59:59'
+            comment: Paper and session submission
+        source: https://www.aera.net/Events-Meetings/Annual-Meeting/2027-Annual-Meeting
+
+  # ---------------------------------------------------------------- LING
+  - title: LSA Annual Meeting
+    description: Linguistic Society of America Annual Meeting
+    title_zh: 美国语言学会年会
+    sub: LING
+    tier: 1
+    society: Linguistic Society of America
+    link: https://www.lsadc.org/lsa-annual-meeting
+    confs:
+      - year: 2026
+        id: lsa-2026
+        link: https://www.lsadc.org/ev_calendar_day.asp?eventid=63&date=1%2F11%2F2026
+        date: January 8-11, 2026
+        place: New Orleans Marriott, New Orleans, Louisiana, USA
+        source: https://www.lsadc.org/ev_calendar_day.asp?eventid=63&date=1%2F11%2F2026
+      - year: 2027
+        id: lsa-2027
+        link: https://www.lsadc.org/lsa-annual-meeting
+        date: January 6-9, 2027
+        place: San Francisco, California, USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2026-07-09 23:59:59'
+            comment: Papers, posters and Five-Minute Linguist abstracts
+        source: https://www.linguisticsociety.org/content/lsa-annual-meeting-faq
+
+  # ---------------------------------------------------------------- HUM
+  - title: MLA Annual Convention
+    description: Modern Language Association Annual Convention
+    title_zh: 美国现代语言协会年会
+    sub: HUM
+    tier: 1
+    society: Modern Language Association
+    link: https://www.mla.org/Events
+    confs:
+      - year: 2027
+        id: mla-2027
+        link: https://www.mla.org/Events/2027-MLA-Convention
+        date: January 7-10, 2027
+        place: Los Angeles Convention Center, Los Angeles, California, USA
+        source: https://www.mla.org/Events/2027-MLA-Convention
+      - year: 2028
+        id: mla-2028
+        link: https://www.mla.org/Events/Planning-a-Convention-Session/Future-Conventions
+        date: January 6-9, 2028
+        place: Denver, Colorado, USA
+        source: https://www.mla.org/Events/Planning-a-Convention-Session/Future-Conventions
+
+  - title: AHA Annual Meeting
+    description: American Historical Association Annual Meeting
+    title_zh: 美国历史学会年会
+    sub: HUM
+    tier: 1
+    society: American Historical Association
+    link: https://www.historians.org/events/annual-meeting/
+    confs:
+      - year: 2027
+        id: aha-2027
+        link: https://www.historians.org/event/2027-aha-annual-meeting/
+        date: January 7-10, 2027
+        place: New Orleans, Louisiana, USA
+        source: https://www.historians.org/event/2027-aha-annual-meeting/

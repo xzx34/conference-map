@@ -1,0 +1,17 @@
+# 数据许可 · Data license
+
+本目录中人工整理的会议数据（`disciplines/*.yml`），以及由它们生成的 `site/data/*.json`
+（`cs.json` 除外），按 **知识共享 署名 4.0 国际许可协议（CC BY 4.0）** 发布：
+<https://creativecommons.org/licenses/by/4.0/deed.zh-hans>
+
+你可以复制、转载、修改并用于任何用途，包括商业用途，只需注明出处，例如：
+
+> 会议数据来自 顶会地图 Conference Map（https://github.com/xzx34/conference-map），CC BY 4.0
+
+The curated conference data in this directory (`disciplines/*.yml`) and the
+files generated from it in `site/data/` (except `cs.json`) are licensed under
+the Creative Commons Attribution 4.0 International License (CC BY 4.0):
+<https://creativecommons.org/licenses/by/4.0/legalcode>
+
+`site/data/cs.json` is derived from [ccfddl/ccf-deadlines](https://github.com/ccfddl/ccf-deadlines)
+(MIT) and keeps that license. City coordinates come from GeoNames (CC BY 4.0).

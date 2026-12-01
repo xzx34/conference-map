@@ -1,0 +1,243 @@
+discipline:
+  slug: math
+  name: 数学与统计
+  name_en: Mathematics & Statistics
+  blurb: 数学、应用数学、运筹优化与统计学规模最大、最具影响力的国际大会与年会。
+  subs:
+    PURE: 基础数学
+    APPL: 应用与计算数学
+    STAT: 统计与概率
+    OPT: 运筹优化
+    GEN: 综合
+
+series:
+  - title: ICM
+    description: International Congress of Mathematicians
+    title_zh: 国际数学家大会
+    sub: PURE
+    tier: 1
+    society: International Mathematical Union
+    link: https://www.mathunion.org/icm
+    confs:
+      - year: 2026
+        id: icm-2026
+        link: https://www.mathunion.org/icm/icm-2026
+        date: July 23-30, 2026
+        place: Pennsylvania Convention Center, Philadelphia, Pennsylvania, USA
+        source: https://www.mathunion.org/icm/icm-2026
+
+  - title: ECM
+    description: European Congress of Mathematics
+    title_zh: 欧洲数学大会
+    sub: PURE
+    tier: 2
+    society: European Mathematical Society
+    link: https://www.euromathsoc.org/ecm
+    confs:
+      - year: 2028
+        id: ecm-2028
+        link: https://www.euromathsoc.org/ecm
+        date: TBD
+        place: Bologna, Italy
+        source: https://euromathsoc.org/news/bologna-will-host-the-10th-edition-of-the-european-congress-of-mathematics-in-2028!-120
+
+  - title: JMM
+    description: Joint Mathematics Meetings
+    title_zh: 美国数学联合会议
+    sub: GEN
+    tier: 1
+    society: American Mathematical Society
+    link: https://jointmathematicsmeetings.org/
+    confs:
+      - year: 2026
+        id: jmm-2026
+        link: https://jointmathematicsmeetings.org/meetings/national/jmm2026/jmm2026-home
+        date: January 4-7, 2026
+        place: Washington, DC, USA
+        source: https://jointmathematicsmeetings.org/meetings/national/jmm2026/jmm2026-home
+      - year: 2027
+        id: jmm-2027
+        link: https://jointmathematicsmeetings.org/meetings/national/jmm2027/jmm2027-home
+        date: January 12-15, 2027
+        place: Chicago, Illinois, USA
+        source: https://jointmathematicsmeetings.org/meetings/national/jmm2027/jmm2027-home
+
+  - title: ICBS
+    description: International Congress of Basic Science
+    title_zh: 国际基础科学大会
+    sub: GEN
+    tier: 2
+    society: Beijing Institute of Mathematical Sciences and Applications (BIMSA)
+    link: https://www.icbs.cn/
+    confs:
+      - year: 2026
+        id: icbs-2026
+        link: https://www.bimsa.cn/research_detail/ICBS2026.html
+        date: August 9-21, 2026
+        place: Beijing, China
+        source: https://www.bimsa.cn/news/info/ICBS2026.html
+      - year: 2027
+        id: icbs-2027
+        link: https://www.icbs.cn/
+        date: TBD
+        place: TBD
+        source: https://www.icbs.cn/
+
+  - title: ICIAM
+    description: International Congress on Industrial and Applied Mathematics
+    title_zh: 国际工业与应用数学大会
+    sub: APPL
+    tier: 1
+    society: International Council for Industrial and Applied Mathematics
+    link: https://iciam.org/iciam-congresses
+    confs:
+      - year: 2027
+        id: iciam-2027
+        link: https://iciam2027.org/
+        date: July 12-16, 2027
+        place: World Forum, The Hague, Netherlands
+        timezone: Europe/Amsterdam
+        timeline:
+          - abstract_deadline: '2026-12-07 23:59:00'
+            comment: Minisymposium proposals and poster abstracts
+        source: https://iciam2027.org/
+
+  - title: SIAM AN
+    description: SIAM Annual Meeting
+    title_zh: 美国工业与应用数学学会年会
+    sub: APPL
+    tier: 2
+    society: Society for Industrial and Applied Mathematics
+    link: https://www.siam.org/conferences-events/
+    confs:
+      - year: 2026
+        id: siam-an-2026
+        link: https://www.siam.org/conferences-events/siam-conferences/an26/
+        date: July 6-10, 2026
+        place: Huntington Convention Center of Cleveland, Cleveland, Ohio, USA
+        source: https://www.siam.org/conferences-events/siam-conferences/an26/
+
+  - title: FoCM
+    description: Foundations of Computational Mathematics Conference
+    title_zh: 计算数学基础大会
+    sub: APPL
+    tier: 2
+    society: Society for the Foundations of Computational Mathematics
+    link: https://focm-society.org/
+    confs:
+      - year: 2026
+        id: focm-2026
+        link: https://focm2026.univie.ac.at/
+        date: July 8-18, 2026
+        place: University of Vienna, Vienna, Austria
+        source: https://focm2026.univie.ac.at/
+
+  - title: ISMP
+    description: International Symposium on Mathematical Programming
+    title_zh: 国际数学规划大会
+    sub: OPT
+    tier: 1
+    society: Mathematical Optimization Society
+    link: https://www.mathopt.org/
+    confs:
+      - year: 2027
+        id: ismp-2027
+        link: https://iciam2027.org/about/ismp2027/
+        date: July 25-30, 2027
+        place: Amsterdam, Netherlands
+        source: https://iciam2027.org/about/ismp2027/
+
+  - title: SIAM OP
+    description: SIAM Conference on Optimization
+    title_zh: 美国工业与应用数学学会优化会议
+    sub: OPT
+    tier: 2
+    society: Society for Industrial and Applied Mathematics
+    link: https://www.siam.org/get-involved/connect-with-a-community/activity-groups/optimization/
+    confs:
+      - year: 2026
+        id: siam-op-2026
+        link: https://www.siam.org/conferences-events/siam-conferences/op26/
+        date: June 2-5, 2026
+        place: University of Edinburgh, Edinburgh, UK
+        source: https://www.siam.org/conferences-events/siam-conferences/op26/
+
+  - title: JSM
+    description: Joint Statistical Meetings
+    title_zh: 联合统计会议
+    sub: STAT
+    tier: 1
+    society: American Statistical Association
+    link: https://www.amstat.org/meetings/joint-statistical-meetings
+    confs:
+      - year: 2026
+        id: jsm-2026
+        link: https://ww2.amstat.org/meetings/jsm/2026/conferenceinfo.cfm
+        date: August 1-6, 2026
+        place: Boston, Massachusetts, USA
+        source: https://ww2.amstat.org/meetings/jsm/2026/onlineprogram/index.cfm
+      - year: 2027
+        id: jsm-2027
+        link: https://ww2.amstat.org/meetings/jsm/2027/
+        date: August 8-12, 2027
+        place: McCormick Place, Chicago, Illinois, USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2027-02-01 23:59:00'
+            comment: Abstracts for all session types
+        source: https://ww2.amstat.org/meetings/jsm/2027/submissions.cfm
+
+  - title: IMS Annual Meeting
+    description: Institute of Mathematical Statistics Annual Meeting
+    title_zh: 数理统计学会年会
+    sub: STAT
+    tier: 2
+    society: Institute of Mathematical Statistics
+    link: https://imstat.org/meetings-calendar/
+    confs:
+      - year: 2026
+        id: ims-2026
+        link: https://imstat.org/2025/12/14/see-you-in-salzburg/
+        date: July 6-9, 2026
+        place: Salzburg Congress, Salzburg, Austria
+        source: https://imstat.org/2025/12/14/see-you-in-salzburg/
+      - year: 2027
+        id: ims-2027
+        link: https://imstat.org/meetings-calendar/2027-joint-statistical-meetings-ims-annual-meeting/
+        date: August 8-12, 2027
+        place: McCormick Place, Chicago, Illinois, USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2027-02-01 23:59:00'
+            comment: Contributed abstracts (held with JSM 2027)
+        source: https://imstat.org/meetings-calendar/2027-joint-statistical-meetings-ims-annual-meeting/
+
+  - title: ISI WSC
+    description: ISI World Statistics Congress
+    title_zh: 国际统计学会世界统计大会
+    sub: STAT
+    tier: 2
+    society: International Statistical Institute
+    link: https://isi-web.org/congresses
+    confs:
+      - year: 2027
+        id: isi-wsc-2027
+        link: https://www.isi-next.org/conferences/isi-wsc2027/
+        date: July 11-15, 2027
+        place: Mulungushi International Conference Centre, Lusaka, Zambia
+        source: https://www.isi-next.org/conferences/isi-wsc2027/
+
+  - title: ISBA World Meeting
+    description: World Meeting of the International Society for Bayesian Analysis
+    title_zh: 国际贝叶斯分析学会世界大会
+    sub: STAT
+    tier: 2
+    society: International Society for Bayesian Analysis
+    link: https://bayesian.org/
+    confs:
+      - year: 2026
+        id: isba-2026
+        link: https://isba2026.github.io/
+        date: June 28-July 3, 2026
+        place: WINC AICHI, Nagoya, Japan
+        source: https://isba2026.github.io/
