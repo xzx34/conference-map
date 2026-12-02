@@ -116,9 +116,11 @@ ONLINE_WORDS = {"online", "virtual"}
 TBD_WORDS = {"tbd", "tba", "tbc", ""}
 
 
-# Hong Kong, Macao and Taiwan win over China when both are named ("Hong Kong, China"),
-# and their cities are also found when a string says only "China".
-CHINA_PARTS = ("HK", "MO", "TW")
+# Places that GeoNames lists as countries of their own win over the country they belong to
+# when both are named ("Hong Kong, China"; "San Juan, Puerto Rico, USA", which must not become
+# San Juan, Texas), and their cities are also found when a string names only that country.
+PARTS = {"CN": ("HK", "MO", "TW"), "US": ("PR", "GU", "VI", "AS", "MP")}
+ALL_PARTS = {p for ps in PARTS.values() for p in ps}
 
 
 class Geocoder:
@@ -164,7 +166,7 @@ class Geocoder:
     def _lookup(self, name: str, cc: str | None, admin1: str | None, min_pop: int = 0):
         cands = self.cities.get(key(name), [])
         if cc:
-            ok = {cc, *CHINA_PARTS} if cc == "CN" else {cc}   # "Taipei, China"
+            ok = {cc, *PARTS.get(cc, ())}   # "Taipei, China"
             cands = [c for c in cands if c["countrycode"] in ok]
         if admin1:  # strict: "Buena Vista, FL" must not match Buena Vista, CA
             cands = [c for c in cands if c.get("admin1code") == admin1]
@@ -229,7 +231,7 @@ class Geocoder:
                     break
             texts.append((i, rest, shown))
         countries = [code for kind, code, _ in found if kind == "country"]
-        cc = next((c for c in countries if c in CHINA_PARTS), None) or (countries[-1] if countries else None)
+        cc = next((c for c in countries if c in ALL_PARTS), None) or (countries[-1] if countries else None)
         if not cc:
             kinds = {kind: code for kind, code, _ in reversed(found)}
             cc = "US" if "state" in kinds else "CA" if "province" in kinds else kinds.get("region")

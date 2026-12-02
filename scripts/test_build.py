@@ -18,7 +18,7 @@ sys.path.insert(0, HERE)
 import build_data as B  # noqa: E402
 
 PLACES = {
-    # country beats region, the last country wins, Georgia, China
+    # country beats region, the last country wins, Georgia, China, Puerto Rico
     "Victoria, Canada": ("Victoria", "CA"),
     "Victoria, BC, Canada": ("Victoria", "CA"),
     "Tbilisi, Georgia": ("Tbilisi", "GE"),
@@ -28,6 +28,8 @@ PLACES = {
     "Taipei, China": ("Taipei", "TW"),
     "Hong Kong, China": ("Hong Kong", "HK"),
     "Macau SAR, China": ("Macau", "MO"),
+    "Puerto Rico Convention Center, San Juan, Puerto Rico, USA": ("San Juan", "PR"),
+    "San Juan, Puerto Rico": ("San Juan", "PR"),
     "Singapore": ("Singapore", "SG"),
     "Seattle, Washington, USA": ("Seattle", "US"),
     "Walter E. Washington Convention Center, Washington, DC, USA": ("Washington DC", "US"),
