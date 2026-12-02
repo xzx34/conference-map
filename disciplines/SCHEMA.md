@@ -82,5 +82,6 @@ Rules
 - After checking an edition on its official pages, write `checked: YYYY-MM-DD` on it, whether or
   not anything changed; for a series whose next edition is not announced yet, write it on the
   series, next to `title`. `scripts/check_stale.py` then leaves it alone for 30 days (2 days when
-  a deadline is within a week), so the `data-update` issue lists only what is due for a check.
+  a deadline is less than a week away or past), so the `data-update` issue lists only what is due
+  for a check.
   The site does not show this field.

@@ -2,8 +2,9 @@
 """Find curated meetings (disciplines/*.yml) whose information needs checking on official pages.
 
 Flags, most urgent first
-  * deadline near        - a listed deadline falls between 2 days ago and 7 days ahead: look for an
-                           extension
+  * deadline near        - a listed deadline falls within a week either way: look for an extension.
+                           A week each side, because the GPT check (maintain.py) runs weekly: every
+                           deadline is looked at once in the week before it and once in the week after
   * still TBD            - an edition due within about a year whose date or place is still "TBD"
   * next edition missing - the latest listed edition has ended (or ends within --horizon days)
                            and no later edition is listed
@@ -39,7 +40,7 @@ LABEL = "data-update"
 TITLE = "需要更新的会议信息（自动生成）"
 RECHECK_DAYS = 30
 NEAR_RECHECK_DAYS = 2
-NEAR_BEFORE, NEAR_AFTER = 7, 2       # "deadline near": from 7 days ahead to 2 days past
+NEAR_BEFORE, NEAR_AFTER = 7, 7       # "deadline near": from 7 days ahead to 7 days past
 CALL_FROM, CALL_TO = 30, 365         # "no deadline listed": editions starting in this many days
 
 # kind -> heading in the issue; also the order in which maintain.py takes them

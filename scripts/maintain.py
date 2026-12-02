@@ -3,30 +3,33 @@
 it confirms on official pages.
 
 The owner asked on 2026-12-02 for this to run by itself on GPT through the Codex CLI, signed in with
-the CODEX_HOME they chose (codex-lab). A LaunchAgent on the owner's Mac runs it once a day in a
-clone of its own (see CLAUDE.md, 自动核对), so it never touches a working copy someone is editing.
-Each run:
+the CODEX_HOME they chose (codex-lab), and on 2026-12-02 settled on once a week. A LaunchAgent on
+the owner's Mac runs it on Mondays at 09:30 in a clone of its own (see CLAUDE.md, 自动核对), so it
+never touches a working copy someone is editing. Each run takes the most urgent flags from
+check_stale.scan(), at most --limit (none: it stops without calling GPT), and works through them in
+batches of BATCH, each batch with its own GPT session and commit:
 
-  1. takes the most urgent flags from check_stale.scan(), at most --limit; with none it stops
-     without calling GPT;
-  2. hands them to GPT with scripts/maintain_prompt.md. GPT may search the web and write inside the
+  1. GPT gets the batch with scripts/maintain_prompt.md. It may search the web and write inside the
      clone; its shell commands have no network, so it cannot push;
   3. keeps GPT's edits only if they touch nothing but the flagged editions and series in
      disciplines/*.yml (and scripts/geo_overrides.yml), delete nothing, give every changed or new
-     edition a `source`, and pass the tests and a strict build. Otherwise it throws them away and
-     shows a notification;
-  4. when GPT changed what an edition says (anything but `checked`), a second GPT, which has not
+     edition a `source`, and pass the tests and a strict build. Otherwise it throws the batch's edits
+     away and goes on with the next batch;
+  3. when GPT changed what an edition says (anything but `checked`), a second GPT, which has not
      seen the first one's work, opens each source and must find every new value written there for
      that edition, quoting it; the script then looks for each quote on the live page, because a
      search engine can serve an old copy. An edition that fails is put back as it was, with
      `checked` and a note;
-  5. commits, with both GPTs' reports as the message, and pushes to main. CI rebuilds and deploys.
+  4. commits the batch, with both GPTs' reports as the message.
+
+At the end it pushes what was committed (CI rebuilds and deploys) and, if a batch failed, shows a
+notification.
 
 Usage:
-    python scripts/maintain.py --install      # the clone, its venv and the LaunchAgent (daily 09:30)
+    python scripts/maintain.py --install      # the clone, its venv and the LaunchAgent (Mondays 09:30)
     launchctl kickstart gui/$(id -u)/io.github.xzx34.conference-map.maintain   # run it now
     python scripts/maintain.py --uninstall    # remove the LaunchAgent; the clone stays
-    python scripts/maintain.py [--limit 8] [--no-push] [--model gpt-6.2-astra] [--effort high]
+    python scripts/maintain.py [--limit 24] [--no-push] [--model gpt-6.2-astra] [--effort high]
                                               # one run, in the clone (or --here)
 """
 from __future__ import annotations
@@ -58,6 +61,7 @@ CLONE = os.path.join(HOME, ".local", "share", "conference-map-maintain")
 PLIST = os.path.join(HOME, "Library", "LaunchAgents", f"{JOB}.plist")
 LOG = os.path.join(HOME, "Library", "Logs", "conference-map-maintain.log")
 CODEX_HOME = os.environ.get("CONFMAP_CODEX_HOME", os.path.join(HOME, ".codex-lab"))
+BATCH = 8           # flags per GPT session
 
 
 def log(msg: str):
@@ -73,6 +77,15 @@ def fail(msg: str):
     log(f"FAILED: {msg}")
     notify(f"自动核对没有完成：{msg[:100]}（日志：~/Library/Logs/conference-map-maintain.log）")
     sys.exit(1)
+
+
+class BatchFailed(Exception):
+    """A batch went wrong. Its edits are thrown away and the run goes on with the next batch."""
+
+
+def drop(msg: str):
+    discard()
+    raise BatchFailed(msg)
 
 
 def git(*args: str, check: bool = True) -> str:
@@ -174,15 +187,20 @@ def failed_check() -> str | None:
 # GPT
 # --------------------------------------------------------------------------
 
-def codex_run(prompt: str, args, sandbox: str, schema: dict | None = None) -> tuple[str | None, str | None]:
-    """Run GPT once through the Codex CLI, with web search. Returns (last message, None) or (None, error)."""
+def codex_ready():
     codex = shutil.which("codex")
     if not codex:
         fail("找不到 codex 命令")
-    env = dict(os.environ, CODEX_HOME=CODEX_HOME)
-    status = subprocess.run([codex, "login", "status"], env=env, text=True, capture_output=True, stdin=subprocess.DEVNULL)
+    status = subprocess.run([codex, "login", "status"], env=dict(os.environ, CODEX_HOME=CODEX_HOME),
+                            text=True, capture_output=True, stdin=subprocess.DEVNULL)
     if "Logged in" not in status.stdout + status.stderr:
         fail("codex-lab 没有登录，请运行 codex-lab login")
+
+
+def codex_run(prompt: str, args, sandbox: str, schema: dict | None = None) -> tuple[str | None, str | None]:
+    """Run GPT once through the Codex CLI, with web search. Returns (last message, None) or (None, error)."""
+    codex = shutil.which("codex")
+    env = dict(os.environ, CODEX_HOME=CODEX_HOME)
     with tempfile.TemporaryDirectory() as tmp:
         last = os.path.join(tmp, "last.md")
         cmd = [codex, "--search", "exec", "--ephemeral", "--ignore-user-config", "--ignore-rules",
@@ -242,13 +260,11 @@ def verify(changes: list[dict], today: str, args) -> dict[str, dict]:
     prompt = prompt.replace("{today}", today).replace("{changes}", "\n\n".join(blocks))
     reply, err = codex_run(prompt, args, "read-only", VERDICTS)
     if err:
-        discard()
-        fail(f"复核没有完成，改动已全部撤销：{err}")
+        drop(f"复核没有完成，这一批的改动已撤销：{err}")
     try:
         return {r["id"]: r for r in json.loads(reply)["results"]}
     except (ValueError, KeyError, TypeError):
-        discard()
-        fail("复核的回复不合格式，改动已全部撤销")
+        drop("复核的回复不合格式，这一批的改动已撤销")
 
 
 def plain(text: str) -> str:
@@ -341,27 +357,14 @@ def undo(change: dict, why: str, today: str) -> bool:
 # One run
 # --------------------------------------------------------------------------
 
-def run(args):
-    if os.path.realpath(ROOT) != os.path.realpath(CLONE) and not args.here:
-        sys.exit(f"this runs in the maintenance clone ({CLONE}): launchctl kickstart gui/{os.getuid()}/{JOB}\n"
-                 "or pass --here to run in this checkout, which nobody may edit until the run ends")
-    os.chdir(ROOT)
-    if git("status", "--porcelain"):
-        fail(f"{ROOT} 有未提交的改动，这次不运行")
-    git("pull", "-q", "--rebase", "origin", "main")
-    today = dt.date.today()
-    flags, _ = check_stale.scan(os.path.join(ROOT, "disciplines"), today)
-    if not flags:
-        log("没有要核对的条目")
-        return
-    flags = flags[:args.limit]
+def check_batch(flags: list[dict], today: dt.date, args):
+    """One GPT session over one batch of flags, then the checks, then one commit. Raises BatchFailed."""
     log(f"交给 GPT 核对 {len(flags)} 条：" + "；".join(f"{x['series']} {x['year'] or ''}".strip() for x in flags))
     listing = "\n".join(f"{i}. 【{check_stale.KINDS[x['kind']]}】{x['text']}" for i, x in enumerate(flags, 1))
     prompt = open(os.path.join(HERE, "maintain_prompt.md"), encoding="utf-8").read()
     reply, err = codex_run(prompt.replace("{today}", today.isoformat()).replace("{items}", listing), args, "workspace-write")
     if err:
-        discard()
-        fail(f"GPT 没有完成核对：{err}")
+        drop(f"GPT 没有完成核对：{err}")
     log("GPT 的报告：\n" + reply)
 
     def check(stage: str):
@@ -370,12 +373,11 @@ def run(args):
             err = failed_check()
             problems = [err] if err else []
         if problems:
-            discard()
-            fail(f"{stage}的改动没有通过检查，已全部撤销：" + "；".join(problems)[:600])
+            drop(f"{stage}的改动没有通过检查，已撤销：" + "；".join(problems)[:600])
 
     check("GPT ")
     if not git("status", "--porcelain"):
-        fail("GPT 没有改动任何文件，连 checked 也没写")
+        drop("GPT 没有改动任何文件，连 checked 也没写")
 
     confirmed, undone = [], []
     changes = content_changes()
@@ -394,8 +396,7 @@ def run(args):
             if undo(c, why, today.isoformat()):
                 undone.append(f"- {c['ref']}: {why[:300]}")
             else:
-                discard()
-                fail(f"复核没通过的 {c['ref']} 没能撤回，改动已全部撤销")
+                drop(f"复核没通过的 {c['ref']} 没能撤回，这一批的改动已撤销")
         if undone:
             log("复核没通过、已撤回：\n" + "\n".join(undone))
             check("撤回后")
@@ -412,14 +413,41 @@ def run(args):
     git("add", "disciplines", "scripts/geo_overrides.yml")
     p = subprocess.run(["git", "commit", "-q", "-F", "-"], cwd=ROOT, input=message, text=True, capture_output=True)
     if p.returncode:
-        fail(f"git commit：{(p.stderr or p.stdout).strip()[-300:]}")
+        drop(f"git commit：{(p.stderr or p.stdout).strip()[-300:]}")
     log(f"已提交 {git('rev-parse', '--short', 'HEAD')}")
-    if args.no_push:
-        log("--no-push：没有推送")
-        return
+
+
+def run(args):
+    if os.path.realpath(ROOT) != os.path.realpath(CLONE) and not args.here:
+        sys.exit(f"this runs in the maintenance clone ({CLONE}): launchctl kickstart gui/{os.getuid()}/{JOB}\n"
+                 "or pass --here to run in this checkout, which nobody may edit until the run ends")
+    os.chdir(ROOT)
+    if git("status", "--porcelain"):
+        fail(f"{ROOT} 有未提交的改动，这次不运行")
     git("pull", "-q", "--rebase", "origin", "main")
-    git("push", "-q", "origin", "HEAD:main")
-    log("已推送到 main")
+    today = dt.date.today()
+    flags = check_stale.scan(os.path.join(ROOT, "disciplines"), today)[0][:args.limit]
+    if not flags:
+        log("没有要核对的条目")
+        return
+    codex_ready()
+    log(f"这次核对 {len(flags)} 条，每批 {BATCH} 条")
+    done, failures = 0, []
+    for start in range(0, len(flags), BATCH):
+        try:
+            check_batch(flags[start:start + BATCH], today, args)
+            done += 1
+        except BatchFailed as err:
+            log(f"第 {start // BATCH + 1} 批没有完成：{err}")
+            failures.append(str(err))
+    if done and args.no_push:
+        log("--no-push：没有推送")
+    elif done:
+        git("pull", "-q", "--rebase", "origin", "main")
+        git("push", "-q", "origin", "HEAD:main")
+        log(f"已推送 {done} 批")
+    if failures:
+        fail(f"{len(failures)} 批没有完成：" + "；".join(failures)[:200])
 
 
 # --------------------------------------------------------------------------
@@ -435,7 +463,7 @@ def install():
                     "-r", os.path.join(CLONE, "requirements.txt")], check=True)
     dirs = [os.path.dirname(shutil.which(x) or "") for x in ("git", "codex")] + ["/usr/bin", "/bin", "/usr/sbin", "/sbin"]
     # Every run starts from origin/main, so a run that died half-way leaves nothing behind, and an
-    # updated maintain.py or requirements.txt takes effect the next day.
+    # updated maintain.py or requirements.txt takes effect at the next run.
     shell = ('cd "$CLONE" && git fetch -q origin && git reset -q --hard origin/main && git clean -fdq'
              ' && .venv/bin/pip install -q --disable-pip-version-check -r requirements.txt'
              ' && exec .venv/bin/python scripts/maintain.py')
@@ -446,7 +474,7 @@ def install():
             "Label": JOB,
             "ProgramArguments": ["/bin/sh", "-c", shell],
             "EnvironmentVariables": {"PATH": ":".join(dict.fromkeys(d for d in dirs if d)), "CLONE": CLONE},
-            "StartCalendarInterval": {"Hour": 9, "Minute": 30},
+            "StartCalendarInterval": {"Weekday": 1, "Hour": 9, "Minute": 30},  # Mondays; after sleep, on waking
             "StandardOutPath": LOG,
             "StandardErrorPath": LOG,
             "ProcessType": "Background",
@@ -454,7 +482,7 @@ def install():
     domain = f"gui/{os.getuid()}"
     subprocess.run(["launchctl", "bootout", domain, PLIST], capture_output=True)
     subprocess.run(["launchctl", "bootstrap", domain, PLIST], check=True)
-    print(f"installed {JOB}: daily at 09:30, clone {CLONE}, log {LOG}")
+    print(f"installed {JOB}: Mondays at 09:30, clone {CLONE}, log {LOG}")
     print(f"run it now: launchctl kickstart {domain}/{JOB}")
 
 
@@ -467,7 +495,7 @@ def uninstall():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--limit", type=int, default=8, help="most flags handed to GPT in one run")
+    ap.add_argument("--limit", type=int, default=24, help=f"most flags checked in one run, {BATCH} per GPT session")
     ap.add_argument("--model", default="gpt-6.2-astra")
     ap.add_argument("--effort", default="high")
     ap.add_argument("--timeout", type=int, default=2700, help="seconds GPT may take")

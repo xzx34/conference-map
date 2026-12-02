@@ -55,13 +55,13 @@
 
 2026-12-02，所有者要求人工整理的会议改由 GPT 自动核对，用所有者的 codex-lab（Codex 命令行，`CODEX_HOME=~/.codex-lab`）。做法：
 
-- 所有者的 Mac 上有一个 LaunchAgent `io.github.xzx34.conference-map.maintain`，每天 09:30（太平洋时间）运行 `scripts/maintain.py`。它在单独的克隆 `~/.local/share/conference-map-maintain` 里工作，每次先重置到 origin/main，不碰任何人正在编辑的工作区。日志在 `~/Library/Logs/conference-map-maintain.log`，失败时会弹 macOS 通知。
-- 每次从 `check_stale.scan()` 取最紧急的至多 8 条，交给 GPT（`gpt-6.2-astra`，开网页搜索，只能写这个克隆，命令不能联网，所以推不了代码）。GPT 按 `scripts/maintain_prompt.md` 去官网核对，改 `disciplines/*.yml`，每核对一条就写上 `checked` 日期。没有条目时不调用 GPT。
+- 所有者的 Mac 上有一个 LaunchAgent `io.github.xzx34.conference-map.maintain`，每周一 09:30（太平洋时间）运行 `scripts/maintain.py`；所有者 2026-12-02 定为每周一次。Mac 睡着时会在醒来后补跑，关机则跳到下周。它在单独的克隆 `~/.local/share/conference-map-maintain` 里工作，每次先重置到 origin/main，不碰任何人正在编辑的工作区。日志在 `~/Library/Logs/conference-map-maintain.log`，失败时会弹 macOS 通知。
+- 每次从 `check_stale.scan()` 取最紧急的至多 24 条，每 8 条开一个 GPT 会话（`gpt-6.2-astra`，开网页搜索，只能写这个克隆，命令不能联网，所以推不了代码），每批单独提交，最后一起推送；某一批出错只撤销那一批。截稿前后的提醒覆盖前后各一周，所以每个截止时间在截止前一周和截止后一周各核对一次，能赶上大多数延期。GPT 按 `scripts/maintain_prompt.md` 去官网核对，改 `disciplines/*.yml`，每核对一条就写上 `checked` 日期。没有条目时不调用 GPT。
 - `maintain.py` 只在这些条件都满足时才提交并推送：只改了清单上的那几届和系列（系列上只能写 `checked`，另外可以改 `scripts/geo_overrides.yml`），没有删除，改了内容的每一届都有 `source`，测试和 `--strict` 构建都通过。否则全部撤销并发通知。
 - GPT 改了某一届的内容（不只是写 `checked`）时，再开一个没看过前面过程的 GPT（只读，`scripts/maintain_verify_prompt.md`），打开 `source` 逐项找原文。它要照抄原句，脚本再打开现在的页面逐字查找。PDF、靠脚本渲染的页面、拦截脚本访问的网站（例如 historians.org 的 Cloudflare 返回 403）查不了，就以它的判断为准，提交说明里会写明哪些页面没能查；人机验证一律不绕过。找不到的那一届会被改回原样，保留 `checked`，上方加一行注释说明原因。起因：第一次试跑时，GPT 给 AHA 2027 加了“2026-02-15 23:59 太平洋时间”的截止时间，所引的官方页面现在只写着 2028 年会的截止日期；第二个 GPT 引用的原句也只在搜索引擎的旧缓存里，现行页面上没有。
 - 提交说明是两个 GPT 的报告（复核通过的附原文，没通过的附原因），标题以 “data: GPT checked” 开头。
 - 访客提的 issue 不交给 GPT：那是外人写的文字，交给能推代码的自动任务不安全，由维护会话处理。
-- 安装或重装：`.venv/bin/python scripts/maintain.py --install`；立即运行一次：`launchctl kickstart gui/$(id -u)/io.github.xzx34.conference-map.maintain`；停用：`--uninstall`。改了提示词或检查规则，推送到 main 后第二天自动生效。
+- 安装或重装：`.venv/bin/python scripts/maintain.py --install`；立即运行一次：`launchctl kickstart gui/$(id -u)/io.github.xzx34.conference-map.maintain`；停用：`--uninstall`。改了提示词或检查规则，推送到 main 后下一次运行自动生效。
 
 ## 数据规则（最重要）
 
