@@ -30,7 +30,8 @@ const wide = () => innerWidth >= 1024;
 
 let D = null, byId = new Map(), map = null, mapReady = false, cities = [], lastSet = [], popup = null;
 const PREF = `conf-map:${SLUG}`;
-const st = {when:'next12', open:false, sys:'', levels:{}, subs:[], sort:'ddl', proj: innerWidth < 700 ? 'globe' : 'mercator', q:'', cont:'', month:'', city:''};
+const st = {when:'next12', open:false, sys:'', levels:{}, subs:[], sort:'ddl', proj: innerWidth < 700 ? 'globe' : 'mercator', q:'', cont:'', month:'', city:'',
+  pick:'', focus:''};  // city: the list shows only this city (a dot was clicked); pick: the city with the open popup; focus: the list item that opened it
 
 /* ---------- prefs ---------- */
 function loadPrefs(){
@@ -56,7 +57,10 @@ const lvlIdx = k => sysDef().levels.findIndex(l => l[0] === k);
 const lvlColor = k => (sysDef().levels.find(l => l[0] === k) || [0, 0, '#7b8fa8'])[2];
 const lvlLabel = k => L((sysDef().levels.find(l => l[0] === k) || [0, k])[1]);
 const subLabel = k => L(D.subs[k]) || k;
-const selLevels = () => st.levels[sysDef().key] || sysDef().default;
+const allLevels = () => sysDef().levels.map(l => l[0]);
+/* The levels shown: the visitor's choice for this ranking system ([] = all), else its default. */
+const selLevels = () => { const all = allLevels(), v = (st.levels[sysDef().key] || sysDef().default).filter(k => all.includes(k)); return v.length ? v : all; };
+const allLevelsOn = () => selLevels().length === allLevels().length;
 
 /* ---------- data helpers ---------- */
 const ckey = l => l.lat + ',' + l.lon;
@@ -131,27 +135,32 @@ function keepFocus(fn){
 
 /* ---------- filter strip ---------- */
 const toggle = (arr, v) => arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v];
+/* Chips that start with "All" (levels, fields): "All" clears the choice ([]), another chip is
+   added or removed, and choosing none or every one of them is the same as "All". */
+const pick = (all, sel, v) => { if (!v) return []; const s = toggle(sel, v); return s.length === all.length ? [] : s; };
+/* One of: a segmented control. Any of: chips with "All". On or off: a switch. */
 function drawFilters(){
-  $('#f-when').innerHTML = `<i>${esc(tr('f.when'))}</i>` + WHEN.map(k => `<button class="chip" type="button" data-when="${k}">${esc(whenLabel(k))}</button>`).join('')
-    + `<button class="chip" type="button" data-open="1">${esc(tr('open'))}</button>`;
+  $('#f-when').innerHTML = `<i>${esc(tr('f.when'))}</i><span class="seg">` + WHEN.map(k => `<button type="button" data-when="${k}">${esc(whenLabel(k))}</button>`).join('') + '</span>'
+    + `<button class="sw" type="button" role="switch" data-open="1"><span class="track" aria-hidden="true"></span>${esc(tr('open'))}</button>`;
   const sys = $('#f-sys');
   sys.hidden = D.ranks.length < 2;
   sys.innerHTML = `<i>${esc(tr('f.sys'))}</i><span class="seg">` + D.ranks.map(r => `<button type="button" data-sys="${esc(r.key)}">${esc(L(r.name))}</button>`).join('') + '</span>';
   drawLevels();
-  $('#f-sub').innerHTML = `<i>${esc(tr('f.sub'))}</i><button class="chip" type="button" data-sub="">${esc(tr('sub.all'))}</button>`
+  $('#f-sub').innerHTML = `<i>${esc(tr('f.sub'))}</i><button class="chip" type="button" data-sub="">${esc(tr('all'))}</button>`
     + Object.keys(D.subs).map(k => `<button class="chip" type="button" data-sub="${esc(k)}">${esc(subLabel(k))}</button>`).join('');
   syncFilters();
 }
 function drawLevels(){
-  $('#f-rank').innerHTML = `<i>${esc(tr(D.ranks.length > 1 ? 'f.rank' : 'f.tier'))}</i>` + sysDef().levels.map(([k, l, c]) =>
+  $('#f-rank').innerHTML = `<i>${esc(tr(D.ranks.length > 1 ? 'f.rank' : 'f.tier'))}</i><button class="chip" type="button" data-lvl="">${esc(tr('all'))}</button>`
+    + sysDef().levels.map(([k, l, c]) =>
     `<button class="chip" type="button" data-lvl="${esc(k)}"><span class="dot" style="background:${esc(c)}"></span>${esc(L(l))}</button>`).join('');
 }
 function syncFilters(){
-  const on = (sel, f) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', f(b.dataset)));
+  const on = (sel, f, attr = 'aria-pressed') => document.querySelectorAll(sel).forEach(b => b.setAttribute(attr, f(b.dataset)));
   on('[data-when]', d => d.when === st.when);
-  on('[data-open]', () => st.open);
+  on('[data-open]', () => st.open, 'aria-checked');
   on('[data-sys]', d => d.sys === sysDef().key);
-  on('[data-lvl]', d => selLevels().includes(d.lvl));
+  on('[data-lvl]', d => d.lvl ? !allLevelsOn() && selLevels().includes(d.lvl) : allLevelsOn());
   on('[data-sub]', d => d.sub ? st.subs.includes(d.sub) : !st.subs.length);
   on('[data-sort]', d => d.sort === st.sort);
   on('[data-proj]', d => d.proj === st.proj);
@@ -235,7 +244,13 @@ function buildStyle(world){
     ],
   };
 }
-const padding = () => wide() ? {top: 50, bottom: 80, left: 90, right: Math.min(innerWidth * .4, 400) + 150} : {top: 40, bottom: 90, left: 40, right: 70};
+/* On a wide screen the list floats over the right of the map. Beside it the map keeps up to 134px
+   for labels, less where the whole world would otherwise not fit (1024-1240px, iPads lying down). */
+const padding = () => {
+  if (!wide()) return {top: 40, bottom: 90, left: 40, right: 70};
+  const panel = Math.min(innerWidth * .4, 400) + 16, spare = innerWidth - panel - 90 - 560;
+  return {top: 50, bottom: 80, left: 90, right: panel + Math.max(24, Math.min(134, spare))};
+};
 function fitView(animate = true){
   if (!map) return;
   const pts = cities.map(o => [o.lon, o.lat]);
@@ -269,23 +284,27 @@ function drawCities(set){
     o.confs.sort((a, b) => startOf(a) - startOf(b));
   }
   if (st.city && !m.has(st.city)) st.city = '';
+  if (st.pick && !m.has(st.pick)) st.pick = st.focus = '';
   if (!mapReady) return;
   map.getSource('cities').setData(cityGeo());
   map.removeFeatureState({source: 'countries'});
   for (const num of new Set(cities.map(o => o.num).filter(Boolean))) map.setFeatureState({source: 'countries', id: num}, {host: true});
 }
 const cityGeo = () => ({type: 'FeatureCollection', features: cities.map(o => ({type: 'Feature',
-  properties: {k: o.k, name: o.name, n: o.confs.length, r: rad(o.confs.length), c: lvlColor(o.best), soon: o.soon, sel: o.k === st.city},
+  properties: {k: o.k, name: o.name, n: o.confs.length, r: rad(o.confs.length), c: lvlColor(o.best), soon: o.soon, sel: o.k === st.pick},
   geometry: {type: 'Point', coordinates: [o.lon, o.lat]}}))});
 function popupHtml(o){
   return `<div class="pop"><h3>${esc(placeName(o.name, o.cc, o.country))}</h3><ul>` + o.confs.map(c =>
     `<li><a href="${safeUrl(c.link)}" target="_blank" rel="noopener"><i style="background:${esc(lvlColor(lvlOf(c)))}"></i>${esc(c.title)} ${c.year}</a><span>${esc(fmtRange(c))}</span></li>`).join('') + '</ul></div>';
 }
 const labelPopup = () => popup?.getElement()?.querySelector('.maplibregl-popup-close-button')?.setAttribute('aria-label', tr('popup.close'));
-function openCity(k, fly, nearLng){
+/* A click on a dot opens its popup and narrows the list to that city; a click on a list item
+   (focus = its id) opens the popup of its city and leaves the list as it is. */
+function openCity(k, {fly = false, nearLng = null, focus = ''} = {}){
   const o = cities.find(o => o.k === k); if (!o) return;
   if (popup){ const old = popup; popup = null; old.remove(); }
-  st.city = k;
+  if (!focus) st.city = k; else if (st.city !== k) st.city = '';
+  st.pick = k; st.focus = focus;
   map.getSource('cities').setData(cityGeo());
   // Zoomed out, several copies of the world are on screen: anchor the popup on
   // the copy that was clicked, not the one MapLibre would pick (maybe under the list).
@@ -294,7 +313,12 @@ function openCity(k, fly, nearLng){
     .setLngLat([lon, o.lat]).setHTML(popupHtml(o)).addTo(map);
   p.cityKey = k;
   // closing the popup also clears the city filter it stands for
-  p.on('close', () => { if (popup === p && st.city === k){ popup = null; st.city = ''; map.getSource('cities').setData(cityGeo()); renderList(); } });
+  p.on('close', () => {
+    if (popup !== p) return;
+    popup = null; st.pick = st.focus = '';
+    if (st.city === k) st.city = '';
+    map.getSource('cities').setData(cityGeo()); renderList();
+  });
   labelPopup();
   if (fly) map.easeTo({center: [o.lon, o.lat], zoom: Math.max(map.getZoom(), 4), padding: padding(), duration: reduceMotion ? 0 : 800});
   renderList();
@@ -309,7 +333,7 @@ function pulse(ts){
   map.setPaintProperty('pulse', 'circle-stroke-opacity', .85 * (1 - p));
 }
 function initMap(world){
-  map = new maplibregl.Map({container: 'map', style: buildStyle(world), center: [15, 25], zoom: 1, minZoom: .3, maxZoom: 9,
+  map = new maplibregl.Map({container: 'map', style: buildStyle(world), center: [15, 25], zoom: 1, minZoom: 0, maxZoom: 9,
     attributionControl: false, renderWorldCopies: true, dragRotate: false, pitchWithRotate: false, touchPitch: false,
     locale: {'Map.Title': tr('map'), 'Popup.Close': tr('popup.close')}});
   map.touchZoomRotate.disableRotation();
@@ -322,7 +346,7 @@ function initMap(world){
   });
   map.on('mouseenter', 'dots', () => { map.getCanvas().style.cursor = 'pointer'; });
   map.on('mouseleave', 'dots', () => { map.getCanvas().style.cursor = ''; });
-  map.on('click', 'dots', e => { const f = e.features[0]; if (f) openCity(f.properties.k, false, e.lngLat.lng); });
+  map.on('click', 'dots', e => { const f = e.features[0]; if (f) openCity(f.properties.k, {nearLng: e.lngLat.lng}); });
   map.on('error', e => console.warn('map:', e.error?.message || e));
 }
 
@@ -371,7 +395,7 @@ function item({c, n}, t){
   const big = ddl ? `<b data-at="${n.t}">${countdown(n.t - t)}</b>` : c.start ? `<b>${tr('md', ...md(c.start))}</b>` : `<b>${esc(tr('tbd'))}</b>`;
   const small = n ? (ddl ? `<span>${esc(tr('kind.' + n.k))}${n.round > 1 ? esc(tr('round', n.round)) : ''}</span><span>${esc(fmtDL(n.t))}</span>`
     : tr('due', n.k, Math.max(1, Math.floor((n.t - t) / DAY)))) : lines(status(c, t));
-  const cls = ddl && n.t - t < 7 * DAY ? ' soon' : !n && st.sort === 'ddl' ? ' past' : '';
+  const cls = (ddl && n.t - t < 7 * DAY ? ' soon' : !n && st.sort === 'ddl' ? ' past' : '') + (c.id === st.focus ? ' on' : '');
   const lv = lvlOf(c), tip = n ? tr('official', n.raw, c.tz) : '';
   // second line: the Chinese name in Chinese, the full official name in English
   const alt = c.title_zh ? (zh() ? c.title_zh : c.full) : '';
@@ -416,8 +440,8 @@ function draw({refit = false} = {}){
   lastSet = B.filter(c => byCont(c) && byMonth(c));
   drawCities(lastSet);
   if (popup?.isOpen()){  // refresh the open popup, or close it if its city is filtered out
-    const o = st.city === popup.cityKey && cities.find(o => o.k === st.city);
-    if (o){ popup.setHTML(popupHtml(o)); labelPopup(); } else { const old = popup; popup = null; old.remove(); }
+    const o = cities.find(o => o.k === popup.cityKey);
+    if (o){ popup.setHTML(popupHtml(o)); labelPopup(); } else { const old = popup; popup = null; old.remove(); st.pick = st.focus = ''; }
   }
   if (refit) fitView();
   drawList();
@@ -431,8 +455,8 @@ document.querySelector('.filters').addEventListener('click', e => {
   if (d.when){ st.when = d.when; st.month = ''; }
   else if (d.open) st.open = !st.open;
   else if (d.sys){ st.sys = d.sys; drawLevels(); }
-  else if (d.lvl){ let l = toggle(selLevels(), d.lvl); if (!l.length) l = sysDef().levels.map(x => x[0]); st.levels = {...st.levels, [sysDef().key]: l}; }
-  else if ('sub' in d) st.subs = d.sub ? toggle(st.subs, d.sub) : [];
+  else if ('lvl' in d) st.levels = {...st.levels, [sysDef().key]: pick(allLevels(), allLevelsOn() ? [] : selLevels(), d.lvl)};
+  else if ('sub' in d) st.subs = pick(Object.keys(D.subs), st.subs, d.sub);
   else return;
   render();
 });
@@ -456,9 +480,9 @@ let qTimer;
 $('#q').addEventListener('input', e => { clearTimeout(qTimer); qTimer = setTimeout(() => { st.q = e.target.value; st.city = ''; render(); }, 150); });
 function focusConf(li){
   const c = byId.get(li.dataset.id); if (!c || !mapReady) return;
-  const l = c.locs.find(l => !st.cont || l.cont === st.cont); if (!l) return;
+  const l = c.locs.find(l => ckey(l) === st.city) || c.locs.find(l => !st.cont || l.cont === st.cont); if (!l) return;
   if (!wide()) document.querySelector('.stage').scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'start'});
-  openCity(ckey(l), true);
+  openCity(ckey(l), {fly: true, focus: c.id});
 }
 $('#list').addEventListener('click', e => { if (e.target.closest('a')) return; const li = e.target.closest('.item'); if (li) focusConf(li); });
 $('#list').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('item')) focusConf(e.target); });

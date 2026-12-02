@@ -20,6 +20,7 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT = "cs"
+SITE_DESC = "学术会议的举办城市、会期和投稿截止时间，标在一张世界地图上。学科："
 
 # Short names for the discipline bar.
 NAV_ZH = {"cs": "计算机", "medicine": "医学", "life": "生命科学", "physics": "物理与天文", "chemistry": "化学与材料",
@@ -37,7 +38,13 @@ REDIRECT = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>Conference Map</title>
+<meta name="description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Conference Map">
+<meta property="og:title" content="Conference Map">
+<meta property="og:description" content="{desc}">
 {canonical}
+{social}
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta http-equiv="refresh" content="0; url={target}">
 <script>location.replace("{target}" + location.search + location.hash)</script>
@@ -66,6 +73,18 @@ def fill(tpl: str, **kw) -> str:
 
 def canonical(site_url, path):
     return f'<link rel="canonical" href="{e(site_url.rstrip("/") + "/" + path)}">' if site_url else ""
+
+
+def social(site_url, path):
+    """Link preview: the picture needs an absolute URL, so it is only added when --site-url is known.
+    site/assets/og.jpg is made with scripts/screenshot.mjs."""
+    if not site_url:
+        return ""
+    base = site_url.rstrip("/") + "/"
+    return (f'<meta property="og:url" content="{e(base + path)}">\n'
+            f'<meta property="og:image" content="{e(base)}assets/og.jpg">\n'
+            '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            '<meta name="twitter:card" content="summary_large_image">')
 
 
 def main():
@@ -97,7 +116,8 @@ def main():
         page = fill(tpl, TITLE=e(f"{name} · Conference Map"), TITLE_EN=e(f"{name_en} · Conference Map"),
                     DESC=e(desc), SLUG=e(d["slug"]), NAME=e(name), NAME_EN=e(name_en),
                     RANK_KEY=rank_key, RANK_LABEL=rank_label, NAV=nav(pub, d["slug"], "../", ix), LOGO=LOGO,
-                    HOME=f"../{DEFAULT}/{ix}", CANONICAL=canonical(args.site_url, d["slug"] + "/"))
+                    HOME=f"../{DEFAULT}/{ix}", CANONICAL=canonical(args.site_url, d["slug"] + "/"),
+                    SOCIAL=social(args.site_url, d["slug"] + "/"))
         os.makedirs(os.path.join(args.site, d["slug"]), exist_ok=True)
         with open(os.path.join(args.site, d["slug"], "index.html"), "w", encoding="utf-8") as fh:
             fh.write(page)
@@ -112,7 +132,9 @@ def main():
 
     target = f"{DEFAULT}/{ix}"
     with open(os.path.join(args.site, "index.html"), "w", encoding="utf-8") as fh:
-        fh.write(REDIRECT.format(target=target, canonical=canonical(args.site_url, f"{DEFAULT}/")))
+        fh.write(REDIRECT.format(target=target, canonical=canonical(args.site_url, f"{DEFAULT}/"),
+                                 social=social(args.site_url, ""),
+                                 desc=e(SITE_DESC + "、".join(NAV_ZH.get(d["slug"], d["name"]) for d in pub) + "。")))
 
     if args.site_url:
         base = args.site_url.rstrip("/") + "/"

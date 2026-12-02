@@ -7,6 +7,7 @@
  *   data-t="key"        text from the table below
  *   data-t-ph="key"     placeholder from the table
  *   data-t-aria="key"   aria-label from the table
+ *   data-t-title="key"  title (tooltip) from the table
  *   data-zh / data-en   page-specific text written by scripts/build_pages.py
  *
  * Language: ?lang=zh|en, else the visitor's last choice, else the browser. */
@@ -18,10 +19,10 @@ const s = (n, one, many) => n === 1 ? one : many;
 
 const S = {
   zh: {
-    'lang': 'EN', 'lang.aria': 'EN: Switch to English', 'star': 'Star',
+    'lang': 'EN', 'lang.aria': 'EN: Switch to English', 'star': 'Star', 'star.title': '在 GitHub 上给本项目点 Star',
     'nav': '学科', 'search': '搜索会议、城市或国家', 'filters': '筛选',
     'f.when': '时间', 'f.sys': '分级标准', 'f.rank': '等级', 'f.tier': '级别', 'f.sub': '领域',
-    'when.next12': '未来 12 个月', 'when.year': y => `${y}年`, 'when.all': '全部', 'open': '仍可投稿', 'sub.all': '全部',
+    'when.next12': '未来 12 个月', 'when.year': y => `${y}年`, 'when.all': '全部', 'open': '仍可投稿', 'all': '全部',
     'map': '会议举办城市地图', 'proj': '投影', 'proj.flat': '平面', 'proj.globe': '球面', 'zoom.in': '放大', 'zoom.out': '缩小',
     'panel': '会议列表', 'by.cont': '按大洲', 'by.month': '按月份',
     'sort': '排序', 'sort.ddl': '截稿', 'sort.event': '会期', 'popup.close': '关闭', 'tbd': '待定',
@@ -55,10 +56,10 @@ const S = {
     'foot.gen': d => `数据更新于 ${d} · <a href="${REPO}">GitHub</a>`,
   },
   en: {
-    'lang': '中文', 'lang.aria': '中文：切换到中文', 'star': 'Star',
+    'lang': '中文', 'lang.aria': '中文：切换到中文', 'star': 'Star', 'star.title': 'Star this project on GitHub',
     'nav': 'Disciplines', 'search': 'Search conferences, cities, countries', 'filters': 'Filters',
     'f.when': 'Time', 'f.sys': 'Ranking', 'f.rank': 'Rank', 'f.tier': 'Tier', 'f.sub': 'Field',
-    'when.next12': 'Next 12 months', 'when.year': y => `${y}`, 'when.all': 'All', 'open': 'Open for submissions', 'sub.all': 'All',
+    'when.next12': 'Next 12 months', 'when.year': y => `${y}`, 'when.all': 'All', 'open': 'Open for submissions', 'all': 'All',
     'map': 'Map of host cities', 'proj': 'Projection', 'proj.flat': 'Flat', 'proj.globe': 'Globe', 'zoom.in': 'Zoom in', 'zoom.out': 'Zoom out',
     'panel': 'Conference list', 'by.cont': 'By continent', 'by.month': 'By month',
     'sort': 'Sort by', 'sort.ddl': 'Deadline', 'sort.event': 'Conference date', 'popup.close': 'Close', 'tbd': 'TBA',
@@ -116,6 +117,7 @@ function apply(){
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll('[data-t-ph]').forEach(el => { el.placeholder = t(el.dataset.tPh); });
   document.querySelectorAll('[data-t-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.tAria)); });
+  document.querySelectorAll('[data-t-title]').forEach(el => { el.title = t(el.dataset.tTitle); });
   document.querySelectorAll('[data-zh]').forEach(el => { el.textContent = el.dataset[lang] ?? el.dataset.zh; });
   const b = document.getElementById('lang');
   if (b) b.lang = lang === 'zh' ? 'en' : 'zh-CN';  // the button names the other language

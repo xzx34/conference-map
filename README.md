@@ -6,6 +6,8 @@
 
 学术会议的举办城市、会期和投稿截止时间，标在一张世界地图上。界面有中文和英文两种。
 
+[![Conference Map 的计算机学科页面](site/assets/og.jpg)](https://xzx34.github.io/conference-map/)
+
 [English](#english)
 
 ## 收录范围

@@ -2,7 +2,10 @@
    Colours: ground #061629, land #0f2d4d, sky #7cc8ff, pink #ff5c8a, amber #ffb547 (dark only).
    Type: Hanken Grotesk for Latin and figures, the system CJK sans for Chinese, Noto Sans for map labels.
    Layout: from 1024px the map fills the stage with the list floating on the right; below, map, stats
-   and list are stacked. */
+   and list are stacked.
+   Controls: the discipline bar is navigation (underlined tab); a segmented control picks one of
+   several; chips pick any number, starting with "All"; a switch is on or off. The Star link is the
+   one filled button in the top bar. */
 :root{color-scheme:dark;--bg:#061629;--sea:#071c33;--land:#0f2d4d;--edge:#234d78;--panel:rgba(6,22,41,.86);--line:rgba(140,200,255,.13);--ink:#eef5fb;--mute:#93abc4;--faint:#5f7b97;--sky:#7cc8ff;--pink:#ff5c8a;--amber:#ffb547;--soft:rgba(124,200,255,.08);--r:14px;--pw:400px}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
@@ -18,31 +21,40 @@ input:focus-visible,button:focus-visible,a:focus-visible,[tabindex]:focus-visibl
 .brand b{font-size:19px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
 .disc{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:0 1 auto}
 .disc::-webkit-scrollbar{display:none}
-.disc a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:8px 11px;border-radius:999px;white-space:nowrap}
+.disc a{position:relative;flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:9px 10px;border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
 .disc a:hover{color:var(--ink);background:var(--soft)}
-.disc a[aria-current=page]{color:var(--bg);background:var(--ink);font-weight:600}
+.disc a[aria-current=page]{color:var(--ink);font-weight:600}
+.disc a[aria-current=page]::after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:2px;border-radius:1px;background:var(--pink)}
 .search{flex:1 1 0;min-width:140px;max-width:300px;margin-left:auto}  /* gives up its width before the discipline bar does */
 .search input{width:100%;height:40px;border-radius:999px;border:1px solid var(--edge);background:#0a2340;color:var(--ink);font:15px "Hanken Grotesk",system-ui,sans-serif;padding:0 16px}
 .search input::placeholder{color:var(--faint)}
 .lang{flex:none;height:40px;min-width:52px;padding:0 14px;border-radius:999px;border:1px solid var(--edge);background:transparent;color:var(--mute);cursor:pointer;font-size:14px;font-weight:600;transition:color .15s,border-color .15s}
 .lang:hover{color:var(--ink);border-color:var(--sky)}
-.star{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--edge);color:var(--mute);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;transition:color .15s,border-color .15s}
-.star:hover{color:var(--ink);border-color:var(--sky)}
+.star{flex:none;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 15px 0 13px;border-radius:999px;background:var(--amber);color:var(--bg);text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap;transition:background .15s,box-shadow .15s}
+.star:hover{background:#ffc56b;box-shadow:0 0 0 4px rgba(255,181,71,.2)}
 .star svg{width:16px;height:16px;flex:none;fill:currentColor}
-.star b{font-weight:600;font-variant-numeric:tabular-nums;padding-left:8px;border-left:1px solid var(--edge)}
+.star b{font-weight:700;font-variant-numeric:tabular-nums;padding-left:9px;border-left:1px solid rgba(6,22,41,.28)}
 
 /* ---------- filter strip ---------- */
 .filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px max(2vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:relative;z-index:4}
 .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .row[hidden]{display:none}
 .row>i{font-style:normal;color:var(--mute);font-size:13px;margin-right:2px;flex:none;white-space:nowrap}
-.chip{flex:none;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--edge);background:transparent;cursor:pointer;font-size:13.5px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:background .15s,border-color .15s}
-.chip:hover{border-color:var(--sky)}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.chip{flex:none;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--edge);background:transparent;color:var(--mute);cursor:pointer;font-size:13.5px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--sky);color:var(--ink)}
+.chip[aria-pressed=true]{background:rgba(124,200,255,.22);border-color:var(--sky);color:var(--ink)}
 .chip .dot{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(6,22,41,.6)}
-.seg{display:inline-flex;border:1px solid var(--edge);border-radius:999px;padding:2px;background:rgba(6,22,41,.6)}
+.seg{flex:none;display:inline-flex;border:1px solid var(--edge);border-radius:999px;padding:2px;background:rgba(6,22,41,.6)}
 .seg button{border:0;background:none;border-radius:999px;min-height:28px;padding:0 12px;cursor:pointer;font-size:13.5px;color:var(--mute);white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--sky);color:var(--bg);font-weight:600}
+.sw{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 4px;border:0;background:none;color:var(--mute);cursor:pointer;font-size:13.5px;white-space:nowrap}
+.sw .track{position:relative;width:32px;height:18px;border-radius:999px;border:1px solid var(--edge);background:#0a2340;flex:none;transition:background .15s,border-color .15s}
+.sw .track::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--mute);transition:transform .15s,background .15s}
+.sw:hover{color:var(--ink)}
+.sw:hover .track{border-color:var(--sky)}
+.sw[aria-checked=true]{color:var(--ink)}
+.sw[aria-checked=true] .track{background:var(--sky);border-color:var(--sky)}
+.sw[aria-checked=true] .track::after{transform:translateX(14px);background:var(--bg)}
 
 /* ---------- stage: map + floating board ---------- */
 .stage{position:relative}
@@ -91,6 +103,7 @@ input:focus-visible,button:focus-visible,a:focus-visible,[tabindex]:focus-visibl
 .item{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:14px;padding:11px 18px;border-top:1px solid var(--line);cursor:pointer}
 .item:first-child{border-top:0}
 .item:hover{background:var(--soft)}
+.item.on{background:rgba(124,200,255,.1);box-shadow:inset 3px 0 0 var(--sky)}
 .when{text-align:right;font-variant-numeric:tabular-nums;line-height:1.1}
 .when b{display:block;font-size:25px;font-weight:800;letter-spacing:-.02em}
 .when b small{font-size:12px;font-weight:600;margin-left:1px;color:var(--mute)}
@@ -142,6 +155,7 @@ input:focus-visible,button:focus-visible,a:focus-visible,[tabindex]:focus-visibl
   .filters{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:8px}
   .row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   .row::-webkit-scrollbar{display:none}
+  #f-when{flex-wrap:wrap}  /* the switch would be scrolled out of sight */
   .tally{grid-template-columns:minmax(0,1fr)}
   .item{grid-template-columns:5em minmax(0,1fr);gap:10px;padding:10px 16px}
   .when b{font-size:21px}
