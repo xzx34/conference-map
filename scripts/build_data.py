@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build one data file per discipline for the Conference Atlas site.
+"""Build one data file per discipline for the Conference Map site.
 
 Sources
   * cs          - ccfddl/ccf-deadlines (cloned to --src), synced daily in CI
@@ -7,7 +7,7 @@ Sources
 
 Outputs
   * site/data/<slug>.json   conferences with geocoded locations and UTC deadlines
-  * site/data/manifest.json per-discipline summary for the hub page
+  * site/data/manifest.json per-discipline counts, read by build_pages.py
 
 Geocoding is offline: city names are matched against the GeoNames city
 database shipped in the `geonamescache` package, restricted by the country
@@ -100,12 +100,11 @@ COUNTRY_ALIASES = {
     "macao": "MO", "macausar": "MO", "macaosar": "MO", "taiwan": "TW", "vietnam": "VN",
     "russia": "RU", "stkitts": "KN",
 }
+# GeoNames English names that read badly mid-sentence ("Eindhoven, The Netherlands").
+COUNTRY_NAME_FIX = {"NL": "Netherlands"}
 # Hong Kong, Macao and Taiwan are written "..., China" in the data; their own
 # GeoNames codes win over CN when both appear.
 PREFERRED_CC = ("HK", "MO", "TW")
-
-CONTINENT_ZH = {"AS": "亚洲", "EU": "欧洲", "NA": "北美洲", "SA": "南美洲",
-                "OC": "大洋洲", "AF": "非洲", "AN": "南极洲"}
 
 ONLINE_WORDS = {"online", "virtual"}
 TBD_WORDS = {"tbd", "tba", "tbc", ""}
@@ -180,7 +179,7 @@ class Geocoder:
             "label": label,
             "city": name,
             "cc": cc,
-            "country": country.get("name", cc),
+            "country": COUNTRY_NAME_FIX.get(cc, country.get("name", cc)),
             "cont": country.get("continentcode", ""),
             "num": country.get("isonumeric"),
             "lat": round(city["latitude"], 4),
@@ -196,7 +195,7 @@ class Geocoder:
             o = self.overrides[k]
             country = self.countries.get(o["cc"], {})
             return {"label": label, "city": o["city"], "cc": o["cc"],
-                    "country": country.get("name", o["cc"]),
+                    "country": COUNTRY_NAME_FIX.get(o["cc"], country.get("name", o["cc"])),
                     "cont": country.get("continentcode", ""), "num": country.get("isonumeric"),
                     "lat": o["lat"], "lon": o["lon"]}
         segs = [s.strip() for s in re.split(r",|，", label) if s.strip()]
@@ -347,22 +346,48 @@ def parse_timeline(timeline, tzname: str):
 ORDER = ["cs", "medicine", "life", "physics", "chemistry", "math", "earth", "engineering", "econ", "social"]
 
 PINK, AMBER, SKY, WHITE, GREY = "#ff5c8a", "#ffb547", "#7cc8ff", "#eef4fa", "#7b8fa8"
+# Labels are a plain string when both languages use the same text, else {"zh", "en"}.
+UNRANKED = {"zh": "未收录", "en": "Unranked"}
 RANKS_CS = [
     {"key": "ccf", "name": "CCF", "default": ["A"],
-     "levels": [["A", "CCF-A", PINK], ["B", "CCF-B", SKY], ["C", "CCF-C", WHITE], ["N", "非 CCF", GREY]]},
+     "levels": [["A", "CCF-A", PINK], ["B", "CCF-B", SKY], ["C", "CCF-C", WHITE],
+                ["N", {"zh": "非 CCF", "en": "Not in CCF"}, GREY]]},
     {"key": "core", "name": "CORE", "default": ["A*"],
-     "levels": [["A*", "A*", PINK], ["A", "A", AMBER], ["B", "B", SKY], ["C", "C", WHITE], ["N", "未收录", GREY]]},
-    {"key": "thcpl", "name": "清华 TH-CPL", "default": ["A"],
-     "levels": [["A", "A 类", PINK], ["B", "B 类", SKY], ["N", "未收录", GREY]]},
+     "levels": [["A*", "A*", PINK], ["A", "A", AMBER], ["B", "B", SKY], ["C", "C", WHITE], ["N", UNRANKED, GREY]]},
+    {"key": "thcpl", "name": {"zh": "清华 TH-CPL", "en": "Tsinghua TH-CPL"}, "default": ["A"],
+     "levels": [["A", {"zh": "A 类", "en": "A"}, PINK], ["B", {"zh": "B 类", "en": "B"}, SKY], ["N", UNRANKED, GREY]]},
 ]
 RANKS_TIER = [
-    {"key": "tier", "name": "级别", "default": ["1", "2"],
-     "levels": [["1", "旗舰", PINK], ["2", "重要", SKY]]},
+    {"key": "tier", "name": {"zh": "级别", "en": "Tier"}, "default": ["1", "2"],
+     "levels": [["1", {"zh": "旗舰", "en": "Flagship"}, PINK], ["2", {"zh": "重要", "en": "Major"}, SKY]]},
 ]
-CS_META = {
-    "slug": "cs", "name": "计算机科学", "name_en": "Computer Science",
-    "blurb": "CCF 推荐会议及更多计算机会议，可按 CCF、CORE、清华 TH-CPL 分级查看。",
+CS_META = {"slug": "cs", "name": "计算机科学", "name_en": "Computer Science"}
+# Short labels for the ccf-deadlines sub-fields (its own names are long).
+CS_SUBS = {
+    "AI": {"zh": "人工智能", "en": "AI"},
+    "CG": {"zh": "图形与多媒体", "en": "Graphics & Multimedia"},
+    "CT": {"zh": "计算理论", "en": "Theory"},
+    "DB": {"zh": "数据库与挖掘", "en": "Databases & Data Mining"},
+    "DS": {"zh": "体系结构与并行", "en": "Architecture & Parallel"},
+    "HI": {"zh": "人机交互", "en": "HCI"},
+    "MX": {"zh": "交叉与综合", "en": "Interdisciplinary"},
+    "NW": {"zh": "计算机网络", "en": "Networking"},
+    "SC": {"zh": "网络与信息安全", "en": "Security"},
+    "SE": {"zh": "软件工程", "en": "Software Engineering"},
 }
+
+
+def sub_labels(subs: dict, where: str) -> dict:
+    """Curated `subs`: code -> {zh, en}. A bare string is taken as Chinese only."""
+    out = {}
+    for code, v in (subs or {}).items():
+        if isinstance(v, dict) and v.get("zh") and v.get("en"):
+            out[str(code)] = {"zh": str(v["zh"]), "en": str(v["en"])}
+        else:
+            zh = v.get("zh") if isinstance(v, dict) else v
+            print(f"warning: {where}: sub-field {code} has no English label", file=sys.stderr)
+            out[str(code)] = {"zh": str(zh), "en": str(code)}
+    return out
 
 
 def edition_record(series: dict, c: dict, rank: dict, geo: Geocoder, cache: dict, unresolved: dict):
@@ -405,9 +430,8 @@ def edition_record(series: dict, c: dict, rank: dict, geo: Geocoder, cache: dict
 
 def load_cs(src: str, min_year: int, geo, cache, unresolved):
     types = yaml.safe_load(open(os.path.join(src, "conference", "types.yml"), encoding="utf-8"))
-    short = {"AI": "人工智能", "CG": "图形与多媒体", "CT": "计算理论", "DB": "数据库与挖掘", "DS": "体系结构与并行",
-             "HI": "人机交互", "MX": "交叉与综合", "NW": "计算机网络", "SC": "网络与信息安全", "SE": "软件工程"}
-    meta = dict(CS_META, subs={t["sub"]: short.get(t["sub"], t["name"]) for t in types}, ranks=RANKS_CS,
+    subs = {t["sub"]: CS_SUBS.get(t["sub"], {"zh": t["name"], "en": t.get("name_en") or t["name"]}) for t in types}
+    meta = dict(CS_META, subs=subs, ranks=RANKS_CS,
                 source={"name": "ccfddl/ccf-deadlines", "url": "https://github.com/ccfddl/ccf-deadlines"})
     confs = []
     for f in sorted(glob.glob(os.path.join(src, "conference", "*", "*.yml"))):
@@ -431,7 +455,7 @@ def load_curated(path: str, min_year: int, geo, cache, unresolved):
     d = doc.get("discipline") or {}
     meta = {
         "slug": d["slug"], "name": d["name"], "name_en": d.get("name_en", ""),
-        "blurb": d.get("blurb", ""), "subs": d.get("subs") or {}, "ranks": RANKS_TIER,
+        "subs": sub_labels(d.get("subs"), path), "ranks": RANKS_TIER,
         "source": {"name": f"disciplines/{os.path.basename(path)}", "url": ""},
     }
     confs = []
@@ -458,23 +482,10 @@ def write_if_changed(path: str, payload: dict):
 
 
 def summary(meta: dict, confs: list, generated: str):
-    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    upcoming = sorted(
-        ({"title": c["title"], "year": c["year"], "k": x["k"], "at": x["at"]}
-         for c in confs for x in c["dl"] if x["k"] in ("abstract", "paper") and x["at"] and x["at"] > now),
-        key=lambda u: u["at"])
-    pts = {}
-    for c in confs:
-        for l in c["locs"]:
-            k = (l["lon"], l["lat"])
-            pts[k] = pts.get(k, 0) + 1
+    """Only what changes with the data itself, so an unchanged day leaves no diff."""
     return {
-        "slug": meta["slug"], "name": meta["name"], "name_en": meta["name_en"], "blurb": meta["blurb"],
-        "count": len(confs), "series": len({c["title"] for c in confs}), "cities": len(pts),
-        "countries": len({l["cc"] for c in confs for l in c["locs"]}),
-        "upcoming": upcoming[:8],
-        "points": sorted([[lon, lat, n] for (lon, lat), n in pts.items()], key=lambda p: -p[2]),
-        "generated": generated,
+        "slug": meta["slug"], "name": meta["name"], "name_en": meta["name_en"],
+        "count": len(confs), "series": len({c["title"] for c in confs}), "generated": generated,
     }
 
 
@@ -508,7 +519,7 @@ def main():
     manifest = []
     for meta, confs in loaded:
         confs.sort(key=lambda x: (x["start"] or f"{x['year']}-12-31", x["title"]))
-        payload = dict(meta, generated=now, continents=CONTINENT_ZH, confs=confs)
+        payload = dict(meta, generated=now, confs=confs)
         path = os.path.join(args.out, f"{meta['slug']}.json")
         write_if_changed(path, payload)
         manifest.append(summary(meta, confs, payload["generated"]))

@@ -2,13 +2,12 @@ discipline:
   slug: math
   name: 数学与统计
   name_en: Mathematics & Statistics
-  blurb: 数学、应用数学、运筹优化与统计学规模最大、最具影响力的国际大会与年会。
   subs:
-    PURE: 基础数学
-    APPL: 应用与计算数学
-    STAT: 统计与概率
-    OPT: 运筹优化
-    GEN: 综合
+    PURE: {zh: "基础数学", en: "Pure Mathematics"}
+    APPL: {zh: "应用与计算数学", en: "Applied & Computational Mathematics"}
+    STAT: {zh: "统计与概率", en: "Statistics & Probability"}
+    OPT: {zh: "运筹优化", en: "Optimization & Operations Research"}
+    GEN: {zh: "综合", en: "General"}
 
 series:
   - title: ICM

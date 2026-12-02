@@ -2,14 +2,13 @@ discipline:
   slug: medicine
   name: 医学
   name_en: Medicine
-  blurb: 临床医学各主要专科规模最大、最具影响力的年会与学术大会。
   subs:
-    ONC: 肿瘤
-    HEM: 血液
-    CARD: 心血管
-    ENDO: 内分泌与代谢
-    RESP: 呼吸
-    GI: 消化
+    ONC: {zh: "肿瘤", en: "Oncology"}
+    HEM: {zh: "血液", en: "Hematology"}
+    CARD: {zh: "心血管", en: "Cardiology"}
+    ENDO: {zh: "内分泌与代谢", en: "Endocrinology & Metabolism"}
+    RESP: {zh: "呼吸", en: "Respiratory Medicine"}
+    GI: {zh: "消化", en: "Gastroenterology"}
 
 series:
   # ---------------------------------------------------------------- ONC

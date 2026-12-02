@@ -8,13 +8,12 @@ out. They are never guessed.
 discipline:
   slug: physics                      # url segment, lowercase ascii
   name: 物理与天文                    # Chinese name shown on the page
-  name_en: Physics & Astronomy
-  blurb: 物理学与天文学各分支规模最大、最具影响力的年会与系列大会。   # <= 40 Chinese chars
-  subs:                              # sub-field code -> Chinese label (4-8 codes)
-    CM: 凝聚态与材料物理
-    HEP: 粒子、核与引力
-    ASTRO: 天文与天体物理
-    AMO: 原子分子与光学
+  name_en: Physics & Astronomy       # English name shown on the page
+  subs:                              # sub-field code -> label in both languages (4-8 codes)
+    CM: {zh: "凝聚态与材料物理", en: "Condensed Matter & Materials"}
+    HEP: {zh: "粒子与核物理", en: "Particle & Nuclear Physics"}
+    ASTRO: {zh: "天文与天体物理", en: "Astronomy & Astrophysics"}
+    AMO: {zh: "原子分子与光学", en: "Atomic, Molecular & Optical"}
 
 series:
   - title: APS March Meeting         # short name as commonly written
@@ -49,4 +48,6 @@ Rules
 - Skip anything that is already a computer-science conference in ccfddl/ccf-deadlines
   (e.g. ICRA, IROS, ICASSP, DAC, INFOCOM, ICC, GLOBECOM, ISMB, RECOMB).
 - Skip invitation-only meetings and predatory or commercial "conference series".
-- Quote YAML strings that contain ': ' or start with special characters.
+- Quote YAML strings that contain ': ' or start with special characters, and the `subs`
+  labels (an English label with a comma breaks the `{zh, en}` form otherwise).
+- Write labels plainly: the name of the field, no adjectives.

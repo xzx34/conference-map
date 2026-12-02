@@ -2,13 +2,12 @@ discipline:
   slug: physics
   name: 物理与天文
   name_en: Physics & Astronomy
-  blurb: 物理学与天文学各分支规模最大、最具影响力的年会与系列大会。
   subs:
-    GEN: 综合
-    HEP: 粒子与核物理
-    ASTRO: 天文与天体物理
-    AMO: 原子分子与光学
-    PLASMA: 等离子体
+    GEN: {zh: "综合", en: "General"}
+    HEP: {zh: "粒子与核物理", en: "Particle & Nuclear Physics"}
+    ASTRO: {zh: "天文与天体物理", en: "Astronomy & Astrophysics"}
+    AMO: {zh: "原子分子与光学", en: "Atomic, Molecular & Optical"}
+    PLASMA: {zh: "等离子体", en: "Plasma Physics"}
 
 series:
   # Since 2025 the APS March Meeting and April Meeting are held together as the

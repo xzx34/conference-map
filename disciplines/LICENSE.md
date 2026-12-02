@@ -6,7 +6,7 @@
 
 你可以复制、转载、修改并用于任何用途，包括商业用途，只需注明出处，例如：
 
-> 会议数据来自 顶会地图 Conference Map（https://github.com/xzx34/conference-map），CC BY 4.0
+> 会议数据来自 Conference Map（https://github.com/xzx34/conference-map），CC BY 4.0
 
 The curated conference data in this directory (`disciplines/*.yml`) and the
 files generated from it in `site/data/` (except `cs.json`) are licensed under

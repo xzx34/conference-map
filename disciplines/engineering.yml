@@ -2,12 +2,11 @@ discipline:
   slug: engineering
   name: 工程技术
   name_en: Engineering
-  blurb: 集成电路、光通信、微波、电力与控制等非计算机工程领域最具影响力的年会。
   subs:
-    IC: 集成电路与器件
-    PHOT: 光电、微波与通信
-    EE: 电力与电气
-    CTRL: 控制
+    IC: {zh: "集成电路与器件", en: "Circuits & Devices"}
+    PHOT: {zh: "光电、微波与通信", en: "Photonics, Microwaves & Communications"}
+    EE: {zh: "电力与电气", en: "Power & Energy"}
+    CTRL: {zh: "控制", en: "Control"}
 
 series:
   # ---------------------------------------------------------------- IC

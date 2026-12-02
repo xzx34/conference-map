@@ -2,14 +2,13 @@ discipline:
   slug: earth
   name: 地球与环境
   name_en: Earth & Environmental Sciences
-  blurb: 地球科学、大气海洋与生态环境领域规模最大、最具影响力的年会与系列大会。
   subs:
-    GEO: 地质与地球化学
-    ATM: 大气与气候
-    OCEAN: 海洋
-    ECO: 生态与环境
-    RS: 遥感与地理
-    GEN: 综合地球科学
+    GEO: {zh: "地质与地球化学", en: "Geology & Geochemistry"}
+    ATM: {zh: "大气与气候", en: "Atmosphere & Climate"}
+    OCEAN: {zh: "海洋", en: "Ocean Sciences"}
+    ECO: {zh: "生态与环境", en: "Ecology & Environment"}
+    RS: {zh: "遥感与地理", en: "Remote Sensing & Geography"}
+    GEN: {zh: "综合地球科学", en: "General Earth Sciences"}
 
 series:
   - title: AGU Annual Meeting

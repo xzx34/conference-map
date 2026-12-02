@@ -1,37 +1,41 @@
-/* 顶会地图 · discipline page
+/* Conference Map · discipline page
  * Loads ../data/<slug>.json (built by scripts/build_data.py) and the Natural
  * Earth outlines, renders host cities with MapLibre GL (flat or globe) and a
- * deadline board. Every value from the data is escaped before it reaches
- * innerHTML. */
+ * deadline list. Interface text comes from i18n.js (I18N.t). Every value from
+ * the data is escaped before it reaches innerHTML. */
 {
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl = u => /^https?:\/\//i.test(u || '') ? esc(u) : '#';
+const {t: tr, L} = I18N;
+const zh = () => I18N.lang === 'zh';
 const DAY = 864e5;
 const BASE = document.body.dataset.base || './';
 const SLUG = document.body.dataset.slug;
-const CONT = {AS:'亚洲',EU:'欧洲',NA:'北美洲',SA:'南美洲',OC:'大洋洲',AF:'非洲',XX:'线上/待定'};
 const CONT_ORDER = ['AS','EU','NA','SA','OC','AF','XX'];
-const KIND = {abstract:'摘要', paper:'全文'};
 const CN = {US:'美国',CN:'中国',HK:'中国香港',MO:'中国澳门',TW:'中国台湾',JP:'日本',KR:'韩国',SG:'新加坡',IN:'印度',VN:'越南',TH:'泰国',MY:'马来西亚',ID:'印度尼西亚',KH:'柬埔寨',AE:'阿联酋',TR:'土耳其',IL:'以色列',QA:'卡塔尔',SA:'沙特阿拉伯',PH:'菲律宾',
   GB:'英国',IE:'爱尔兰',FR:'法国',DE:'德国',IT:'意大利',ES:'西班牙',PT:'葡萄牙',NL:'荷兰',BE:'比利时',LU:'卢森堡',CH:'瑞士',AT:'奥地利',CZ:'捷克',SK:'斯洛伐克',PL:'波兰',HU:'匈牙利',RO:'罗马尼亚',BG:'保加利亚',GR:'希腊',CY:'塞浦路斯',HR:'克罗地亚',SI:'斯洛文尼亚',RS:'塞尔维亚',DK:'丹麦',SE:'瑞典',NO:'挪威',FI:'芬兰',IS:'冰岛',EE:'爱沙尼亚',LV:'拉脱维亚',LT:'立陶宛',MT:'马耳他',RU:'俄罗斯',UA:'乌克兰',
   CA:'加拿大',MX:'墨西哥',CR:'哥斯达黎加',PA:'巴拿马',BB:'巴巴多斯',KN:'圣基茨和尼维斯',CU:'古巴',PR:'波多黎各',BR:'巴西',AR:'阿根廷',CL:'智利',UY:'乌拉圭',CO:'哥伦比亚',PE:'秘鲁',
   AU:'澳大利亚',NZ:'新西兰',ZA:'南非',MA:'摩洛哥',EG:'埃及',KE:'肯尼亚',NG:'尼日利亚',RW:'卢旺达',TN:'突尼斯',ZM:'赞比亚',GH:'加纳',ET:'埃塞俄比亚'};
-const cn = (cc, en) => CN[cc] || en || cc;
+/* Country name in the interface language (the data carries the English name). */
+const country = (cc, en) => zh() ? CN[cc] || en || cc : en || cc;
+/* "City, Country", or just the city for city-states ("Singapore", "Hong Kong"). */
+const placeName = (city, cc, en) => { const c = country(cc, en); return c.toLowerCase() === String(city).toLowerCase() ? city : tr('place', city, c); };
 const now0 = new Date(), thisYear = now0.getFullYear();
-const WHEN = [['next12','未来 12 个月'],[String(thisYear),`${thisYear} 年`],[String(thisYear+1),`${thisYear+1} 年`],['all','全部']];
+const WHEN = ['next12', String(thisYear), String(thisYear + 1), 'all'];
+const whenLabel = k => k === 'next12' ? tr('when.next12') : k === 'all' ? tr('when.all') : tr('when.year', k);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wide = () => innerWidth >= 1024;
 
 let D = null, byId = new Map(), map = null, mapReady = false, cities = [], lastSet = [], popup = null;
-const PREF = `conf-atlas:${SLUG}`;
+const PREF = `conf-map:${SLUG}`;
 const st = {when:'next12', open:false, sys:'', levels:{}, subs:[], sort:'ddl', proj: innerWidth < 700 ? 'globe' : 'mercator', q:'', cont:'', month:'', city:''};
 
 /* ---------- prefs ---------- */
 function loadPrefs(){
   try{
     const v = JSON.parse(localStorage.getItem(PREF) || 'null') || {};
-    if (WHEN.some(w => w[0] === v.when)) st.when = v.when;
+    if (WHEN.includes(v.when)) st.when = v.when;
     if (typeof v.open === 'boolean') st.open = v.open;
     if (typeof v.sys === 'string') st.sys = v.sys;
     if (v.levels && typeof v.levels === 'object') st.levels = v.levels;
@@ -49,7 +53,8 @@ const sysDef = () => D.ranks.find(r => r.key === st.sys) || D.ranks[0];
 const lvlOf = c => c.rank[sysDef().key] ?? sysDef().levels.at(-1)[0];
 const lvlIdx = k => sysDef().levels.findIndex(l => l[0] === k);
 const lvlColor = k => (sysDef().levels.find(l => l[0] === k) || [0, 0, '#7b8fa8'])[2];
-const lvlLabel = k => (sysDef().levels.find(l => l[0] === k) || [0, k])[1];
+const lvlLabel = k => L((sysDef().levels.find(l => l[0] === k) || [0, k])[1]);
+const subLabel = k => L(D.subs[k]) || k;
 const selLevels = () => st.levels[sysDef().key] || sysDef().default;
 
 /* ---------- data helpers ---------- */
@@ -67,7 +72,9 @@ function prep(){
     c.e = c.end ? Date.parse(c.end + 'T23:59:59') : c.s;
     c.dl = c.dl.map(x => ({...x, t: x.at ? Date.parse(x.at) : null}));
     c.conts = c.locs.length ? [...new Set(c.locs.map(l => l.cont))] : ['XX'];
-    c.hay = [c.title, c.title_zh, c.full, c.society, c.place, c.year, D.subs[c.sub], ...c.locs.map(l => `${l.city} ${l.country} ${cn(l.cc)}`)].join(' ').toLowerCase();
+    // searchable in both languages, whichever one is on screen
+    const sub = D.subs[c.sub], subText = sub && typeof sub === 'object' ? `${sub.zh} ${sub.en}` : sub;
+    c.hay = [c.title, c.title_zh, c.full, c.society, c.place, c.year, subText, ...c.locs.map(l => `${l.city} ${l.country} ${CN[l.cc] || ''}`)].join(' ').toLowerCase();
     byId.set(c.id, c);
   }
 }
@@ -89,43 +96,42 @@ const byCity = c => !st.city || c.locs.some(l => ckey(l) === st.city);
 const pad = n => String(n).padStart(2, '0');
 const md = s => s.split('-').slice(1).map(Number);
 function fmtRange(c){
-  if (!c.start) return /tbd/i.test(c.date) || !c.date ? '日期待定' : c.date;
+  if (!c.start) return /tbd/i.test(c.date) || !c.date ? tr('dates.tba') : c.date;
   const [m1, d1] = md(c.start), [m2, d2] = md(c.end || c.start);
-  const y = c.start.slice(0, 4) === String(thisYear) ? '' : c.start.slice(0, 4) + '年';
-  if (m1 === m2) return d1 === d2 ? `${y}${m1}月${d1}日` : `${y}${m1}月${d1}–${d2}日`;
-  return `${y}${m1}月${d1}日–${m2}月${d2}日`;
+  const y = c.start.slice(0, 4) === String(thisYear) ? '' : c.start.slice(0, 4);
+  return tr('range', y, m1, d1, m2, d2);
 }
-function fmtDL(t){ const d = new Date(t); return `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+function fmtDL(t){ const d = new Date(t); return tr('dl', d.getMonth() + 1, d.getDate(), `${pad(d.getHours())}:${pad(d.getMinutes())}`); }
 function countdown(ms){
-  if (ms <= 0) return '已截止';
+  if (ms <= 0) return tr('cd.over');
   const d = Math.floor(ms / DAY);
-  if (d >= 1) return `${d}<small>天</small>`;
+  if (d >= 1) return tr('cd.d', d);
   const h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4);
-  return h ? `${h}<small>时</small>${m}<small>分</small>` : `${m}<small>分</small>`;
+  return h ? tr('cd.hm', h, m) : tr('cd.m', m);
 }
 function status(c, t){
-  if (c.e && c.e < t) return '已结束';
-  if (c.s && c.s <= t) return '进行中';
-  return c.dl.some(x => x.t) ? '已截稿' : '截稿待定';
+  if (c.e && c.e < t) return tr('st.ended');
+  if (c.s && c.s <= t) return tr('st.live');
+  return c.dl.some(x => x.t) ? tr('st.closed') : tr('st.tba');
 }
 const rad = n => 4.5 + 2.4 * Math.sqrt(n);
 
 /* ---------- filter strip ---------- */
 const toggle = (arr, v) => arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v];
 function drawFilters(){
-  $('#f-when').innerHTML = '<i>时间</i>' + WHEN.map(([k, l]) => `<button class="chip" type="button" data-when="${k}">${l}</button>`).join('')
-    + '<button class="chip" type="button" data-open="1">仍可投稿</button>';
+  $('#f-when').innerHTML = `<i>${esc(tr('f.when'))}</i>` + WHEN.map(k => `<button class="chip" type="button" data-when="${k}">${esc(whenLabel(k))}</button>`).join('')
+    + `<button class="chip" type="button" data-open="1">${esc(tr('open'))}</button>`;
   const sys = $('#f-sys');
   sys.hidden = D.ranks.length < 2;
-  sys.innerHTML = '<i>分级</i><span class="seg">' + D.ranks.map(r => `<button type="button" data-sys="${esc(r.key)}">${esc(r.name)}</button>`).join('') + '</span>';
+  sys.innerHTML = `<i>${esc(tr('f.sys'))}</i><span class="seg">` + D.ranks.map(r => `<button type="button" data-sys="${esc(r.key)}">${esc(L(r.name))}</button>`).join('') + '</span>';
   drawLevels();
-  $('#f-sub').innerHTML = '<i>领域</i><button class="chip" type="button" data-sub="">全部</button>'
-    + Object.entries(D.subs).map(([k, l]) => `<button class="chip" type="button" data-sub="${esc(k)}">${esc(l)}</button>`).join('');
+  $('#f-sub').innerHTML = `<i>${esc(tr('f.sub'))}</i><button class="chip" type="button" data-sub="">${esc(tr('sub.all'))}</button>`
+    + Object.keys(D.subs).map(k => `<button class="chip" type="button" data-sub="${esc(k)}">${esc(subLabel(k))}</button>`).join('');
   syncFilters();
 }
 function drawLevels(){
-  $('#f-rank').innerHTML = `<i>${D.ranks.length > 1 ? '等级' : '级别'}</i>` + sysDef().levels.map(([k, l, c]) =>
-    `<button class="chip" type="button" data-lvl="${esc(k)}"><span class="dot" style="background:${esc(c)}"></span>${esc(l)}</button>`).join('');
+  $('#f-rank').innerHTML = `<i>${esc(tr(D.ranks.length > 1 ? 'f.rank' : 'f.tier'))}</i>` + sysDef().levels.map(([k, l, c]) =>
+    `<button class="chip" type="button" data-lvl="${esc(k)}"><span class="dot" style="background:${esc(c)}"></span>${esc(L(l))}</button>`).join('');
 }
 function syncFilters(){
   const on = (sel, f) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', f(b.dataset)));
@@ -136,12 +142,6 @@ function syncFilters(){
   on('[data-sub]', d => d.sub ? st.subs.includes(d.sub) : !st.subs.length);
   on('[data-sort]', d => d.sort === st.sort);
   on('[data-proj]', d => d.proj === st.proj);
-}
-function drawLegend(){
-  const lv = sysDef().levels.filter(l => selLevels().includes(l[0]));
-  $('#legend').innerHTML = '<div class="lg">' + lv.map(([, l, c]) => `<span><i class="dot" style="background:${esc(c)}"></i>${esc(l)}</span>`).join('')
-    + '<span>圆越大，会议越多</span><span><i class="ring"></i>两周内截稿</span></div>'
-    + '<small>底图 Natural Earth · 坐标 GeoNames · 渲染 MapLibre</small>';
 }
 
 /* ---------- map ---------- */
@@ -265,16 +265,19 @@ const cityGeo = () => ({type: 'FeatureCollection', features: cities.map(o => ({t
   properties: {k: o.k, name: o.name, n: o.confs.length, r: rad(o.confs.length), c: lvlColor(o.best), soon: o.soon, sel: o.k === st.city},
   geometry: {type: 'Point', coordinates: [o.lon, o.lat]}}))});
 function popupHtml(o){
-  return `<div class="pop"><h3>${esc(o.name)}，${esc(cn(o.cc, o.country))}</h3><ul>` + o.confs.map(c =>
+  return `<div class="pop"><h3>${esc(placeName(o.name, o.cc, o.country))}</h3><ul>` + o.confs.map(c =>
     `<li><a href="${safeUrl(c.link)}" target="_blank" rel="noopener"><i style="background:${esc(lvlColor(lvlOf(c)))}"></i>${esc(c.title)} ${c.year}</a><span>${esc(fmtRange(c))}</span></li>`).join('') + '</ul></div>';
 }
-function openCity(k, fly){
+function openCity(k, fly, nearLng){
   const o = cities.find(o => o.k === k); if (!o) return;
   st.city = k;
   map.getSource('cities').setData(cityGeo());
   if (popup) popup.remove();
+  // Zoomed out, several copies of the world are on screen: anchor the popup on
+  // the copy that was clicked, not the one MapLibre would pick (maybe under the list).
+  const lon = nearLng == null ? o.lon : o.lon + 360 * Math.round((nearLng - o.lon) / 360);
   popup = new maplibregl.Popup({maxWidth: '330px', offset: rad(o.confs.length) + 6, focusAfterOpen: false})
-    .setLngLat([o.lon, o.lat]).setHTML(popupHtml(o)).addTo(map);
+    .setLngLat([lon, o.lat]).setHTML(popupHtml(o)).addTo(map);
   if (fly) map.easeTo({center: [o.lon, o.lat], zoom: Math.max(map.getZoom(), 4), padding: padding(), duration: reduceMotion ? 0 : 800});
   renderList();
 }
@@ -300,7 +303,7 @@ function initMap(world){
   });
   map.on('mouseenter', 'dots', () => { map.getCanvas().style.cursor = 'pointer'; });
   map.on('mouseleave', 'dots', () => { map.getCanvas().style.cursor = ''; });
-  map.on('click', 'dots', e => { const f = e.features[0]; if (f) openCity(f.properties.k, false); });
+  map.on('click', 'dots', e => { const f = e.features[0]; if (f) openCity(f.properties.k, false, e.lngLat.lng); });
   map.on('error', e => console.warn('map:', e.error?.message || e));
 }
 
@@ -310,8 +313,8 @@ function drawTally(set){
   for (const c of set) for (const k of c.conts) tc[k] = (tc[k] || 0) + 1;
   const max = Math.max(1, ...Object.values(tc));
   $('#tally').innerHTML = CONT_ORDER.filter(k => tc[k] || st.cont === k).map(k =>
-    `<button type="button" class="trow" data-cont="${k}" aria-pressed="${st.cont === k}"><span>${CONT[k]}</span><span><i class="bar" style="width:${(tc[k] || 0) / max * 100}%"></i></span><span class="n">${tc[k] || 0}</span></button>`
-  ).join('') || '<p class="empty">没有符合条件的会议</p>';
+    `<button type="button" class="trow" data-cont="${k}" aria-pressed="${st.cont === k}"><span>${esc(tr('cont.' + k))}</span><span><i class="bar" style="width:${(tc[k] || 0) / max * 100}%"></i></span><span class="n">${tc[k] || 0}</span></button>`
+  ).join('') || `<p class="empty">${esc(tr('empty'))}</p>`;
 }
 function monthKeys(set){
   const keys = [], push = (y, m) => keys.push(`${y}-${pad(m)}`);
@@ -329,25 +332,27 @@ function drawMonths(all, set){
   const max = Math.max(1, ...keys.map(k => mc[k] || 0)), dense = keys.length > 14;
   $('#months').innerHTML = keys.map((k, i) => {
     const [y, m] = k.split('-'), n = mc[k] || 0, first = i === 0 || m === '01';
-    const lab = dense && !['01','04','07','10'].includes(m) && !first ? '' : `${+m}月`;
-    return `<button type="button" class="mbtn" data-month="${k}" aria-pressed="${st.month === k}" title="${y}年${+m}月：${n} 场"><span class="n">${n || ''}</span><span class="col" style="height:${n / max * 60}%"></span><span class="m">${lab || '&nbsp;'}</span><span class="yy">${first ? y : '&nbsp;'}</span></button>`;
+    const lab = dense && !['01','04','07','10'].includes(m) && !first ? '' : esc(tr('month', +m));
+    return `<button type="button" class="mbtn" data-month="${k}" aria-pressed="${st.month === k}" title="${esc(tr('ym.n', y, +m, n))}"><span class="n">${n || ''}</span><span class="col" style="height:${n / max * 60}%"></span><span class="m">${lab || '&nbsp;'}</span><span class="yy">${first ? y : '&nbsp;'}</span></button>`;
   }).join('');
 }
 
 /* ---------- list ---------- */
 function item({c, n}, t){
-  const where = c.locs.length ? c.locs.map(l => `${l.city}，${cn(l.cc, l.country)}`).join(' / ') : (c.online ? '线上' : '地点待定');
+  const where = c.locs.length ? c.locs.map(l => placeName(l.city, l.cc, l.country)).join(' / ') : tr(c.online ? 'online' : 'venue.tba');
   const ddl = st.sort === 'ddl' && n;
-  const big = ddl ? `<b data-at="${n.t}">${countdown(n.t - t)}</b>` : c.start ? `<b>${md(c.start).join('/')}</b>` : '<b>TBD</b>';
-  const small = n ? (ddl ? `<span>${KIND[n.k]}${n.round > 1 ? ` 第${n.round}轮` : ''}</span><span>${fmtDL(n.t)}</span>`
-    : `<span>${Math.ceil((n.t - t) / DAY)} 天后截${n.k === 'abstract' ? '摘要' : '稿'}</span>`) : `<span>${status(c, t)}</span>`;
+  const big = ddl ? `<b data-at="${n.t}">${countdown(n.t - t)}</b>` : c.start ? `<b>${tr('md', ...md(c.start))}</b>` : '<b>TBD</b>';
+  const small = n ? (ddl ? `<span>${esc(tr('kind.' + n.k))}${n.round > 1 ? esc(tr('round', n.round)) : ''}</span><span>${esc(fmtDL(n.t))}</span>`
+    : tr('due', n.k, Math.ceil((n.t - t) / DAY))) : `<span>${esc(status(c, t))}</span>`;
   const cls = ddl && n.t - t < 7 * DAY ? ' soon' : !n && st.sort === 'ddl' ? ' past' : '';
-  const lv = lvlOf(c), tip = n ? `会议时区：${n.raw} ${c.tz}` : '';
+  const lv = lvlOf(c), tip = n ? tr('official', n.raw, c.tz) : '';
+  // second line: the Chinese name in Chinese, the full official name in English
+  const alt = c.title_zh ? (zh() ? c.title_zh : c.full) : '';
   return `<li class="item${cls}" data-id="${esc(c.id)}" tabindex="0"><div class="when" title="${esc(tip)}">${big}${small}</div>`
     + `<div class="what"><div class="nm"><a href="${safeUrl(c.link)}" target="_blank" rel="noopener" title="${esc(c.full)}">${esc(c.title)} ${c.year}</a>`
-    + `<span class="rk" style="background:${esc(lvlColor(lv))}">${esc(lvlLabel(lv))}</span><span class="sub">${esc(D.subs[c.sub] || c.sub)}</span></div>`
-    + (c.title_zh ? `<span class="zh">${esc(c.title_zh)}</span>` : '')
-    + `<p><em>${esc(where)}</em> · ${esc(fmtRange(c))}${c.hybrid ? ' · 可线上' : ''}</p></div></li>`;
+    + `<span class="rk" style="background:${esc(lvlColor(lv))}">${esc(lvlLabel(lv))}</span><span class="sub">${esc(subLabel(c.sub))}</span></div>`
+    + (alt ? `<span class="alt">${esc(alt)}</span>` : '')
+    + `<p><em>${esc(where)}</em> · ${esc(fmtRange(c))}${c.hybrid ? ' · ' + esc(tr('hybrid')) : ''}</p></div></li>`;
 }
 function renderList(){
   const t = Date.now(), rows = lastSet.filter(byCity).map(c => ({c, n: nextDL(c, t)}));
@@ -355,19 +360,23 @@ function renderList(){
   if (st.sort === 'ddl'){
     const open = rows.filter(r => r.n).sort((a, b) => a.n.t - b.n.t);
     const rest = rows.filter(r => !r.n).sort((a, b) => startOf(a.c) - startOf(b.c));
-    html = open.map(r => item(r, t)).join('') + (rest.length ? `<li class="sep">已截稿或截稿待定 · ${rest.length} 场，按会期排列</li>` + rest.map(r => item(r, t)).join('') : '');
+    html = open.map(r => item(r, t)).join('') + (rest.length ? `<li class="sep">${esc(tr('sep', rest.length))}</li>` + rest.map(r => item(r, t)).join('') : '');
   } else html = rows.sort((a, b) => startOf(a.c) - startOf(b.c)).map(r => item(r, t)).join('');
-  $('#list').innerHTML = html || '<li class="empty">没有符合条件的会议，试试放宽筛选。</li>';
+  $('#list').innerHTML = html || `<li class="empty">${esc(tr('empty'))}</li>`;
   const nCity = new Set(rows.flatMap(r => r.c.locs.map(ckey))).size;
   const nOpen = rows.filter(r => r.n).length;
-  $('#summary').innerHTML = `<b>${rows.length}</b> 场会议 · <b>${nCity}</b> 座城市 · <b>${nOpen}</b> 场仍可投稿`;
-  $('#count').textContent = st.sort === 'ddl' ? '按截稿时间' : '按举办时间';
+  $('#summary').innerHTML = tr('summary', rows.length, nCity, nOpen);
+  $('#count').textContent = tr(st.sort === 'ddl' ? 'list.ddl' : 'list.event');
   const act = [];
-  if (st.q.trim()) act.push(['q', `搜索：${st.q.trim()}`]);
-  if (st.cont) act.push(['cont', CONT[st.cont]]);
-  if (st.month) act.push(['month', `${st.month.slice(0, 4)}年${+st.month.slice(5)}月`]);
-  if (st.city){ const o = cities.find(o => o.k === st.city); if (o) act.push(['city', `城市：${o.name}`]); }
-  $('#active').innerHTML = act.map(([k, l]) => `<button type="button" data-clear="${k}" aria-label="清除 ${esc(l)}">${esc(l)} ×</button>`).join('');
+  if (st.q.trim()) act.push(['q', tr('chip.q', st.q.trim())]);
+  if (st.cont) act.push(['cont', tr('cont.' + st.cont)]);
+  if (st.month) act.push(['month', tr('ym', st.month.slice(0, 4), +st.month.slice(5))]);
+  if (st.city){ const o = cities.find(o => o.k === st.city); if (o) act.push(['city', tr('chip.city', o.name)]); }
+  $('#active').innerHTML = act.map(([k, l]) => `<button type="button" data-clear="${k}" aria-label="${esc(tr('clear', l))}">${esc(l)} ×</button>`).join('');
+}
+function drawFoot(){
+  $('#pfoot').innerHTML = tr(SLUG === 'cs' ? 'foot.cs' : 'foot.curated') + (zh() ? '' : ' ') + tr('foot.common')
+    + (D ? ` <span>${tr('foot.gen', esc(D.generated.slice(0, 10)))}</span>` : '');
 }
 
 /* ---------- render ---------- */
@@ -375,7 +384,6 @@ function render({refit = false} = {}){
   if (!D) return;
   const B = base();
   syncFilters();
-  drawLegend();
   drawTally(B.filter(byMonth));
   drawMonths(B, B.filter(byCont));
   lastSet = B.filter(c => byCont(c) && byMonth(c));
@@ -424,6 +432,14 @@ function focusConf(li){
 $('#list').addEventListener('click', e => { if (e.target.closest('a')) return; const li = e.target.closest('.item'); if (li) focusConf(li); });
 $('#list').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('item')) focusConf(e.target); });
 setInterval(() => { const t = Date.now(); document.querySelectorAll('[data-at]').forEach(el => { el.innerHTML = countdown(+el.dataset.at - t); }); }, 30000);
+document.addEventListener('langchange', () => {
+  drawFoot();
+  if (!D) return;
+  drawFilters();
+  render();
+  const o = popup?.isOpen() && cities.find(o => o.k === st.city);
+  if (o) popup.setHTML(popupHtml(o));
+});
 
 /* ---------- boot ---------- */
 async function fetchJSON(url, label){
@@ -434,7 +450,7 @@ async function fetchJSON(url, label){
   for (;;){
     const {done, value} = await reader.read(); if (done) break;
     parts.push(value); got += value.length;
-    const el = $('#loading'); if (el) el.textContent = `正在加载${label}… ${(got / 1024).toFixed(0)} KB`;
+    const el = $('#loading'); if (el) el.textContent = tr(label, (got / 1024).toFixed(0));
   }
   const buf = new Uint8Array(got); let off = 0;
   for (const p of parts){ buf.set(p, off); off += p.length; }
@@ -442,19 +458,20 @@ async function fetchJSON(url, label){
 }
 async function start(){
   loadPrefs();
+  drawFoot();
   try{
-    D = await fetchJSON(`${BASE}data/${SLUG}.json`, '会议数据');
+    D = await fetchJSON(`${BASE}data/${SLUG}.json`, 'loading.data');
     if (!D.ranks.some(r => r.key === st.sys)) st.sys = D.ranks[0].key;
     st.subs = st.subs.filter(s => s in D.subs);
     prep();
     drawFilters();
     render();
-    $('#gen').textContent = `数据更新于 ${D.generated.slice(0, 10)}`;
-    const world = await fetchJSON(`${BASE}assets/geo/countries-50m.json`, '世界地图');
-    if (!window.maplibregl) throw new Error('地图库未加载');
+    drawFoot();
+    const world = await fetchJSON(`${BASE}assets/geo/countries-50m.json`, 'loading.map');
+    if (!window.maplibregl) throw new Error(tr('nomaplib'));
     initMap(world);
   }catch(err){
-    const el = $('#loading'); if (el) el.textContent = `加载失败：${err.message}`;
+    const el = $('#loading'); if (el){ el.removeAttribute('data-t'); el.textContent = tr('failed', err.message); }
     console.error(err);
   }
 }

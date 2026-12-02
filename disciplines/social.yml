@@ -2,15 +2,14 @@ discipline:
   slug: social
   name: 人文社科
   name_en: Social Sciences & Humanities
-  blurb: 心理、社会、政治、传播、教育、语言与文史哲领域的旗舰年会与世界大会。
   subs:
-    PSY: 心理学
-    SOC: 社会学
-    POL: 政治与国际关系
-    COMM: 传播学
-    EDU: 教育学
-    LING: 语言学
-    HUM: 文史哲
+    PSY: {zh: "心理学", en: "Psychology"}
+    SOC: {zh: "社会学", en: "Sociology"}
+    POL: {zh: "政治与国际关系", en: "Political Science & International Relations"}
+    COMM: {zh: "传播学", en: "Communication"}
+    EDU: {zh: "教育学", en: "Education"}
+    LING: {zh: "语言学", en: "Linguistics"}
+    HUM: {zh: "文史哲", en: "Humanities"}
 
 series:
   # ---------------------------------------------------------------- PSY

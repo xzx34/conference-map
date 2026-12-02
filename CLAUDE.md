@@ -8,7 +8,21 @@
 - 许可：代码 MIT（`LICENSE`），整理的数据 CC BY 4.0（`disciplines/LICENSE.md`）。
 - **改动直接提交并推送到 `main`**，不需要走 PR。推送后 Actions 会自动重建并部署。
 
-下面这些仍需先问所有者：改仓库可见性、删除仓库或分支历史、加协作者、改许可、绑自定义域名、任何花钱的事。还有一件：用所有者的账号在 issue 或 PR 下公开发言。所有者没有另行授权之前，先把草稿给他看。
+下面这些仍需先问所有者：改仓库可见性、删除仓库或分支历史、加协作者、改许可、绑自定义域名、任何花钱的事。还有一件：用所有者的账号在 issue 或 PR 下公开发言。所有者没有另行授权之前，先把草稿给所有者看。
+
+## 所有者对产品的要求（2026-12-01）
+
+- 名字只叫 **Conference Map**，不起中文名。没有首页：站点根目录直接跳到 `/cs/`。
+- **文案要平实、准确，不能有“AI 味”或土味。** 不写口号式标题（例如“各学科顶会，开在世界哪里”），不用“规模最大、最具影响力”这类形容词，不加解释性的废话（例如“圆越大，会议越多”）。中文和英文都按这个标准写。
+- 地图上不放图例和数据来源说明。数据来源和许可写在列表底部的一行小字里，因为 GeoNames 的 CC BY 要求署名。
+- 界面必须中英双语，所有者认可现在的视觉和动画。
+
+## 结构
+
+- `scripts/build_data.py`：生成 `site/data/<slug>.json`。会议来自 ccf-deadlines（cs）和 `disciplines/*.yml`。地点做离线地理编码，截止时间换算成 UTC。
+- `scripts/build_pages.py`：用 `templates/discipline.html` 生成 `site/<slug>/index.html`，再生成跳转到 `cs/` 的 `site/index.html`。页面用中文写成，英文放在 `data-en` 里。
+- `site/assets/i18n.js`：**所有界面文字都在这里**，中英各一份。语言取值顺序是 `?lang=`，然后是 localStorage，最后是浏览器语言。新增界面文字时两种语言都要写，不要在 `app.js` 或模板里硬编码文字。
+- 数据里的标签（`subs`、分级名称）同样中英两份：`{zh, en}`。
 
 ## 每次开始维护时
 
@@ -22,12 +36,14 @@
    ```bash
    python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
    git clone --depth 1 https://github.com/ccfddl/ccf-deadlines.git vendor/ccf-deadlines   # 已有就 git -C vendor/ccf-deadlines pull
-   SITE_URL=https://xzx34.github.io/conference-map/ .venv/bin/python scripts/build_data.py --src vendor/ccf-deadlines
-   SITE_URL=https://xzx34.github.io/conference-map/ .venv/bin/python scripts/build_pages.py
+   export SITE_URL=https://xzx34.github.io/conference-map/
+   .venv/bin/python scripts/build_data.py --src vendor/ccf-deadlines --strict
+   .venv/bin/python scripts/build_pages.py
    .venv/bin/python scripts/check_stale.py
+   python3 -m http.server -d site 8766
    ```
 
-   本地构建一定要带上 `SITE_URL`，和 CI 保持一致，否则 canonical 链接和 sitemap 会在两边来回变动。
+   本地构建一定要带上 `SITE_URL`，和 CI 保持一致，否则 canonical 链接和 sitemap 会在两边来回变动。改了前端，要在浏览器里分别用中文和英文（`?lang=en`）、桌面宽度和手机宽度看一遍，控制台不能有报错。
 
 ## 数据规则（最重要）
 
@@ -45,5 +61,4 @@
 ## 约定
 
 - 提交信息用英文前缀：`data:`（会议数据）、`fix:`、`feat:`、`docs:`、`ci:`。
-- 改前端（`site/assets/*.js`、`style.css`、`templates/`）后，要在浏览器里打开本地站点确认：地图、筛选、列表都正常，控制台没有报错。
 - 用户主要在中国大陆：别引入会阻塞渲染的境外资源（Google 系服务、境外 CDN）。新增依赖时，放进 `site/assets/lib/`。
