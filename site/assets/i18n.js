@@ -18,7 +18,7 @@ const s = (n, one, many) => n === 1 ? one : many;
 
 const S = {
   zh: {
-    'lang': 'EN', 'lang.aria': 'EN: Switch to English',
+    'lang': 'EN', 'lang.aria': 'EN: Switch to English', 'star': 'Star',
     'nav': '学科', 'search': '搜索会议、城市或国家', 'filters': '筛选',
     'f.when': '时间', 'f.sys': '分级标准', 'f.rank': '等级', 'f.tier': '级别', 'f.sub': '领域',
     'when.next12': '未来 12 个月', 'when.year': y => `${y}年`, 'when.all': '全部', 'open': '仍可投稿', 'sub.all': '全部',
@@ -55,7 +55,7 @@ const S = {
     'foot.gen': d => `数据更新于 ${d} · <a href="${REPO}">GitHub</a>`,
   },
   en: {
-    'lang': '中文', 'lang.aria': '中文：切换到中文',
+    'lang': '中文', 'lang.aria': '中文：切换到中文', 'star': 'Star',
     'nav': 'Disciplines', 'search': 'Search conferences, cities, countries', 'filters': 'Filters',
     'f.when': 'Time', 'f.sys': 'Ranking', 'f.rank': 'Rank', 'f.tier': 'Tier', 'f.sub': 'Field',
     'when.next12': 'Next 12 months', 'when.year': y => `${y}`, 'when.all': 'All', 'open': 'Open for submissions', 'sub.all': 'All',

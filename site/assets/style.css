@@ -21,11 +21,15 @@ input:focus-visible,button:focus-visible,a:focus-visible,[tabindex]:focus-visibl
 .disc a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:8px 11px;border-radius:999px;white-space:nowrap}
 .disc a:hover{color:var(--ink);background:var(--soft)}
 .disc a[aria-current=page]{color:var(--bg);background:var(--ink);font-weight:600}
-.search{flex:1 1 180px;max-width:300px;margin-left:auto}
+.search{flex:1 1 0;min-width:140px;max-width:300px;margin-left:auto}  /* gives up its width before the discipline bar does */
 .search input{width:100%;height:40px;border-radius:999px;border:1px solid var(--edge);background:#0a2340;color:var(--ink);font:15px "Hanken Grotesk",system-ui,sans-serif;padding:0 16px}
 .search input::placeholder{color:var(--faint)}
 .lang{flex:none;height:40px;min-width:52px;padding:0 14px;border-radius:999px;border:1px solid var(--edge);background:transparent;color:var(--mute);cursor:pointer;font-size:14px;font-weight:600;transition:color .15s,border-color .15s}
 .lang:hover{color:var(--ink);border-color:var(--sky)}
+.star{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--edge);color:var(--mute);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;transition:color .15s,border-color .15s}
+.star:hover{color:var(--ink);border-color:var(--sky)}
+.star svg{width:16px;height:16px;flex:none;fill:currentColor}
+.star b{font-weight:600;font-variant-numeric:tabular-nums;padding-left:8px;border-left:1px solid var(--edge)}
 
 /* ---------- filter strip ---------- */
 .filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px max(2vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:relative;z-index:4}
@@ -133,7 +137,8 @@ input:focus-visible,button:focus-visible,a:focus-visible,[tabindex]:focus-visibl
 }
 @media (max-width:600px){
   .lang{margin-left:auto}
-  .search{flex:1 1 100%;max-width:none;order:4}
+  .search{max-width:none;order:4}
+  .star{order:5}
   .filters{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:8px}
   .row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   .row::-webkit-scrollbar{display:none}

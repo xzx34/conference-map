@@ -513,5 +513,27 @@ async function start(){
     console.error(err);
   }
 }
+/* Star count on the GitHub link in the top bar. GitHub answers 60 requests an hour per IP without
+   a token, so the count is kept for an hour; when GitHub cannot be reached the link shows the last
+   count it had, or none. */
+function stars(){
+  const a = $('#star'), el = $('#stars'), KEY = 'conf-map:stars';
+  if (!a || !el) return;
+  const show = n => { el.hidden = !(n > 0); el.textContent = n > 0 ? n.toLocaleString('en-US') : ''; };
+  let c = null;
+  try{ c = JSON.parse(localStorage.getItem(KEY) || 'null'); }catch{}
+  if (typeof c?.n === 'number') show(c.n);
+  if (c && Date.now() - c.t < 36e5) return;
+  fetch(`https://api.github.com/repos${new URL(a.href).pathname}`)
+    .then(r => r.ok ? r.json() : null)
+    .then(j => {
+      const n = j?.stargazers_count;
+      if (typeof n !== 'number') return;
+      show(n);
+      try{ localStorage.setItem(KEY, JSON.stringify({n, t: Date.now()})); }catch{}
+    })
+    .catch(() => {});
+}
 start();
+stars();
 }

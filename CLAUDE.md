@@ -23,6 +23,7 @@
 - `scripts/build_pages.py`：用 `templates/discipline.html` 生成 `site/<slug>/index.html`，再生成跳转到 `cs/` 的 `site/index.html`。页面用中文写成，英文放在 `data-en` 里。
 - `site/assets/i18n.js`：**所有界面文字都在这里**，中英各一份。语言取值顺序是 `?lang=`，然后是 localStorage，最后是浏览器语言。新增界面文字时两种语言都要写，不要在 `app.js` 或模板里硬编码文字。
 - 数据里的标签（`subs`、分级名称）同样中英两份：`{zh, en}`。
+- 顶栏的 Star 按钮链接到本仓库，地址写在 `templates/discipline.html` 里。Star 数由 `app.js` 在浏览器里向 GitHub API 取，不阻塞渲染，缓存一小时；取不到时沿用上次的数字，为 0 或从没取到过就只显示 Star。仓库改名或迁移时，模板和 `i18n.js` 里的 `REPO` 都要改。
 
 ## 每次开始维护时
 
