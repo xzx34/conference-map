@@ -55,15 +55,17 @@ site/                        部署的静态站点，构建结果也提交在仓
 GitHub Actions 每天 02:23 UTC 运行一次，push 到 main 时也会运行。每次运行会做这些事：
 
 1. 运行回归测试，拉取最新的 ccf-deadlines，重新生成数据和页面，有变化就提交回仓库。
-2. 运行 `check_stale.py`，更新 `data-update` issue，列出三类待办：最新一届已结束或将在 45 天内结束、还没有下一届的会议；日期或地点仍是 TBD 的会议；不足 5 个会议系列、暂未上线的学科。
+2. 运行 `check_stale.py`，更新 `data-update` issue，列出需要去官网核对的会议：截止时间在一周内或刚过两天、要看有没有延期的；日期或地点仍是 TBD 的；最新一届已结束或将在 45 天内结束、还没有下一届的；一年内开幕、还没列截稿时间的。还会列出不足 5 个会议系列、暂未上线的学科。核对过的会议写上 `checked` 日期，30 天内不再列出（截稿前后的 2 天）。
 3. 部署到 GitHub Pages。
+
+另外，维护者的 Mac 上每天 09:30（太平洋时间）运行一次 `scripts/maintain.py`：把 issue 里最紧急的至多 8 条交给 GPT（Codex 命令行），按 `scripts/maintain_prompt.md` 的规则去官网核对并修改 `disciplines/*.yml`。改动只有通过检查才会提交：只改了清单上的会议，没有删除，改过的每一届都有官方来源，测试和严格构建都通过。
 
 想自己部署一份：fork 之后，在 Settings → Pages 里把 Source 设为 GitHub Actions，再手动运行一次“Sync data & deploy”。
 
 ## 补充或修正
 
 - 计算机会议：请直接给 ccf-deadlines 提 PR，这里会在下一次同步后更新。
-- 其他学科：修改 `disciplines/<slug>.yml`，或者[提 issue](https://github.com/xzx34/conference-map/issues/new)并附上官方页面链接。每一届都要有 `source`，不确定的信息写 TBD，不要猜。
+- 其他学科：修改 `disciplines/<slug>.yml`，或者[提 issue](https://github.com/xzx34/conference-map/issues/new?template=report.yml)并附上官方页面链接（网页底部的“报错”也通向这里）。每一届都要有 `source`，不确定的信息写 TBD，不要猜。
 - 一个学科至少要有 5 个会议系列才会上线。
 
 ## 许可

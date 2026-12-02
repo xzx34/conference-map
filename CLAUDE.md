@@ -26,16 +26,17 @@
 - 数据里的标签（`subs`、分级名称）同样中英两份：`{zh, en}`。
 - 控件的规矩：学科栏是导航，当前学科用下划线标出；单选用分段按钮（时间、分级标准），多选用带“全部”的小按钮（等级、领域），开关只用于“仍可投稿”。点地图上的城市会把列表筛到这座城市，点列表里的会议只在地图上定位，不筛列表。
 - 链接预览图和 README 里的截图是同一张 `site/assets/og.jpg`，用 `scripts/screenshot.mjs` 截取（用法写在脚本开头）。界面有明显改动后重新截一张。
-- 顶栏的 Star 按钮（琥珀色实心，顶栏里唯一的实心按钮）链接到本仓库，地址写在 `templates/discipline.html` 里。Star 数由 `app.js` 在浏览器里向 GitHub API 取，不阻塞渲染，缓存一小时；取不到时沿用上次的数字，为 0 或从没取到过就只显示 Star。仓库改名或迁移时，模板和 `i18n.js` 里的 `REPO` 都要改。
+- 顶栏的 Star 按钮（琥珀色实心，顶栏里唯一的实心按钮）链接到本仓库，地址写在 `templates/discipline.html` 里。Star 数由 `app.js` 在浏览器里向 GitHub API 取，不阻塞渲染：先显示上次的数字，每次打开页面、切回这个标签页时再取一次（最多一分钟一次；点过 Star 再回来时立即取，让新的 Star 马上显示）。取不到时沿用上次的数字，为 0 或从没取到过就只显示 Star。仓库改名或迁移时，模板和 `i18n.js` 里的 `REPO` 都要改。
 
 ## 每次开始维护时
 
 1. `git pull --rebase`：Actions 每天会提交一次 `data: daily sync from ccf-deadlines`，本地 main 经常落后。
 2. 看站点和 CI 是否健康：`gh run list --limit 5`，失败了就看 `gh run view <id> --log-failed`。
 3. 看待办：
-   - 带 `data-update` 标签的 issue（由 `scripts/check_stale.py` 自动维护）：缺下一届、仍为 TBD、学科太薄；
-   - 别人提的 issue 和 PR：`gh issue list`、`gh pr list`。
-4. 本地验证：
+   - 带 `data-update` 标签的 issue（由 `scripts/check_stale.py` 自动维护）：截稿前后查延期、仍为 TBD、缺下一届、还没列截稿时间、学科太薄；
+   - 别人提的 issue 和 PR：`gh issue list`、`gh pr list`。访客从网页底部“报错”提的 issue 带 `report` 标签。
+4. 抽查 GPT 自动核对的提交（见下面“自动核对”）：`git log --grep "GPT checked" --since "2 weeks ago"`，挑几条改动打开 `source` 对一下。发现改错了，就改回来，并想想要不要收紧 `scripts/maintain_prompt.md` 或 `maintain.py` 的检查。
+5. 本地验证：
 
    ```bash
    python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -49,6 +50,16 @@
    ```
 
    本地构建一定要带上 `SITE_URL`，和 CI 保持一致，否则 canonical 链接和 sitemap 会在两边来回变动。改了前端，要在浏览器里分别用中文和英文（`?lang=en`）、桌面宽度和手机宽度看一遍，控制台不能有报错。
+
+## 自动核对（GPT）
+
+2026-12-02，所有者要求人工整理的会议改由 GPT 自动核对，用所有者的 codex-lab（Codex 命令行，`CODEX_HOME=~/.codex-lab`）。做法：
+
+- 所有者的 Mac 上有一个 LaunchAgent `io.github.xzx34.conference-map.maintain`，每天 09:30（太平洋时间）运行 `scripts/maintain.py`。它在单独的克隆 `~/.local/share/conference-map-maintain` 里工作，每次先重置到 origin/main，不碰任何人正在编辑的工作区。日志在 `~/Library/Logs/conference-map-maintain.log`，失败时会弹 macOS 通知。
+- 每次从 `check_stale.scan()` 取最紧急的至多 8 条，交给 GPT（`gpt-6.2-astra`，开网页搜索，只能写这个克隆，命令不能联网，所以推不了代码）。GPT 按 `scripts/maintain_prompt.md` 去官网核对，改 `disciplines/*.yml`，每核对一条就写上 `checked` 日期。没有条目时不调用 GPT。
+- `maintain.py` 只在这些条件都满足时才提交并推送：只改了清单上的那几届和系列（外加 `scripts/geo_overrides.yml`），没有删除，改了内容的每一届都有 `source`，测试和 `--strict` 构建都通过。否则全部撤销并发通知。提交说明就是 GPT 的核对报告，标题以 “data: GPT checked” 开头。
+- 访客提的 issue 不交给 GPT：那是外人写的文字，交给能推代码的自动任务不安全，由维护会话处理。
+- 安装或重装：`.venv/bin/python scripts/maintain.py --install`；立即运行一次：`launchctl kickstart gui/$(id -u)/io.github.xzx34.conference-map.maintain`；停用：`--uninstall`。改了提示词或检查规则，推送到 main 后第二天自动生效。
 
 ## 数据规则（最重要）
 

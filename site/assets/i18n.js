@@ -14,6 +14,7 @@
 (() => {
 const STORE = 'conf-map:lang';
 const REPO = 'https://github.com/xzx34/conference-map';
+const REPORT = `${REPO}/issues/new?template=report.yml`;  // form in .github/ISSUE_TEMPLATE/report.yml
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const s = (n, one, many) => n === 1 ? one : many;
 
@@ -53,7 +54,7 @@ const S = {
     'foot.cs': '会议数据来自 <a href="https://github.com/ccfddl/ccf-deadlines">ccf-deadlines</a>，每日同步。',
     'foot.curated': '会议信息由人工整理，每届均附官方来源。',
     'foot.common': '城市坐标来自 <a href="https://www.geonames.org/">GeoNames</a>（CC BY 4.0）。截稿时间按本地时区显示，投稿前请以会议官网为准。',
-    'foot.gen': d => `数据更新于 ${d} · <a href="${REPO}">GitHub</a>`,
+    'foot.gen': d => `数据更新于 ${d} · <a href="${REPO}">GitHub</a> · <a href="${REPORT}">报错</a>`,
   },
   en: {
     'lang': '中文', 'lang.aria': '中文：切换到中文', 'star': 'Star', 'star.title': 'Star this project on GitHub',
@@ -90,7 +91,7 @@ const S = {
     'foot.cs': 'Conference data from <a href="https://github.com/ccfddl/ccf-deadlines">ccf-deadlines</a>, synced daily.',
     'foot.curated': 'Conference data compiled by hand; every edition links to an official source.',
     'foot.common': 'City coordinates from <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Deadlines are shown in your local time zone; check the official site before submitting.',
-    'foot.gen': d => `Updated ${d} · <a href="${REPO}">GitHub</a>`,
+    'foot.gen': d => `Updated ${d} · <a href="${REPO}">GitHub</a> · <a href="${REPORT}">Report a mistake</a>`,
   },
 };
 

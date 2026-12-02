@@ -537,26 +537,38 @@ async function start(){
     console.error(err);
   }
 }
-/* Star count on the GitHub link in the top bar. GitHub answers 60 requests an hour per IP without
-   a token, so the count is kept for an hour; when GitHub cannot be reached the link shows the last
-   count it had, or none. */
+/* Star count on the GitHub link in the top bar. The last count shows at once, then GitHub is asked
+   again on every page load and every return to the tab, at most once a minute (GitHub itself caches
+   the count for a minute, and answers 60 requests an hour per IP without a token). Coming back
+   after clicking the link always asks, so a new star shows up right away. When GitHub cannot be
+   reached the link keeps the last count it had, or none. */
 function stars(){
   const a = $('#star'), el = $('#stars'), KEY = 'conf-map:stars';
   if (!a || !el) return;
+  const url = `https://api.github.com/repos${new URL(a.href).pathname}`;
   const show = n => { el.hidden = !(n > 0); el.textContent = n > 0 ? n.toLocaleString('en-US') : ''; };
-  let c = null;
-  try{ c = JSON.parse(localStorage.getItem(KEY) || 'null'); }catch{}
-  if (typeof c?.n === 'number') show(c.n);
-  if (c && Date.now() - c.t < 36e5) return;
-  fetch(`https://api.github.com/repos${new URL(a.href).pathname}`)
-    .then(r => r.ok ? r.json() : null)
-    .then(j => {
-      const n = j?.stargazers_count;
-      if (typeof n !== 'number') return;
-      show(n);
-      try{ localStorage.setItem(KEY, JSON.stringify({n, t: Date.now()})); }catch{}
-    })
-    .catch(() => {});
+  let asked = 0, clicked = false;  // asked: when GitHub was last asked, by this page or another
+  try{
+    const c = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (typeof c?.n === 'number'){ show(c.n); asked = c.t || 0; }
+  }catch{}
+  const refresh = () => {
+    if (!clicked && Date.now() - asked < 6e4) return;
+    clicked = false;
+    asked = Date.now();
+    fetch(url, {cache: 'reload'})
+      .then(r => r.ok ? r.json() : null)
+      .then(j => {
+        const n = j?.stargazers_count;
+        if (typeof n !== 'number') return;
+        show(n);
+        try{ localStorage.setItem(KEY, JSON.stringify({n, t: Date.now()})); }catch{}
+      })
+      .catch(() => {});
+  };
+  a.addEventListener('click', () => { clicked = true; });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  refresh();
 }
 start();
 stars();

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 计算机会议有误 · A computer-science conference is wrong
+    url: https://github.com/ccfddl/ccf-deadlines/issues
+    about: 计算机会议的数据来自 ccf-deadlines，请到那里报告 · The data comes from ccf-deadlines; report it there

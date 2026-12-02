@@ -1,0 +1,33 @@
+# Linked from "报错 / Report a mistake" in the footer of every page (site/assets/i18n.js).
+name: 报错或补充会议 · Report a mistake or a missing conference
+description: 会议信息有误或有变动，或者缺了重要会议 · Wrong or changed information, or a missing conference
+title: "[报错] "
+labels: [report]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        计算机会议的数据来自 [ccf-deadlines](https://github.com/ccfddl/ccf-deadlines)，请到那里提 issue 或 PR，这里会在第二天同步。
+        Computer-science conferences come from [ccf-deadlines](https://github.com/ccfddl/ccf-deadlines): please report them there. This site picks up their fixes the next day.
+  - type: input
+    id: conference
+    attributes:
+      label: 会议 · Conference
+      description: 名称和年份 · Name and year
+      placeholder: AGU 2027
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 哪里不对，或者缺了什么 · What is wrong or missing
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 官方页面 · Official page
+      description: 学会或会议官网上写明这条信息的页面 · The page on the society's or the conference's own site that says so
+      placeholder: https://
+    validations:
+      required: true
