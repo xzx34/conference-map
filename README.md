@@ -72,7 +72,7 @@ GitHub Actions 每天 02:23 UTC 运行一次，push 到 main 时也会运行。�
 
 第三方来源：
 
-- 计算机会议数据来自 ccfddl/ccf-deadlines（MIT）。
+- 计算机会议数据（`site/data/cs.json`）由 [ccfddl/ccf-deadlines](https://github.com/ccfddl/ccf-deadlines) 的数据转换而来，沿用其 MIT 许可，原文见 [`site/data/ccf-deadlines-LICENSE.txt`](site/data/ccf-deadlines-LICENSE.txt)。
 - 城市坐标来自 [GeoNames](https://www.geonames.org/)（CC BY 4.0），经由 geonamescache 使用。
 - 国界来自 [Natural Earth](https://www.naturalearthdata.com/)（公有领域），经由 world-atlas（ISC）使用。
 - 地图渲染使用 [MapLibre GL JS](https://maplibre.org/)（BSD-3-Clause）。
@@ -85,4 +85,4 @@ Conference Map shows where and when academic conferences take place, with submis
 - Computer science is synced daily from [ccfddl/ccf-deadlines](https://github.com/ccfddl/ccf-deadlines) and can be filtered by the CCF, CORE and Tsinghua TH-CPL rankings.
 - For medicine, the life sciences, physics and astronomy, mathematics and statistics, the earth and environmental sciences, engineering, and the social sciences and humanities, the site lists the main meetings of each field, compiled by hand in `disciplines/*.yml`; every edition links to an official source.
 
-The build commands are listed above under 本地运行. To report a mistake or a missing conference, open an issue or a pull request with a link to the official page (corrections to computer-science conferences go to ccfddl/ccf-deadlines). Code is MIT-licensed; the curated data is CC BY 4.0.
+The build commands are listed above under 本地运行. To report a mistake or a missing conference, open an issue or a pull request with a link to the official page (corrections to computer-science conferences go to ccfddl/ccf-deadlines). Code is MIT-licensed and the curated data is CC BY 4.0. The computer-science data keeps the MIT license of ccf-deadlines, reproduced in [`site/data/ccf-deadlines-LICENSE.txt`](site/data/ccf-deadlines-LICENSE.txt).

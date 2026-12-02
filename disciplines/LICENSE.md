@@ -8,7 +8,8 @@
 
 > 会议数据来自 Conference Map（https://github.com/xzx34/conference-map），CC BY 4.0
 
-`site/data/cs.json` 来自 [ccfddl/ccf-deadlines](https://github.com/ccfddl/ccf-deadlines)，沿用其 MIT 许可。
+`site/data/cs.json` 来自 [ccfddl/ccf-deadlines](https://github.com/ccfddl/ccf-deadlines)，沿用其 MIT 许可，
+原文见 [`site/data/ccf-deadlines-LICENSE.txt`](../site/data/ccf-deadlines-LICENSE.txt)。
 城市坐标来自 GeoNames（CC BY 4.0）。
 
 The curated conference data in this directory (`disciplines/*.yml`) and the
@@ -17,4 +18,5 @@ the Creative Commons Attribution 4.0 International License (CC BY 4.0):
 <https://creativecommons.org/licenses/by/4.0/legalcode>
 
 `site/data/cs.json` is derived from [ccfddl/ccf-deadlines](https://github.com/ccfddl/ccf-deadlines)
-(MIT) and keeps that license. City coordinates come from GeoNames (CC BY 4.0).
+and keeps its MIT license, reproduced in [`site/data/ccf-deadlines-LICENSE.txt`](../site/data/ccf-deadlines-LICENSE.txt).
+City coordinates come from GeoNames (CC BY 4.0).

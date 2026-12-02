@@ -20,6 +20,7 @@
 ## 结构
 
 - `scripts/build_data.py`：生成 `site/data/<slug>.json`。会议来自 ccf-deadlines（cs）和 `disciplines/*.yml`。地点做离线地理编码，截止时间换算成 UTC。
+- ccf-deadlines 是 MIT 许可，转载要附上它的版权声明和许可原文：`build_data.py` 每次构建都把它的 LICENSE 复制到 `site/data/ccf-deadlines-LICENSE.txt`，和 `cs.json` 放在一起。上游删了许可文件或改成别的许可，构建会直接失败（网站停在上一次部署的版本）。这时先读新许可，确认还能转载，再改代码和各处许可说明。
 - `scripts/build_pages.py`：用 `templates/discipline.html` 生成 `site/<slug>/index.html`，再生成跳转到 `cs/` 的 `site/index.html`。页面用中文写成，英文放在 `data-en` 里。
 - `site/assets/i18n.js`：**所有界面文字都在这里**，中英各一份。语言取值顺序是 `?lang=`，然后是 localStorage，最后是浏览器语言。新增界面文字时两种语言都要写，不要在 `app.js` 或模板里硬编码文字。
 - 数据里的标签（`subs`、分级名称）同样中英两份：`{zh, en}`。

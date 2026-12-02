@@ -28,5 +28,7 @@ The curated conference data in disciplines/*.yml, and the parts of
 site/data/*.json generated from it, are licensed separately under
 CC BY 4.0: see disciplines/LICENSE.md.
 
-Third-party components keep their own licenses: see the "许可" (license) section
-of README.md and site/assets/lib/maplibre-LICENSE.txt.
+Third-party material keeps its own license: see the "许可" (license) section of
+README.md. site/data/cs.json is converted from ccfddl/ccf-deadlines and keeps its
+MIT license, reproduced in site/data/ccf-deadlines-LICENSE.txt. MapLibre's
+license is in site/assets/lib/maplibre-LICENSE.txt.

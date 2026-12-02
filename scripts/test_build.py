@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Regression tests for scripts/build_data.py: geocoding, place splitting, time zones, dates.
+"""Regression tests for scripts/build_data.py: geocoding, place splitting, time zones, dates,
+and the copy of ccf-deadlines' license.
 
 Run: python scripts/test_build.py   (exits 1 on any failure; CI runs it before every build)
 
@@ -12,6 +13,7 @@ from __future__ import annotations
 import datetime as dt
 import os
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -119,7 +121,24 @@ def main():
         got = B.parse_event_dates(text, year)
         if got != want:
             fails.append(f"parse_event_dates({text!r}, {year}) = {got}, expected {want}")
-    total = len(PLACES) + len(SPLITS) + len(OFFSETS_MIN) + 2 + len(LOCAL) + len(DATES)
+    with tempfile.TemporaryDirectory() as tmp:
+        src, out = os.path.join(tmp, "src"), os.path.join(tmp, "out")
+        os.makedirs(src)
+        lic = os.path.join(src, "LICENSE")
+        with open(lic, "w", encoding="utf-8") as fh:  # wrapped mid-sentence on purpose
+            fh.write("MIT License\n\nCopyright (c) 2021 CCFDDL\n\nPermission is hereby granted, free\n"
+                     "of charge, to any person obtaining a copy of this software\n")
+        B.copy_cs_license(src, out)
+        if "Copyright (c) 2021 CCFDDL" not in open(os.path.join(out, B.CS_LICENSE), encoding="utf-8").read():
+            fails.append("copy_cs_license did not ship the upstream copyright notice")
+        with open(lic, "w", encoding="utf-8") as fh:
+            fh.write("Copyright (c) 2030 CCFDDL. All rights reserved.\n")
+        try:
+            B.copy_cs_license(src, out)
+            fails.append("copy_cs_license accepted a license that is not MIT")
+        except SystemExit:
+            pass
+    total = len(PLACES) + len(SPLITS) + len(OFFSETS_MIN) + 2 + len(LOCAL) + len(DATES) + 2
     for f in fails:
         print("FAIL", f)
     print(f"{total - len(fails)}/{total} checks passed")

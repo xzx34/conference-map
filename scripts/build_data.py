@@ -8,6 +8,8 @@ Sources
 Outputs
   * site/data/<slug>.json   conferences with geocoded locations and UTC deadlines
   * site/data/manifest.json per-discipline counts, read by build_pages.py
+  * site/data/ccf-deadlines-LICENSE.txt  the upstream license, which MIT asks
+                            to ship with every copy of its data (with cs.json)
 
 Geocoding is offline: city names are matched against the GeoNames city
 database shipped in the `geonamescache` package, restricted by the country
@@ -588,6 +590,38 @@ def load_cs(src: str, min_year: int, geo, cache, unresolved):
     return meta, confs
 
 
+CS_LICENSE = "ccf-deadlines-LICENSE.txt"
+CS_LICENSE_HEAD = """\
+site/data/cs.json 由 ccfddl/ccf-deadlines 的会议数据转换而来，沿用其许可。
+以下是该项目的许可原文，构建时从其仓库复制。
+
+site/data/cs.json is converted from the conference data of ccfddl/ccf-deadlines
+(https://github.com/ccfddl/ccf-deadlines) and keeps its license. The text below
+is copied from that repository at build time.
+
+---
+
+"""
+
+
+def copy_cs_license(src: str, out: str):
+    """Put ccf-deadlines' license next to cs.json, as MIT asks of every copy.
+
+    Stops the build when the license is gone or no longer MIT: their data must not
+    be republished under terms nobody here has read."""
+    text = ""
+    for name in ("LICENSE", "LICENSE.md", "LICENSE.txt"):
+        if os.path.exists(os.path.join(src, name)):
+            text = open(os.path.join(src, name), encoding="utf-8").read()
+            break
+    if "Permission is hereby granted, free of charge" not in " ".join(text.split()):
+        sys.exit(f"error: the license of {src} is missing or no longer MIT. Read the new terms; "
+                 "update this build and the license notes before syncing computer science again.")
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, CS_LICENSE), "w", encoding="utf-8") as fh:
+        fh.write(CS_LICENSE_HEAD + text.rstrip() + "\n")
+
+
 def load_curated(path: str, min_year: int, geo, cache, unresolved):
     doc = yaml.safe_load(open(path, encoding="utf-8")) or {}
     d = doc.get("discipline") or {}
@@ -648,6 +682,7 @@ def main():
 
     loaded = []
     if os.path.isdir(os.path.join(args.src, "conference")):
+        copy_cs_license(args.src, args.out)
         loaded.append(load_cs(args.src, args.min_year, geo, cache, unresolved))
     else:
         print(f"warning: {args.src} not found, skipping the cs discipline", file=sys.stderr)
