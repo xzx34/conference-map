@@ -8,3 +8,7 @@
 "Big Island, Hawaii, USA":              {city: Big Island (Waikoloa), cc: US, lat: 19.9192, lon: -155.8869}
 "Snowbird, Utah, United States":        {city: Snowbird, cc: US, lat: 40.5830, lon: -111.6556}
 "Disney Springs, Buena Vista, FL, USA": {city: Lake Buena Vista, cc: US, lat: 28.3700, lon: -81.5190}
+"Atlantis Hotel, Bahamas":              {city: Paradise Island (Nassau), cc: BS, lat: 25.0866, lon: -77.3233}
+"Softwarepark Hagenberg, Austria":      {city: Hagenberg, cc: AT, lat: 48.3667, lon: 14.5167}
+"University of Applied Sciences Upper Austria, Softwarepark Hagenberg, Austria": {city: Hagenberg, cc: AT, lat: 48.3667, lon: 14.5167}
+"BITS Pilani Goa, India":               {city: Goa (Zuarinagar), cc: IN, lat: 15.3913, lon: 73.8782}

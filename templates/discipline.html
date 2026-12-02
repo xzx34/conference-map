@@ -25,19 +25,19 @@
   <a class="brand" href="{{HOME}}">{{LOGO}}<b>Conference Map</b></a>
   <nav class="disc" aria-label="学科" data-t-aria="nav">{{NAV}}</nav>
   <label class="search"><input id="q" type="search" placeholder="搜索会议、城市或国家" aria-label="搜索会议、城市或国家" data-t-ph="search" data-t-aria="search" autocomplete="off"></label>
-  <button type="button" class="lang" id="lang" lang="en" aria-label="Switch to English" data-t="lang" data-t-aria="lang.aria">EN</button>
+  <button type="button" class="lang" id="lang" lang="en" aria-label="EN: Switch to English" data-t="lang" data-t-aria="lang.aria">EN</button>
 </header>
 <section class="filters" aria-label="筛选" data-t-aria="filters">
   <div class="row" id="f-when" role="group" aria-label="时间" data-t-aria="f.when"><i data-t="f.when">时间</i></div>
-  <div class="row" id="f-sys" role="group" aria-label="分级" data-t-aria="f.sys" hidden><i data-t="f.sys">分级</i></div>
+  <div class="row" id="f-sys" role="group" aria-label="分级标准" data-t-aria="f.sys" hidden><i data-t="f.sys">分级标准</i></div>
   <div class="row" id="f-rank" role="group" aria-label="{{RANK_LABEL}}" data-t-aria="{{RANK_KEY}}"><i data-t="{{RANK_KEY}}">{{RANK_LABEL}}</i></div>
   <div class="row" id="f-sub" role="group" aria-label="领域" data-t-aria="f.sub"><i data-t="f.sub">领域</i></div>
 </section>
 <main class="stage">
   <div class="mapbox">
-    <div id="map" role="region" aria-label="会议举办城市地图" data-t-aria="map"></div>
+    <div id="map"></div>
     <div class="mapui">
-      <div class="seg" id="proj" role="group" aria-label="投影" data-t-aria="proj"><button type="button" data-proj="mercator" data-t="proj.flat">平面</button><button type="button" data-proj="globe" data-t="proj.globe">地球</button></div>
+      <div class="seg" id="proj" role="group" aria-label="投影" data-t-aria="proj"><button type="button" data-proj="mercator" data-t="proj.flat">平面</button><button type="button" data-proj="globe" data-t="proj.globe">球面</button></div>
       <div class="zoom"><button type="button" id="zin" aria-label="放大" data-t-aria="zoom.in">+</button><button type="button" id="zout" aria-label="缩小" data-t-aria="zoom.out">−</button></div>
     </div>
     <div class="loading" id="loading" data-t="loading">正在加载…</div>
@@ -52,7 +52,7 @@
       <div><h2 data-t="by.month">按月份</h2><div class="months" id="months"></div></div>
     </section>
     <div class="lh">
-      <div class="t"><strong id="count" data-t="list.ddl">按截稿时间</strong>
+      <div class="t"><strong data-t="sort">排序</strong>
         <span class="seg" role="group" aria-label="排序" data-t-aria="sort"><button type="button" data-sort="ddl" data-t="sort.ddl">截稿</button><button type="button" data-sort="event" data-t="sort.event">会期</button></span>
       </div>
       <div class="active" id="active"></div>

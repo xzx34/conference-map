@@ -11,7 +11,7 @@
 ## 收录范围
 
 - 计算机：数据来自 [ccfddl/ccf-deadlines](https://github.com/ccfddl/ccf-deadlines)，每天同步，可按 CCF、CORE、清华 TH-CPL 分级筛选。
-- 医学、物理与天文、数学与统计、工程技术、人文社科：各领域的主要年会，人工整理在 `disciplines/*.yml`，每一届都附官方来源。生命科学和地球科学还在整理，暂未上线。
+- 医学、物理与天文、数学与统计、工程技术、人文社科：各领域的主要学术会议，人工整理在 `disciplines/*.yml`，每一届都附官方来源。生命科学、地球与环境两个学科还在整理，暂未上线。
 
 截稿时间按浏览器所在时区显示，投稿前请以会议官网为准。
 
@@ -20,6 +20,8 @@
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 git clone --depth 1 https://github.com/ccfddl/ccf-deadlines.git vendor/ccf-deadlines
+export SITE_URL=https://xzx34.github.io/conference-map/   # 自己部署时换成你的站点地址
+.venv/bin/python scripts/test_build.py     # 构建脚本的回归测试
 .venv/bin/python scripts/build_data.py     # 生成 site/data/*.json
 .venv/bin/python scripts/build_pages.py    # 生成 site/<学科>/index.html
 python3 -m http.server -d site 8000
@@ -27,15 +29,16 @@ python3 -m http.server -d site 8000
 
 然后打开 <http://localhost:8000>。
 
-`build_data.py --strict`：有地点解析不出来时报错退出。`build_pages.py --site-url`：生成 canonical 链接和 sitemap。
+`SITE_URL` 用来生成 canonical 链接和 sitemap，要和线上保持一致，否则构建结果会和仓库里的不同。`build_data.py --strict`：有地点解析不出来、时区或截止时间读不懂时，报错退出。
 
-## 目录
+## 目录结构
 
 ```
 disciplines/<slug>.yml       各学科的会议，格式见 disciplines/SCHEMA.md
 scripts/build_data.py        生成 site/data/*.json：读取 YAML 和 ccf-deadlines，离线地理编码，换算时区
 scripts/build_pages.py       用模板生成各学科页面；站点根目录跳转到 /cs/
 scripts/check_stale.py       找出需要更新的会议，同步到 GitHub 上的 data-update issue
+scripts/test_build.py        回归测试：地点解析、时区、日期
 scripts/geo_overrides.yml    地理编码解析不了的地点，在这里写坐标
 templates/discipline.html    页面模板
 site/                        部署的静态站点，构建结果也提交在仓库里
@@ -49,11 +52,11 @@ site/                        部署的静态站点，构建结果也提交在仓
 
 GitHub Actions 每天 02:23 UTC 运行一次，push 到 main 时也会运行。每次运行会做这些事：
 
-1. 拉取最新的 ccf-deadlines，重新生成数据和页面，有变化就提交回仓库。
-2. 运行 `check_stale.py`，更新 `data-update` issue，列出两类会议：最新一届已经结束、还没有下一届的；日期或地点仍是 TBD 的。
+1. 运行回归测试，拉取最新的 ccf-deadlines，重新生成数据和页面，有变化就提交回仓库。
+2. 运行 `check_stale.py`，更新 `data-update` issue，列出三类待办：最新一届已结束或将在 45 天内结束、还没有下一届的会议；日期或地点仍是 TBD 的会议；不足 5 个会议系列、暂未上线的学科。
 3. 部署到 GitHub Pages。
 
-想自己部署一份：fork 之后，在 Settings → Pages 里把 Source 设为 GitHub Actions，再手动运行一次 “Sync data & deploy”。
+想自己部署一份：fork 之后，在 Settings → Pages 里把 Source 设为 GitHub Actions，再手动运行一次“Sync data & deploy”。
 
 ## 补充或修正
 
@@ -78,6 +81,6 @@ GitHub Actions 每天 02:23 UTC 运行一次，push 到 main 时也会运行。�
 Conference Map shows where and when academic conferences take place, with submission deadlines in your local time. The interface is available in Chinese and English.
 
 - Computer science is synced daily from [ccfddl/ccf-deadlines](https://github.com/ccfddl/ccf-deadlines) and can be filtered by the CCF, CORE and Tsinghua TH-CPL rankings.
-- Medicine, physics and astronomy, mathematics and statistics, engineering, and the social sciences and humanities cover the main meetings of each field. They are compiled by hand in `disciplines/*.yml`, and every edition links to an official source.
+- For medicine, physics and astronomy, mathematics and statistics, engineering, and the social sciences and humanities, the site lists the main meetings of each field, compiled by hand in `disciplines/*.yml`; every edition links to an official source.
 
-The build commands are listed above under 本地运行. To report a mistake or a missing conference, open an issue or a pull request with a link to the official page. Code is MIT-licensed; the curated data is CC BY 4.0.
+The build commands are listed above under 本地运行. To report a mistake or a missing conference, open an issue or a pull request with a link to the official page (corrections to computer-science conferences go to ccfddl/ccf-deadlines). Code is MIT-licensed; the curated data is CC BY 4.0.

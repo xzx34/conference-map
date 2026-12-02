@@ -49,18 +49,22 @@ def scan(curated: str, today: dt.date, horizon: int, min_series: int):
         name = (doc.get("discipline") or {}).get("name", os.path.basename(path))
         rel = os.path.relpath(path, ROOT)
         series = doc.get("series") or []
-        if len(series) < min_series:
-            thin.append(f"- **{name}**（`{rel}`）只有 {len(series)} 个会议系列，少于 {min_series} 个，暂不发布")
+        # counted as the site counts them: series with an edition this year or later
+        live = [s for s in series if any(int(c.get("year") or 0) >= today.year for c in s.get("confs") or [])]
+        if len(live) < min_series:
+            thin.append(f"- **{name}**（`{rel}`）有 {len(live)} 个会议系列，少于 {min_series} 个，暂不发布")
         for s in series:
             confs = s.get("confs") or []
             if not confs:
                 continue
             last = max(confs, key=lambda c: (int(c.get("year") or 0), end_of(c)))
             if end_of(last) <= today + dt.timedelta(days=horizon):
-                missing.append(f"- **{s.get('title')}**（{name}，`{rel}`）：最新一届是 {last.get('year')}"
-                               f"（{last.get('date')}），请补充下一届的日期和地点")
+                missing.append(f"- **{s.get('title')}**（{name}，`{rel}`）：最新一届是 {last.get('year')} 年"
+                               f"（{last.get('date')}），已结束或将在 {horizon} 天内结束，请补充下一届的日期和地点")
             for c in confs:
-                if end_of(c) >= today and (is_tbd(c.get("date")) or is_tbd(c.get("place"))):
+                # only editions due within about a year: an announced ICM 2030 has no date yet, and that is fine
+                soon = int(c.get("year") or 0) <= today.year + 1
+                if soon and end_of(c) >= today and (is_tbd(c.get("date")) or is_tbd(c.get("place"))):
                     what = "、".join(x for x, v in (("日期", c.get("date")), ("地点", c.get("place"))) if is_tbd(v))
                     tbd.append(f"- **{s.get('title')} {c.get('year')}**（{name}，`{rel}`）：{what}待定，请确认官方是否已公布")
     return missing, tbd, thin

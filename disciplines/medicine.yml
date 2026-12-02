@@ -35,11 +35,13 @@ series:
         link: https://www.asco.org/annual-meeting
         date: June 4-8, 2027
         place: McCormick Place, Chicago, Illinois, USA
-        timezone: America/New_York
+        timezone: UTC
         timeline:
           - abstract_deadline: '2027-01-26 23:59:59'
-            comment: Abstract submission
-        source: https://www.asco.org/meetings-education/meetings/abstract-submissions
+            comment: >-
+              Abstract submission. The submission system says 11:59 PM UTC, the asco.org
+              overview 11:59 PM ET; the earlier time is listed.
+        source: https://asco.confex.com/asco/2027/cfp.cgi
 
   - title: ESMO Congress
     description: European Society for Medical Oncology Congress
@@ -168,8 +170,10 @@ series:
         place: Milan, Italy
         timezone: Europe/Paris
         timeline:
-          - abstract_deadline: '2027-03-01 23:59:59'
-            comment: Abstract submission (date announced, closing time not yet published)
+          - abstract_deadline: '2027-03-01 12:00:00'
+            comment: >-
+              Abstract submission. ESC gives only the date for 2027; in 2026 submission closed
+              at 12:00 noon CET, so that time is listed until ESC publishes the 2027 one.
         source: https://www.escardio.org/events/congresses/esc-congress/
       - year: 2028
         id: esc-2028
@@ -316,9 +320,9 @@ series:
 
   - title: UEG Week
     description: United European Gastroenterology Week
-    title_zh: 欧洲消化病周
+    title_zh: 欧洲消化疾病周
     sub: GI
-    tier: 2
+    tier: 1
     society: United European Gastroenterology
     link: https://ueg.eu/week
     confs:
@@ -327,7 +331,7 @@ series:
         link: https://ueg.eu/week
         date: October 17-20, 2026
         place: Barcelona, Spain
-        source: https://ueg.eu/week/programme/hands-on
+        source: https://web.archive.org/web/20260922175849/https://ueg.eu/week
       - year: 2027
         id: ueg-2027
         link: https://ueg.eu/week

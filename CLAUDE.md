@@ -37,6 +37,7 @@
    python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
    git clone --depth 1 https://github.com/ccfddl/ccf-deadlines.git vendor/ccf-deadlines   # 已有就 git -C vendor/ccf-deadlines pull
    export SITE_URL=https://xzx34.github.io/conference-map/
+   .venv/bin/python scripts/test_build.py
    .venv/bin/python scripts/build_data.py --src vendor/ccf-deadlines --strict
    .venv/bin/python scripts/build_pages.py
    .venv/bin/python scripts/check_stale.py
@@ -50,13 +51,15 @@
 - 格式见 `disciplines/SCHEMA.md`。**每一届都必须有 `source`，而且必须是官方页面**（学会或会议官网）。不确定的写 `TBD`，**绝不猜测**。宁可少收录一届，也不能写错一届，因为用户会照着这里的信息去投稿和订机票。
 - 计算机会议不在这里改，上游是 ccfddl/ccf-deadlines，错误应该去那边提。
 - 新增系列要有学科代表性：旗舰（tier 1）或重要专业年会（tier 2）。不收邀请制会议和商业或掠夺性的“会议系列”。
-- 地点解析不了，就在 `scripts/geo_overrides.yml` 补坐标。可以用 `build_data.py --strict` 检查。
+- 截止时间有歧义时（两个官方页面写的时刻不同，或者只公布了日期），列更早的那个，并在 `comment` 里写明。用户照着页面投稿，不能因为我们而迟到。
+- 地点解析的原则是宁可不解析，也不标错。解析不了的地点会在构建日志和 CI 注释里列出（`--strict` 下会报错），这时在 `scripts/geo_overrides.yml` 里补坐标。改地理编码逻辑时，先在 `scripts/test_build.py` 里加用例；还要把所有历史地名（ccf-deadlines 各年的数据）在改动前后各解析一遍，逐条核对差异。
 - 学科至少要有 5 个系列才会发布（`build_pages.py --min-series`）。
 
-## 当前待办（2026-12-01）
+## 当前待办（2026-12-02）
 
 - `life.yml` 有 0 个系列，`earth.yml` 有 2 个系列，都还没发布，需要按官方来源补全。
-- `check_stale.py` 列出 10 个系列缺下一届、4 届仍为 TBD（详见 `data-update` issue）。
+- `data-update` issue 里还剩：ICHEP 2028（泰国主办，日期和城市未公布）、SIAM AN、SIAM OP、FoCM 的下一届都还没有公布；ECM 2028、ICBS 2027、ASH 2027 仍为 TBD。
+- 已公布但还没收录的 2028 届（可选）：AGU、EGU、AHA Scientific Sessions、ADA、ATS、OFC、IMS、APA、ISA、APS 峰会。收录前要逐个在官方页面核对。
 
 ## 约定
 

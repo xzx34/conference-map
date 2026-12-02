@@ -6,7 +6,7 @@ discipline:
     GEN: {zh: "综合", en: "General"}
     HEP: {zh: "粒子与核物理", en: "Particle & Nuclear Physics"}
     ASTRO: {zh: "天文与天体物理", en: "Astronomy & Astrophysics"}
-    AMO: {zh: "原子分子与光学", en: "Atomic, Molecular & Optical"}
+    AMO: {zh: "原子分子与光学", en: "Atomic, Molecular & Optical Physics"}
     PLASMA: {zh: "等离子体", en: "Plasma Physics"}
 
 series:
@@ -14,7 +14,7 @@ series:
   # Global Physics Summit, so there is no separate April Meeting series any more.
   - title: APS Global Physics Summit
     description: American Physical Society Global Physics Summit (joint March Meeting and April Meeting)
-    title_zh: 美国物理学会全球物理峰会（原三月会议与四月会议）
+    title_zh: 美国物理学会全球物理峰会（三月会议与四月会议合办）
     sub: GEN
     tier: 1
     society: American Physical Society
@@ -135,7 +135,8 @@ series:
         place: Louisville, Kentucky, USA
         source: https://www.aps.org/events/2027/division-plasma-physics-meeting-2027
 
-  # Biennial (even years). The 2028 host has not been officially announced.
+  # Biennial (even years). ICHEP 2028 will be in Thailand (its chair is at Chulalongkorn
+  # University, per the ICHEP 2026 committee page); dates and city are not announced yet.
   - title: ICHEP
     description: International Conference on High Energy Physics
     title_zh: 国际高能物理大会
@@ -191,7 +192,7 @@ series:
   # Roughly every 1.5-2 years: QM2025 Frankfurt (April 2025), none in 2026, QM2027 Jeju.
   - title: Quark Matter
     description: International Conference on Ultra-relativistic Nucleus-Nucleus Collisions (Quark Matter)
-    title_zh: 夸克物质国际会议（极端相对论性核-核碰撞国际会议）
+    title_zh: 夸克物质国际会议
     sub: HEP
     tier: 2
     link: https://indico.cern.ch/event/1622375/
@@ -217,7 +218,7 @@ series:
         link: https://www.icrc2027.ar/
         date: July 20-29, 2027
         place: Universidad Católica Argentina, Buenos Aires, Argentina
-        source: https://www.icrc2027.ar/overview/
+        source: https://www.icrc2027.ar/
 
   - title: CLEO
     description: Conference on Lasers and Electro-Optics

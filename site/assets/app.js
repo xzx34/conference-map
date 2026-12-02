@@ -19,8 +19,9 @@ const CN = {US:'美国',CN:'中国',HK:'中国香港',MO:'中国澳门',TW:'中�
   AU:'澳大利亚',NZ:'新西兰',ZA:'南非',MA:'摩洛哥',EG:'埃及',KE:'肯尼亚',NG:'尼日利亚',RW:'卢旺达',TN:'突尼斯',ZM:'赞比亚',GH:'加纳',ET:'埃塞俄比亚'};
 /* Country name in the interface language (the data carries the English name). */
 const country = (cc, en) => zh() ? CN[cc] || en || cc : en || cc;
-/* "City, Country", or just the city for city-states ("Singapore", "Hong Kong"). */
-const placeName = (city, cc, en) => { const c = country(cc, en); return c.toLowerCase() === String(city).toLowerCase() ? city : tr('place', city, c); };
+/* "City, Country"; for a city-state just its name ("Singapore", in Chinese "新加坡"). */
+const sameName = (a, b) => { const k = x => String(x || '').toLowerCase().replace('macau', 'macao'); return k(a) === k(b); };
+const placeName = (city, cc, en) => sameName(city, en) ? (zh() ? CN[cc] || city : city) : tr('place', city, country(cc, en));
 const now0 = new Date(), thisYear = now0.getFullYear();
 const WHEN = ['next12', String(thisYear), String(thisYear + 1), 'all'];
 const whenLabel = k => k === 'next12' ? tr('when.next12') : k === 'all' ? tr('when.all') : tr('when.year', k);
@@ -78,9 +79,12 @@ function prep(){
     byId.set(c.id, c);
   }
 }
+/* "Next 12 months" runs to the end of the 11th month after this one: the span of the month chart. */
+const winEnd = new Date(thisYear, now0.getMonth() + 12, 1).getTime() - 1;
 function inWhen(c, t){
   if (st.when === 'all') return true;
-  if (st.when === 'next12') return c.s == null ? c.year >= thisYear : (c.e >= t - DAY && c.s <= t + 365 * DAY);
+  if (st.when === 'next12') return c.s == null ? c.year >= thisYear && c.year <= new Date(winEnd).getFullYear()
+    : c.e >= t - DAY && c.s <= winEnd;
   return String(c.year) === st.when;
 }
 function base(){
@@ -97,9 +101,9 @@ const pad = n => String(n).padStart(2, '0');
 const md = s => s.split('-').slice(1).map(Number);
 function fmtRange(c){
   if (!c.start) return /tbd/i.test(c.date) || !c.date ? tr('dates.tba') : c.date;
-  const [m1, d1] = md(c.start), [m2, d2] = md(c.end || c.start);
-  const y = c.start.slice(0, 4) === String(thisYear) ? '' : c.start.slice(0, 4);
-  return tr('range', y, m1, d1, m2, d2);
+  const end = c.end || c.start, [m1, d1] = md(c.start), [m2, d2] = md(end);
+  const y1 = c.start.slice(0, 4), y2 = end.slice(0, 4), cross = y1 !== y2;  // "Dec 28, 2027 – Jan 3, 2028"
+  return tr('range', cross || y1 !== String(thisYear) ? y1 : '', m1, d1, cross ? y2 : '', m2, d2);
 }
 function fmtDL(t){ const d = new Date(t); return tr('dl', d.getMonth() + 1, d.getDate(), `${pad(d.getHours())}:${pad(d.getMinutes())}`); }
 function countdown(ms){
@@ -114,7 +118,16 @@ function status(c, t){
   if (c.s && c.s <= t) return tr('st.live');
   return c.dl.some(x => x.t) ? tr('st.closed') : tr('st.tba');
 }
+const lines = s => s.split('\n').map(x => `<span>${esc(x)}</span>`).join('');  // short labels on two lines
 const rad = n => 4.5 + 2.4 * Math.sqrt(n);
+
+/* Re-rendering replaces buttons and list items: keep keyboard focus on the same one. */
+function keepFocus(fn){
+  const a = document.activeElement, d = a && a !== document.body ? a.dataset : null;
+  const k = d && ['id', 'month', 'cont', 'sys', 'lvl', 'sub', 'when', 'open', 'sort'].find(k => k in d);
+  fn();
+  if (k && !a.isConnected) document.querySelector(`[data-${k}="${CSS.escape(d[k])}"]`)?.focus({preventScroll: true});
+}
 
 /* ---------- filter strip ---------- */
 const toggle = (arr, v) => arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v];
@@ -268,16 +281,21 @@ function popupHtml(o){
   return `<div class="pop"><h3>${esc(placeName(o.name, o.cc, o.country))}</h3><ul>` + o.confs.map(c =>
     `<li><a href="${safeUrl(c.link)}" target="_blank" rel="noopener"><i style="background:${esc(lvlColor(lvlOf(c)))}"></i>${esc(c.title)} ${c.year}</a><span>${esc(fmtRange(c))}</span></li>`).join('') + '</ul></div>';
 }
+const labelPopup = () => popup?.getElement()?.querySelector('.maplibregl-popup-close-button')?.setAttribute('aria-label', tr('popup.close'));
 function openCity(k, fly, nearLng){
   const o = cities.find(o => o.k === k); if (!o) return;
+  if (popup){ const old = popup; popup = null; old.remove(); }
   st.city = k;
   map.getSource('cities').setData(cityGeo());
-  if (popup) popup.remove();
   // Zoomed out, several copies of the world are on screen: anchor the popup on
   // the copy that was clicked, not the one MapLibre would pick (maybe under the list).
   const lon = nearLng == null ? o.lon : o.lon + 360 * Math.round((nearLng - o.lon) / 360);
-  popup = new maplibregl.Popup({maxWidth: '330px', offset: rad(o.confs.length) + 6, focusAfterOpen: false})
+  const p = popup = new maplibregl.Popup({maxWidth: '330px', offset: rad(o.confs.length) + 6, focusAfterOpen: false})
     .setLngLat([lon, o.lat]).setHTML(popupHtml(o)).addTo(map);
+  p.cityKey = k;
+  // closing the popup also clears the city filter it stands for
+  p.on('close', () => { if (popup === p && st.city === k){ popup = null; st.city = ''; map.getSource('cities').setData(cityGeo()); renderList(); } });
+  labelPopup();
   if (fly) map.easeTo({center: [o.lon, o.lat], zoom: Math.max(map.getZoom(), 4), padding: padding(), duration: reduceMotion ? 0 : 800});
   renderList();
 }
@@ -292,7 +310,8 @@ function pulse(ts){
 }
 function initMap(world){
   map = new maplibregl.Map({container: 'map', style: buildStyle(world), center: [15, 25], zoom: 1, minZoom: .3, maxZoom: 9,
-    attributionControl: false, renderWorldCopies: true, dragRotate: false, pitchWithRotate: false, touchPitch: false});
+    attributionControl: false, renderWorldCopies: true, dragRotate: false, pitchWithRotate: false, touchPitch: false,
+    locale: {'Map.Title': tr('map'), 'Popup.Close': tr('popup.close')}});
   map.touchZoomRotate.disableRotation();
   map.on('load', () => {
     mapReady = true;
@@ -318,7 +337,13 @@ function drawTally(set){
 }
 function monthKeys(set){
   const keys = [], push = (y, m) => keys.push(`${y}-${pad(m)}`);
-  if (st.when === 'next12'){ for (let i = 0; i < 12; i++){ const d = new Date(thisYear, now0.getMonth() + i, 1); push(d.getFullYear(), d.getMonth() + 1); } }
+  if (st.when === 'next12'){
+    // this month (or the month a conference still running began) to 11 months ahead
+    const first = set.reduce((f, c) => { const k = mkey(c); return k && k < f ? k : f; }, `${thisYear}-${pad(now0.getMonth() + 1)}`);
+    const last = new Date(winEnd);
+    let [y, m] = first.split('-').map(Number);
+    while (y < last.getFullYear() || (y === last.getFullYear() && m <= last.getMonth() + 1)){ push(y, m); if (++m > 12){ m = 1; y++; } }
+  }
   else if (st.when === 'all'){
     const ks = set.map(mkey).filter(Boolean).sort();
     if (ks.length){ let [y, m] = ks[0].split('-').map(Number); const [y2, m2] = ks.at(-1).split('-').map(Number);
@@ -339,11 +364,13 @@ function drawMonths(all, set){
 
 /* ---------- list ---------- */
 function item({c, n}, t){
-  const where = c.locs.length ? c.locs.map(l => placeName(l.city, l.cc, l.country)).join(' / ') : tr(c.online ? 'online' : 'venue.tba');
+  // a place the geocoder could not resolve is shown as written, not as "venue TBA"
+  const where = c.locs.length ? c.locs.map(l => placeName(l.city, l.cc, l.country)).join(' / ')
+    : c.online ? tr('online') : /^\s*(tbd|tba|tbc)?\s*$/i.test(c.place) ? tr('venue.tba') : c.place;
   const ddl = st.sort === 'ddl' && n;
-  const big = ddl ? `<b data-at="${n.t}">${countdown(n.t - t)}</b>` : c.start ? `<b>${tr('md', ...md(c.start))}</b>` : '<b>TBD</b>';
+  const big = ddl ? `<b data-at="${n.t}">${countdown(n.t - t)}</b>` : c.start ? `<b>${tr('md', ...md(c.start))}</b>` : `<b>${esc(tr('tbd'))}</b>`;
   const small = n ? (ddl ? `<span>${esc(tr('kind.' + n.k))}${n.round > 1 ? esc(tr('round', n.round)) : ''}</span><span>${esc(fmtDL(n.t))}</span>`
-    : tr('due', n.k, Math.ceil((n.t - t) / DAY))) : `<span>${esc(status(c, t))}</span>`;
+    : tr('due', n.k, Math.max(1, Math.floor((n.t - t) / DAY)))) : lines(status(c, t));
   const cls = ddl && n.t - t < 7 * DAY ? ' soon' : !n && st.sort === 'ddl' ? ' past' : '';
   const lv = lvlOf(c), tip = n ? tr('official', n.raw, c.tz) : '';
   // second line: the Chinese name in Chinese, the full official name in English
@@ -354,7 +381,8 @@ function item({c, n}, t){
     + (alt ? `<span class="alt">${esc(alt)}</span>` : '')
     + `<p><em>${esc(where)}</em> · ${esc(fmtRange(c))}${c.hybrid ? ' · ' + esc(tr('hybrid')) : ''}</p></div></li>`;
 }
-function renderList(){
+function renderList(){ keepFocus(drawList); }
+function drawList(){
   const t = Date.now(), rows = lastSet.filter(byCity).map(c => ({c, n: nextDL(c, t)}));
   let html;
   if (st.sort === 'ddl'){
@@ -366,7 +394,6 @@ function renderList(){
   const nCity = new Set(rows.flatMap(r => r.c.locs.map(ckey))).size;
   const nOpen = rows.filter(r => r.n).length;
   $('#summary').innerHTML = tr('summary', rows.length, nCity, nOpen);
-  $('#count').textContent = tr(st.sort === 'ddl' ? 'list.ddl' : 'list.event');
   const act = [];
   if (st.q.trim()) act.push(['q', tr('chip.q', st.q.trim())]);
   if (st.cont) act.push(['cont', tr('cont.' + st.cont)]);
@@ -380,16 +407,20 @@ function drawFoot(){
 }
 
 /* ---------- render ---------- */
-function render({refit = false} = {}){
-  if (!D) return;
+function render(opts){ if (D) keepFocus(() => draw(opts)); }
+function draw({refit = false} = {}){
   const B = base();
   syncFilters();
   drawTally(B.filter(byMonth));
   drawMonths(B, B.filter(byCont));
   lastSet = B.filter(c => byCont(c) && byMonth(c));
   drawCities(lastSet);
+  if (popup?.isOpen()){  // refresh the open popup, or close it if its city is filtered out
+    const o = st.city === popup.cityKey && cities.find(o => o.k === st.city);
+    if (o){ popup.setHTML(popupHtml(o)); labelPopup(); } else { const old = popup; popup = null; old.remove(); }
+  }
   if (refit) fitView();
-  renderList();
+  drawList();
   savePrefs();
 }
 
@@ -431,14 +462,20 @@ function focusConf(li){
 }
 $('#list').addEventListener('click', e => { if (e.target.closest('a')) return; const li = e.target.closest('.item'); if (li) focusConf(li); });
 $('#list').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('item')) focusConf(e.target); });
-setInterval(() => { const t = Date.now(); document.querySelectorAll('[data-at]').forEach(el => { el.innerHTML = countdown(+el.dataset.at - t); }); }, 30000);
+setInterval(() => {
+  const t = Date.now(), els = [...document.querySelectorAll('[data-at]')];
+  if (els.some(el => +el.dataset.at <= t)) render();  // a deadline just passed: move it out of the open list
+  else els.forEach(el => { el.innerHTML = countdown(+el.dataset.at - t); });
+}, 30000);
+let loadErr = null;
+const showLoadErr = () => { const el = $('#loading'); if (el && loadErr){ el.removeAttribute('data-t'); el.textContent = tr('failed', loadErr === 'nomaplib' ? tr('nomaplib') : loadErr); } };
 document.addEventListener('langchange', () => {
   drawFoot();
+  showLoadErr();
+  map?.getCanvas().setAttribute('aria-label', tr('map'));
   if (!D) return;
-  drawFilters();
+  keepFocus(drawFilters);
   render();
-  const o = popup?.isOpen() && cities.find(o => o.k === st.city);
-  if (o) popup.setHTML(popupHtml(o));
 });
 
 /* ---------- boot ---------- */
@@ -468,10 +505,11 @@ async function start(){
     render();
     drawFoot();
     const world = await fetchJSON(`${BASE}assets/geo/countries-50m.json`, 'loading.map');
-    if (!window.maplibregl) throw new Error(tr('nomaplib'));
+    if (!window.maplibregl) throw new Error('nomaplib');
     initMap(world);
   }catch(err){
-    const el = $('#loading'); if (el){ el.removeAttribute('data-t'); el.textContent = tr('failed', err.message); }
+    loadErr = err.message;
+    showLoadErr();
     console.error(err);
   }
 }

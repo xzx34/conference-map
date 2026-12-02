@@ -22,8 +22,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT = "cs"
 
 # Short names for the discipline bar.
-NAV_ZH = {"cs": "计算机", "medicine": "医学", "life": "生命科学", "physics": "物理天文", "chemistry": "化学材料",
-          "math": "数学统计", "earth": "地球环境", "engineering": "工程技术", "econ": "经济管理", "social": "人文社科"}
+NAV_ZH = {"cs": "计算机", "medicine": "医学", "life": "生命科学", "physics": "物理与天文", "chemistry": "化学与材料",
+          "math": "数学与统计", "earth": "地球与环境", "engineering": "工程技术", "econ": "经济管理", "social": "人文社科"}
 NAV_EN = {"cs": "CS", "medicine": "Medicine", "life": "Life Sciences", "physics": "Physics", "chemistry": "Chemistry",
           "math": "Mathematics", "earth": "Earth Sciences", "engineering": "Engineering", "econ": "Economics",
           "social": "Social Sciences"}
@@ -87,11 +87,12 @@ def main():
 
     for d in pub:
         name, name_en = d["name"], d["name_en"]
+        what = "举办城市、会期与投稿截止时间" if d.get("deadlines") else "举办城市与会期"
         if d["slug"] == "cs":
-            desc = f"{name}学术会议的举办城市、会期与投稿截止时间，可按 CCF、CORE、清华 TH-CPL 分级筛选。"
+            desc = f"{name}学术会议的{what}，可按 CCF、CORE、清华 TH-CPL 分级筛选。"
             rank_key, rank_label = "f.rank", "等级"
         else:
-            desc = f"{name}领域主要学术会议的举办城市、会期与投稿截止时间。"
+            desc = f"{name}领域主要学术会议的{what}。"
             rank_key, rank_label = "f.tier", "级别"
         page = fill(tpl, TITLE=e(f"{name} · Conference Map"), TITLE_EN=e(f"{name_en} · Conference Map"),
                     DESC=e(desc), SLUG=e(d["slug"]), NAME=e(name), NAME_EN=e(name_en),
@@ -100,6 +101,14 @@ def main():
         os.makedirs(os.path.join(args.site, d["slug"]), exist_ok=True)
         with open(os.path.join(args.site, d["slug"], "index.html"), "w", encoding="utf-8") as fh:
             fh.write(page)
+
+    # a discipline that fell below --min-series is taken off the site again
+    for slug in skipped:
+        stale = os.path.join(args.site, slug, "index.html")
+        if os.path.exists(stale):
+            os.remove(stale)
+            if not os.listdir(os.path.dirname(stale)):
+                os.rmdir(os.path.dirname(stale))
 
     target = f"{DEFAULT}/{ix}"
     with open(os.path.join(args.site, "index.html"), "w", encoding="utf-8") as fh:

@@ -26,7 +26,7 @@ series:
         link: https://www.apa.org/events/convention
         date: August 6-8, 2026
         place: Walter E. Washington Convention Center, Washington, DC, USA
-        source: https://convention.apa.org/attend/faqs
+        source: https://convention.apa.org/attend/convention-policies
       - year: 2027
         id: apa-convention-2027
         link: https://convention.apa.org/
@@ -40,7 +40,7 @@ series:
 
   - title: APS Annual Convention
     description: Association for Psychological Science Annual Convention
-    title_zh: 心理科学协会年会
+    title_zh: 美国心理科学协会年会
     sub: PSY
     tier: 1
     society: Association for Psychological Science
@@ -83,6 +83,12 @@ series:
         date: July 21-25, 2026
         place: Florence, Italy
         source: https://www.iaapsy.org/events/icap-2026
+      - year: 2030
+        id: icap-2030
+        link: https://icap2030.org/
+        date: July 8-12, 2030
+        place: Zurich, Switzerland
+        source: https://www.iaapsy.org/icap
 
   # ---------------------------------------------------------------- SOC
   - title: ASA Annual Meeting
@@ -95,10 +101,10 @@ series:
     confs:
       - year: 2026
         id: asa-2026
-        link: https://www.asanet.org/2026-annual-meeting/
+        link: https://www.asanet.org/annual-meeting/previous-annual-meetings-2/
         date: August 7-11, 2026
         place: New York, New York, USA
-        source: https://www.asanet.org/2026-annual-meeting/
+        source: https://www.asanet.org/annual-meeting/previous-annual-meetings-2/
       - year: 2027
         id: asa-2027
         link: https://www.asanet.org/annual-meeting/2027-annual-meeting-overview/
@@ -237,7 +243,7 @@ series:
         place: Glasgow, Scotland, United Kingdom
         timezone: America/New_York
         timeline:
-          - abstract_deadline: '2026-11-02 12:00:00'
+          - deadline: '2026-11-02 12:00:00'
             comment: Paper submission
         source: https://cdn.ymaws.com/www.icahdq.org/resource/resmgr/conference/2027/ica27_cfp.pdf
 
@@ -295,7 +301,13 @@ series:
         timeline:
           - abstract_deadline: '2026-07-09 23:59:59'
             comment: Papers, posters and Five-Minute Linguist abstracts
-        source: https://www.linguisticsociety.org/content/lsa-annual-meeting-faq
+        source: https://www.lsadc.org/abstracts
+      - year: 2028
+        id: lsa-2028
+        link: https://www.lsadc.org/content.asp?contentid=335
+        date: January 5-7, 2028
+        place: Washington Hilton, Washington, DC, USA
+        source: https://www.lsadc.org/content.asp?contentid=335
 
   # ---------------------------------------------------------------- HUM
   - title: MLA Annual Convention
@@ -333,3 +345,9 @@ series:
         date: January 7-10, 2027
         place: New Orleans, Louisiana, USA
         source: https://www.historians.org/event/2027-aha-annual-meeting/
+      - year: 2028
+        id: aha-2028
+        link: https://www.historians.org/events/annual-meeting/future-meetings/
+        date: January 6-9, 2028
+        place: Seattle, Washington, USA
+        source: https://www.historians.org/events/annual-meeting/future-meetings/

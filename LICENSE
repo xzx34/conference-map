@@ -28,5 +28,5 @@ The curated conference data in disciplines/*.yml, and the parts of
 site/data/*.json generated from it, are licensed separately under
 CC BY 4.0: see disciplines/LICENSE.md.
 
-Third-party components keep their own licenses: see the "致谢与许可" section
+Third-party components keep their own licenses: see the "许可" (license) section
 of README.md and site/assets/lib/maplibre-LICENSE.txt.

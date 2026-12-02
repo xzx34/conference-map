@@ -16,7 +16,7 @@ series:
     sub: PURE
     tier: 1
     society: International Mathematical Union
-    link: https://www.mathunion.org/icm
+    link: https://www.mathunion.org/icm/past-icms
     confs:
       - year: 2026
         id: icm-2026
@@ -24,6 +24,12 @@ series:
         date: July 23-30, 2026
         place: Pennsylvania Convention Center, Philadelphia, Pennsylvania, USA
         source: https://www.mathunion.org/icm/icm-2026
+      - year: 2030
+        id: icm-2030
+        link: https://www.mathunion.org/icm/icm-2030
+        date: TBD
+        place: Glasgow, UK
+        source: https://www.mathunion.org/icm/icm-2030
 
   - title: ECM
     description: European Congress of Mathematics
@@ -60,6 +66,12 @@ series:
         date: January 12-15, 2027
         place: Chicago, Illinois, USA
         source: https://jointmathematicsmeetings.org/meetings/national/jmm2027/jmm2027-home
+      - year: 2028
+        id: jmm-2028
+        link: https://www.ams.org/meetings/national/nationalcalendar/jmm-upcoming
+        date: January 5-8, 2028
+        place: Philadelphia, Pennsylvania, USA
+        source: https://www.ams.org/meetings/national/nationalcalendar/jmm-upcoming
 
   - title: ICBS
     description: International Congress of Basic Science
@@ -141,10 +153,10 @@ series:
     confs:
       - year: 2027
         id: ismp-2027
-        link: https://iciam2027.org/about/ismp2027/
+        link: https://ismp2027.mathopt.nl/
         date: July 25-30, 2027
         place: Amsterdam, Netherlands
-        source: https://iciam2027.org/about/ismp2027/
+        source: https://ismp2027.mathopt.nl/
 
   - title: SIAM OP
     description: SIAM Conference on Optimization
@@ -188,7 +200,7 @@ series:
 
   - title: IMS Annual Meeting
     description: Institute of Mathematical Statistics Annual Meeting
-    title_zh: 数理统计学会年会
+    title_zh: 国际数理统计学会年会
     sub: STAT
     tier: 2
     society: Institute of Mathematical Statistics
@@ -240,3 +252,9 @@ series:
         date: June 28-July 3, 2026
         place: WINC AICHI, Nagoya, Japan
         source: https://isba2026.github.io/
+      - year: 2028
+        id: isba-2028
+        link: https://bayesian.org/
+        date: June 18-23, 2028
+        place: Baird Center, Milwaukee, Wisconsin, USA
+        source: https://bayesian.org/wp-content/uploads/2025/07/IB-2506.pdf

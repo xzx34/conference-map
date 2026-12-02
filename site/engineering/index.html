@@ -23,21 +23,21 @@
 <body class="app" data-slug="engineering" data-base="../">
 <header class="top">
   <a class="brand" href="../cs/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#0f2d4d" stroke="#3a7ec2" stroke-width="1.5"/><path d="M3 16h26M16 3c-5 4-5 22 0 26M16 3c5 4 5 22 0 26" fill="none" stroke="#3a7ec2" stroke-width="1"/><circle cx="21" cy="11" r="7" fill="#ff5c8a" opacity=".25"/><circle cx="21" cy="11" r="4" fill="#ff5c8a"/></svg><b>Conference Map</b></a>
-  <nav class="disc" aria-label="学科" data-t-aria="nav"><a href="../cs/" data-zh="计算机" data-en="CS">计算机</a><a href="../medicine/" data-zh="医学" data-en="Medicine">医学</a><a href="../physics/" data-zh="物理天文" data-en="Physics">物理天文</a><a href="../math/" data-zh="数学统计" data-en="Mathematics">数学统计</a><a href="../engineering/" aria-current="page" data-zh="工程技术" data-en="Engineering">工程技术</a><a href="../social/" data-zh="人文社科" data-en="Social Sciences">人文社科</a></nav>
+  <nav class="disc" aria-label="学科" data-t-aria="nav"><a href="../cs/" data-zh="计算机" data-en="CS">计算机</a><a href="../medicine/" data-zh="医学" data-en="Medicine">医学</a><a href="../physics/" data-zh="物理与天文" data-en="Physics">物理与天文</a><a href="../math/" data-zh="数学与统计" data-en="Mathematics">数学与统计</a><a href="../engineering/" aria-current="page" data-zh="工程技术" data-en="Engineering">工程技术</a><a href="../social/" data-zh="人文社科" data-en="Social Sciences">人文社科</a></nav>
   <label class="search"><input id="q" type="search" placeholder="搜索会议、城市或国家" aria-label="搜索会议、城市或国家" data-t-ph="search" data-t-aria="search" autocomplete="off"></label>
-  <button type="button" class="lang" id="lang" lang="en" aria-label="Switch to English" data-t="lang" data-t-aria="lang.aria">EN</button>
+  <button type="button" class="lang" id="lang" lang="en" aria-label="EN: Switch to English" data-t="lang" data-t-aria="lang.aria">EN</button>
 </header>
 <section class="filters" aria-label="筛选" data-t-aria="filters">
   <div class="row" id="f-when" role="group" aria-label="时间" data-t-aria="f.when"><i data-t="f.when">时间</i></div>
-  <div class="row" id="f-sys" role="group" aria-label="分级" data-t-aria="f.sys" hidden><i data-t="f.sys">分级</i></div>
+  <div class="row" id="f-sys" role="group" aria-label="分级标准" data-t-aria="f.sys" hidden><i data-t="f.sys">分级标准</i></div>
   <div class="row" id="f-rank" role="group" aria-label="级别" data-t-aria="f.tier"><i data-t="f.tier">级别</i></div>
   <div class="row" id="f-sub" role="group" aria-label="领域" data-t-aria="f.sub"><i data-t="f.sub">领域</i></div>
 </section>
 <main class="stage">
   <div class="mapbox">
-    <div id="map" role="region" aria-label="会议举办城市地图" data-t-aria="map"></div>
+    <div id="map"></div>
     <div class="mapui">
-      <div class="seg" id="proj" role="group" aria-label="投影" data-t-aria="proj"><button type="button" data-proj="mercator" data-t="proj.flat">平面</button><button type="button" data-proj="globe" data-t="proj.globe">地球</button></div>
+      <div class="seg" id="proj" role="group" aria-label="投影" data-t-aria="proj"><button type="button" data-proj="mercator" data-t="proj.flat">平面</button><button type="button" data-proj="globe" data-t="proj.globe">球面</button></div>
       <div class="zoom"><button type="button" id="zin" aria-label="放大" data-t-aria="zoom.in">+</button><button type="button" id="zout" aria-label="缩小" data-t-aria="zoom.out">−</button></div>
     </div>
     <div class="loading" id="loading" data-t="loading">正在加载…</div>
@@ -52,7 +52,7 @@
       <div><h2 data-t="by.month">按月份</h2><div class="months" id="months"></div></div>
     </section>
     <div class="lh">
-      <div class="t"><strong id="count" data-t="list.ddl">按截稿时间</strong>
+      <div class="t"><strong data-t="sort">排序</strong>
         <span class="seg" role="group" aria-label="排序" data-t-aria="sort"><button type="button" data-sort="ddl" data-t="sort.ddl">截稿</button><button type="button" data-sort="event" data-t="sort.event">会期</button></span>
       </div>
       <div class="active" id="active"></div>

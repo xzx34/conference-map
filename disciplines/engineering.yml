@@ -5,7 +5,7 @@ discipline:
   subs:
     IC: {zh: "集成电路与器件", en: "Circuits & Devices"}
     PHOT: {zh: "光电、微波与通信", en: "Photonics, Microwaves & Communications"}
-    EE: {zh: "电力与电气", en: "Power & Energy"}
+    EE: {zh: "电力与能源", en: "Power & Energy"}
     CTRL: {zh: "控制", en: "Control"}
 
 series:
@@ -76,10 +76,10 @@ series:
     confs:
       - year: 2026
         id: vlsi-symposium-2026
-        link: https://www.vlsisymposium.org/about
+        link: https://archive.vlsisymposium.org/26web/overview-about/
         date: June 14-18, 2026
         place: Hilton Hawaiian Village, Honolulu, Hawaii, USA
-        source: https://www.vlsisymposium.org/about
+        source: https://archive.vlsisymposium.org/26web/overview-about/
       - year: 2027
         id: vlsi-symposium-2027
         link: https://www.vlsisymposium.org/
@@ -92,10 +92,10 @@ series:
         source: https://www.vlsisymposium.org/assets/pdf/VLSI2027_1stCFP.pdf
       - year: 2028
         id: vlsi-symposium-2028
-        link: https://www.vlsisymposium.org/future-symposia/
+        link: https://archive.vlsisymposium.org/26web/future-symposia/
         date: June 11-15, 2028
         place: Hilton Hawaiian Village, Honolulu, Hawaii, USA
-        source: https://www.vlsisymposium.org/future-symposia/
+        source: https://archive.vlsisymposium.org/26web/future-symposia/
 
   # ---------------------------------------------------------------- PHOT
   - title: OFC

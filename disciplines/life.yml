@@ -6,7 +6,7 @@ discipline:
   name_en: Life Sciences
   subs:
     NEURO: {zh: "神经科学", en: "Neuroscience"}
-    CELL: {zh: "细胞与分子", en: "Cell & Molecular Biology"}
+    CELL: {zh: "细胞与分子生物学", en: "Cell & Molecular Biology"}
     GEN: {zh: "遗传与基因组", en: "Genetics & Genomics"}
     IMM: {zh: "免疫", en: "Immunology"}
     MICRO: {zh: "微生物", en: "Microbiology"}
