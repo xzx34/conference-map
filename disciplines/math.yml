@@ -89,8 +89,10 @@ series:
         date: August 9-21, 2026
         place: Beijing, China
         source: https://www.bimsa.cn/news/info/ICBS2026.html
+      # The ICBS website lists the 2026 congress. No 2027 dates or location were found.
       - year: 2027
         id: icbs-2027
+        checked: 2026-12-02
         link: https://www.icbs.cn/
         date: TBD
         place: TBD
@@ -106,6 +108,7 @@ series:
     confs:
       - year: 2027
         id: iciam-2027
+        checked: 2026-12-02
         link: https://iciam2027.org/
         date: July 12-16, 2027
         place: World Forum, The Hague, Netherlands
@@ -137,7 +140,9 @@ series:
         place: Hyatt Regency Minneapolis, Minneapolis, Minnesota, USA
         source: https://www.siam.org/conferences-events/siam-conferences/an28/
 
+  # The call for hosts allows 2029 or early 2030. No confirmed dates or venue were found: https://focm-society.org/FoCM-2029/call-for-venues.html
   - title: FoCM
+    checked: 2026-12-02
     description: Foundations of Computational Mathematics Conference
     title_zh: 计算数学基础大会
     sub: APPL
@@ -167,7 +172,9 @@ series:
         place: Amsterdam, Netherlands
         source: https://ismp2027.mathopt.nl/
 
+  # SIAM names 2029 as the next conference year. No dates or location were found: https://www.siam.org/programs-initiatives/prizes-awards/activity-group-prizes/siam-activity-group-on-optimization-best-paper-prize/
   - title: SIAM OP
+    checked: 2026-12-02
     description: SIAM Conference on Optimization
     title_zh: 美国工业与应用数学学会优化会议
     sub: OPT
