@@ -15,7 +15,12 @@ Each run:
      disciplines/*.yml (and scripts/geo_overrides.yml), delete nothing, give every changed or new
      edition a `source`, and pass the tests and a strict build. Otherwise it throws them away and
      shows a notification;
-  4. commits, with GPT's report as the message, and pushes to main. CI rebuilds and deploys.
+  4. when GPT changed what an edition says (anything but `checked`), a second GPT, which has not
+     seen the first one's work, opens each source and must find every new value written there for
+     that edition, quoting it; the script then looks for each quote on the live page, because a
+     search engine can serve an old copy. An edition that fails is put back as it was, with
+     `checked` and a note;
+  5. commits, with both GPTs' reports as the message, and pushes to main. CI rebuilds and deploys.
 
 Usage:
     python scripts/maintain.py --install      # the clone, its venv and the LaunchAgent (daily 09:30)
@@ -28,13 +33,16 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import html
 import json
 import os
 import plistlib
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.request
 
 import yaml
 
@@ -94,10 +102,9 @@ def parse(text: str):
     return doc.get("discipline"), series
 
 
-def problems_with_edits(flags: list[dict]) -> list[str]:
-    eds = {(x["file"], str(x["id"])) for x in flags if x["id"]}
-    titles = {(x["file"], x["series"]) for x in flags}
-    out, changed = [], []
+def edited_files() -> tuple[list[str], list[str]]:
+    """(changed disciplines/*.yml files, problems with any other change in the tree)"""
+    changed, out = [], []
     status = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"],
                             cwd=ROOT, text=True, capture_output=True).stdout  # unstripped: " M path"
     for line in status.splitlines():
@@ -110,6 +117,13 @@ def problems_with_edits(flags: list[dict]) -> list[str]:
             changed.append(path)
         else:
             out.append(f"改了不该改的文件：{path}")
+    return changed, out
+
+
+def problems_with_edits(flags: list[dict]) -> list[str]:
+    eds = {(x["file"], str(x["id"])) for x in flags if x["id"]}
+    titles = {(x["file"], x["series"]) for x in flags}
+    changed, out = edited_files()
     for path in changed:
         disc0, before = parse(git("show", f"HEAD:{path}"))
         try:
@@ -128,6 +142,8 @@ def problems_with_edits(flags: list[dict]) -> list[str]:
             listed = (path, title) in titles
             if fields != fields0 and not listed:
                 out.append(f"{path}：改了清单外的系列 {title}")
+            elif any(fields.get(k) != fields0.get(k) for k in set(fields) | set(fields0) if k != "checked"):
+                out.append(f"{path}：改了系列 {title} 的信息（系列上只能写 checked）")
             out += [f"{path}：删掉了 {key}" for key in confs0 if key not in confs]
             for key, c in confs.items():
                 old = confs0.get(key)
@@ -155,10 +171,11 @@ def failed_check() -> str | None:
 
 
 # --------------------------------------------------------------------------
-# One run
+# GPT
 # --------------------------------------------------------------------------
 
-def ask_gpt(flags: list[dict], today: str, args) -> str:
+def codex_run(prompt: str, args, sandbox: str, schema: dict | None = None) -> tuple[str | None, str | None]:
+    """Run GPT once through the Codex CLI, with web search. Returns (last message, None) or (None, error)."""
     codex = shutil.which("codex")
     if not codex:
         fail("找不到 codex 命令")
@@ -166,28 +183,163 @@ def ask_gpt(flags: list[dict], today: str, args) -> str:
     status = subprocess.run([codex, "login", "status"], env=env, text=True, capture_output=True, stdin=subprocess.DEVNULL)
     if "Logged in" not in status.stdout + status.stderr:
         fail("codex-lab 没有登录，请运行 codex-lab login")
-    listing = "\n".join(f"{i}. 【{check_stale.KINDS[x['kind']]}】{x['text']}" for i, x in enumerate(flags, 1))
-    prompt = open(os.path.join(HERE, "maintain_prompt.md"), encoding="utf-8").read()
-    prompt = prompt.replace("{today}", today).replace("{items}", listing)
-    fd, last = tempfile.mkstemp(suffix=".md")
-    os.close(fd)
-    cmd = [codex, "--search", "exec", "--ephemeral", "--ignore-user-config", "--ignore-rules",
-           "-s", "workspace-write", "-C", ROOT, "-m", args.model, "-c", f'model_reasoning_effort="{args.effort}"',
-           "--color", "never", "-o", last, "-"]
-    try:
-        p = subprocess.run(cmd, cwd=ROOT, env=env, input=prompt, text=True, capture_output=True, timeout=args.timeout)
-    except subprocess.TimeoutExpired:
-        discard()
-        fail(f"GPT 超过 {args.timeout // 60} 分钟没有完成")
-    reply = open(last, encoding="utf-8").read().strip() if os.path.exists(last) else ""
-    os.unlink(last)
-    tail = [ln for ln in (p.stdout + "\n" + p.stderr).splitlines() if "tokens used" in ln.lower()]
-    log(f"GPT 结束，退出码 {p.returncode}；{tail[-1].strip() if tail else ''}")
+    with tempfile.TemporaryDirectory() as tmp:
+        last = os.path.join(tmp, "last.md")
+        cmd = [codex, "--search", "exec", "--ephemeral", "--ignore-user-config", "--ignore-rules",
+               "-s", sandbox, "-C", ROOT, "-m", args.model, "-c", f'model_reasoning_effort="{args.effort}"',
+               "--color", "never", "-o", last]
+        if schema:
+            with open(os.path.join(tmp, "schema.json"), "w") as fh:
+                json.dump(schema, fh)
+            cmd += ["--output-schema", os.path.join(tmp, "schema.json")]
+        try:
+            p = subprocess.run(cmd + ["-"], cwd=ROOT, env=env, input=prompt, text=True, capture_output=True,
+                               timeout=args.timeout)
+        except subprocess.TimeoutExpired:
+            return None, f"超过 {args.timeout // 60} 分钟没有完成"
+        reply = open(last, encoding="utf-8").read().strip() if os.path.exists(last) else ""
+    tokens = re.search(r"tokens used\D*([\d,]+)", p.stdout + p.stderr, flags=re.I)
+    log(f"GPT（{sandbox}）结束，退出码 {p.returncode}" + (f"，用了 {tokens.group(1)} tokens" if tokens else ""))
     if p.returncode or not reply:
-        discard()
-        fail(f"GPT 没有正常结束（退出码 {p.returncode}）：{(p.stderr or p.stdout).strip()[-300:]}")
-    return reply
+        return None, f"退出码 {p.returncode}：{(p.stderr or p.stdout).strip()[-300:]}"
+    return reply, None
 
+
+def content_changes() -> list[dict]:
+    """Editions GPT added, or changed in anything but `checked`."""
+    out = []
+    strip = lambda d: {k: v for k, v in (d or {}).items() if k != "checked"}
+    for path in edited_files()[0]:
+        _, before = parse(git("show", f"HEAD:{path}"))
+        _, after = parse(open(os.path.join(ROOT, path), encoding="utf-8").read())
+        for title, (_, confs) in after.items():
+            confs0 = before.get(title, ({}, {}))[1]
+            for key, c in confs.items():
+                if strip(c) != strip(confs0.get(key)):
+                    out.append({"file": path, "id": key, "series": title, "before": confs0.get(key), "after": c,
+                                "ref": f"{os.path.basename(path)}#{key}"})
+    return out
+
+
+VERDICTS = {
+    "type": "object", "additionalProperties": False, "required": ["results"],
+    "properties": {"results": {"type": "array", "items": {
+        "type": "object", "additionalProperties": False, "required": ["id", "confirmed", "evidence", "quotes"],
+        "properties": {
+            "id": {"type": "string"}, "confirmed": {"type": "boolean"}, "evidence": {"type": "string"},
+            "quotes": {"type": "array", "items": {
+                "type": "object", "additionalProperties": False, "required": ["url", "text"],
+                "properties": {"url": {"type": "string"}, "text": {"type": "string"}}}}}}}},
+}
+
+
+def verify(changes: list[dict], today: str, args) -> dict[str, dict]:
+    """A second GPT, which has not seen the first one's work, opens the sources and confirms each change."""
+    show = lambda d: yaml.safe_dump(d, allow_unicode=True, sort_keys=False).strip() if d else "（这一届是新加的）"
+    blocks = [f"### {i}. `{c['ref']}`（{c['series']}）\n\n修改前：\n\n```yaml\n{show(c['before'])}\n```\n\n"
+              f"修改后：\n\n```yaml\n{show(c['after'])}\n```" for i, c in enumerate(changes, 1)]
+    prompt = open(os.path.join(HERE, "maintain_verify_prompt.md"), encoding="utf-8").read()
+    prompt = prompt.replace("{today}", today).replace("{changes}", "\n\n".join(blocks))
+    reply, err = codex_run(prompt, args, "read-only", VERDICTS)
+    if err:
+        discard()
+        fail(f"复核没有完成，改动已全部撤销：{err}")
+    try:
+        return {r["id"]: r for r in json.loads(reply)["results"]}
+    except (ValueError, KeyError, TypeError):
+        discard()
+        fail("复核的回复不合格式，改动已全部撤销")
+
+
+def plain(text: str) -> str:
+    """Visible text of an HTML page (or of a quote), lower-cased, with quotes, dashes and spaces unified."""
+    text = re.sub(r"(?is)<(script|style|noscript)\b.*?</\1>", " ", text)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    text = text.translate(str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-",
+                                         "\u2014": "-", "\u2212": "-", "\u00a0": " ", "\u2009": " ", "\u202f": " "}))
+    return " ".join(text.split()).lower()
+
+
+def live_text(url: str) -> tuple[str | None, str]:
+    """(the page's text as it is now, "") or (None, why it cannot be read here: a PDF, an error, a site
+    that turns scripts away, a page drawn by scripts). Bot checks are never worked around."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Macintosh) conference-map-check",
+                                                   "Accept": "text/html,text/plain;q=0.9"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            kind = r.headers.get("Content-Type", "")
+            if "html" not in kind and "text/plain" not in kind:
+                return None, kind.split(";")[0] or "not a web page"
+            text = plain(r.read(4_000_000).decode(r.headers.get_content_charset() or "utf-8", "replace"))
+    except Exception as err:  # noqa: BLE001 - any failure only means "cannot check here"
+        return None, f"HTTP {err.code}" if hasattr(err, "code") else type(err).__name__
+    return (text, "") if len(text) > 500 else (None, "page drawn by scripts")
+
+
+def on_live_pages(verdict: dict) -> tuple[bool, str]:
+    """Look for each quote of a confirmed change on the live page. Search engines can serve an old copy
+    of a page (the first trial run met one), so a quote that the live page no longer carries fails."""
+    squash = lambda t: re.sub(r"[\W_]+", "", t)  # letters and digits only: markup splits "2026, at" into "2026 , at"
+    notes = []
+    for q in verdict.get("quotes") or []:
+        parts = [squash(plain(p)) for p in re.split(r"\.\.\.|\u2026", q["text"])]
+        parts = [p for p in parts if len(p) >= 20]
+        if not parts:
+            return False, f"the quote from {q['url']} is too short to check"
+        page, why = live_text(q["url"])
+        if page is None:
+            notes.append(f"script could not read {q['url']} ({why})")
+        elif any(p not in squash(page) for p in parts):
+            return False, f"the quoted text is not on the live page {q['url']}"
+    if not verdict.get("quotes"):
+        return False, "no quote was given"
+    return True, "; ".join(notes)
+
+
+def unit(lines: list[str], key: str):
+    """(start, end, indent) of the edition whose id is `key`, with the comment lines right above it."""
+    for i, ln in enumerate(lines):
+        if ln.strip() not in (f"id: {key}", f"- id: {key}"):
+            continue
+        s = i if ln.lstrip().startswith("- ") else i - 1
+        if s < 0 or not lines[s].lstrip().startswith("- "):
+            continue
+        ind = len(lines[s]) - len(lines[s].lstrip())
+        e = s + 1
+        while e < len(lines) and lines[e].strip() and len(lines[e]) - len(lines[e].lstrip()) > ind:
+            e += 1
+        while s > 0 and lines[s - 1].lstrip().startswith("#") and len(lines[s - 1]) - len(lines[s - 1].lstrip()) == ind:
+            s -= 1
+        return s, e, ind
+    return None
+
+
+def undo(change: dict, why: str, today: str) -> bool:
+    """Put one edition back as it was (a new one goes away), keep `checked`, and leave a note."""
+    path = os.path.join(ROOT, change["file"])
+    cur = open(path, encoding="utf-8").read().split("\n")
+    here = unit(cur, change["id"])
+    if not here:
+        return False
+    s, e, ind = here
+    why = " ".join(why.split())[:200]
+    lines = [" " * ind + f"# {today}: a change proposed by GPT was not confirmed on its source, so it was not made: {why}"]
+    head = git("show", f"HEAD:{change['file']}").split("\n")
+    was = unit(head, change["id"])
+    if was:
+        old = [ln for ln in head[was[0]:was[1]] if not ln.strip().startswith("checked:")]
+        k = next(j for j, ln in enumerate(old) if ln.strip() in (f"id: {change['id']}", f"- id: {change['id']}"))
+        pad = len(old[k]) - len(old[k].lstrip()) + (2 if old[k].lstrip().startswith("- ") else 0)
+        lines += old[:k + 1] + [" " * pad + f"checked: {today}"] + old[k + 1:]
+    cur[s:e] = lines
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(cur))
+    return True
+
+
+# --------------------------------------------------------------------------
+# One run
+# --------------------------------------------------------------------------
 
 def run(args):
     if os.path.realpath(ROOT) != os.path.realpath(CLONE) and not args.here:
@@ -204,30 +356,64 @@ def run(args):
         return
     flags = flags[:args.limit]
     log(f"交给 GPT 核对 {len(flags)} 条：" + "；".join(f"{x['series']} {x['year'] or ''}".strip() for x in flags))
-    reply = ask_gpt(flags, today.isoformat(), args)
-
-    problems = problems_with_edits(flags)
-    if not problems:
-        err = failed_check()
-        problems = [err] if err else []
-    if problems:
+    listing = "\n".join(f"{i}. 【{check_stale.KINDS[x['kind']]}】{x['text']}" for i, x in enumerate(flags, 1))
+    prompt = open(os.path.join(HERE, "maintain_prompt.md"), encoding="utf-8").read()
+    reply, err = codex_run(prompt.replace("{today}", today.isoformat()).replace("{items}", listing), args, "workspace-write")
+    if err:
         discard()
-        log("GPT 的回复：\n" + reply)
-        fail("改动没有通过检查，已全部撤销：" + "；".join(problems)[:600])
+        fail(f"GPT 没有完成核对：{err}")
+    log("GPT 的报告：\n" + reply)
+
+    def check(stage: str):
+        problems = problems_with_edits(flags)
+        if not problems:
+            err = failed_check()
+            problems = [err] if err else []
+        if problems:
+            discard()
+            fail(f"{stage}的改动没有通过检查，已全部撤销：" + "；".join(problems)[:600])
+
+    check("GPT ")
     if not git("status", "--porcelain"):
-        log("GPT 的回复：\n" + reply)
         fail("GPT 没有改动任何文件，连 checked 也没写")
 
+    confirmed, undone = [], []
+    changes = content_changes()
+    if changes:
+        log(f"交给第二个 GPT 复核 {len(changes)} 处改动")
+        verdicts = verify(changes, today.isoformat(), args)
+        for c in changes:
+            v = verdicts.get(c["ref"]) or {"confirmed": False, "evidence": "the check gave no verdict"}
+            why = " ".join(v["evidence"].split())
+            if v["confirmed"]:
+                ok, note = on_live_pages(v)
+                if ok:
+                    confirmed.append(f"- {c['ref']}: {why[:300]}" + (f" ({note})" if note else ""))
+                    continue
+                why = f"{note}. The checker had said: {why}"
+            if undo(c, why, today.isoformat()):
+                undone.append(f"- {c['ref']}: {why[:300]}")
+            else:
+                discard()
+                fail(f"复核没通过的 {c['ref']} 没能撤回，改动已全部撤销")
+        if undone:
+            log("复核没通过、已撤回：\n" + "\n".join(undone))
+            check("撤回后")
+
     left = {(x["file"], x["series"], x["id"]) for x in check_stale.scan(os.path.join(ROOT, "disciplines"), today)[0]}
-    undone = [f"{x['series']} {x['year'] or ''}".strip() for x in flags if (x["file"], x["series"], x["id"]) in left]
+    pending = [f"{x['series']} {x['year'] or ''}".strip() for x in flags if (x["file"], x["series"], x["id"]) in left]
     message = f"data: GPT checked {len(flags)} curated meetings on official pages\n\n{reply}\n"
+    if confirmed:
+        message += "\n第二个 GPT 复核通过（附原文）：\n" + "\n".join(confirmed) + "\n"
     if undone:
-        message += "\n还没核对完（明天再核对）：" + "；".join(undone) + "\n"
+        message += "\n第二个 GPT 复核没通过，没有采用：\n" + "\n".join(undone) + "\n"
+    if pending:
+        message += "\n还没核对完（下次再核对）：" + "；".join(pending) + "\n"
     git("add", "disciplines", "scripts/geo_overrides.yml")
     p = subprocess.run(["git", "commit", "-q", "-F", "-"], cwd=ROOT, input=message, text=True, capture_output=True)
     if p.returncode:
         fail(f"git commit：{(p.stderr or p.stdout).strip()[-300:]}")
-    log(f"已提交 {git('rev-parse', '--short', 'HEAD')}：\n{reply}")
+    log(f"已提交 {git('rev-parse', '--short', 'HEAD')}")
     if args.no_push:
         log("--no-push：没有推送")
         return
@@ -245,13 +431,14 @@ def install():
         subprocess.run(["git", "clone", "-q", REPO_URL, CLONE], check=True)
     if not os.path.exists(os.path.join(CLONE, ".venv", "bin", "python")):
         subprocess.run([sys.executable, "-m", "venv", os.path.join(CLONE, ".venv")], check=True)
-    subprocess.run([os.path.join(CLONE, ".venv", "bin", "pip"), "install", "-q", "-r",
-                    os.path.join(CLONE, "requirements.txt")], check=True)
+    subprocess.run([os.path.join(CLONE, ".venv", "bin", "pip"), "install", "-q", "--disable-pip-version-check",
+                    "-r", os.path.join(CLONE, "requirements.txt")], check=True)
     dirs = [os.path.dirname(shutil.which(x) or "") for x in ("git", "codex")] + ["/usr/bin", "/bin", "/usr/sbin", "/sbin"]
     # Every run starts from origin/main, so a run that died half-way leaves nothing behind, and an
     # updated maintain.py or requirements.txt takes effect the next day.
     shell = ('cd "$CLONE" && git fetch -q origin && git reset -q --hard origin/main && git clean -fdq'
-             ' && .venv/bin/pip install -q -r requirements.txt && exec .venv/bin/python scripts/maintain.py')
+             ' && .venv/bin/pip install -q --disable-pip-version-check -r requirements.txt'
+             ' && exec .venv/bin/python scripts/maintain.py')
     os.makedirs(os.path.dirname(PLIST), exist_ok=True)
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
     with open(PLIST, "wb") as fh:
