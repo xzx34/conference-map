@@ -112,12 +112,14 @@ series:
           - abstract_deadline: '2026-08-04 23:59:59'
             comment: Abstract submission
         source: https://www.hematology.org/meetings/annual-meeting/abstracts/call-for-abstracts
+      # 2027: from the "save the date" page of the ASH 2026 Program-at-a-Glance, linked from
+      # hematology.org/Meetings/Annual-Meeting/Meeting-and-Presenter-Resources/Meeting-Resources.
       - year: 2027
         id: ash-2027
         link: https://www.hematology.org/meetings/annual-meeting
-        date: TBD
-        place: TBD
-        source: https://www.hematology.org/career-advancement/awards-and-training-programs/career-enhancement-and-training/clinical-research-training-institute
+        date: December 4-7, 2027
+        place: San Diego, California, USA
+        source: https://edge.sitecorecloud.io/americansocea2e-hematology76c5-prod2c48-3de5/media/Project/ash/hematology/Annual-Meeting-Docs/ASH-2026-Annual-Meeting-Program-at-a-Glance.pdf
 
   # ---------------------------------------------------------------- CARD
   - title: AHA Scientific Sessions
@@ -143,7 +145,13 @@ series:
         link: https://professional.heart.org/en/meetings/scientific-sessions
         date: November 5-8, 2027
         place: Thomas M. Menino Convention & Exhibition Center, Boston, Massachusetts, USA
-        source: https://professional.heart.org/en/meetings
+        source: https://exhibitatsessions.org/scientific-sessions/future-meetings/
+      - year: 2028
+        id: aha-2028
+        link: https://professional.heart.org/en/meetings/scientific-sessions
+        date: November 10-13, 2028
+        place: Ernest N. Morial Convention Center, New Orleans, Louisiana, USA
+        source: https://exhibitatsessions.org/scientific-sessions/future-meetings/
 
   - title: ESC Congress
     description: European Society of Cardiology Congress
@@ -211,6 +219,12 @@ series:
           - abstract_deadline: '2027-01-05 17:00:00'
             comment: Abstract submission
         source: https://professional.diabetes.org/sites/dpro/files/2026-09/2027-Abstract-Submission-Guidelines.pdf
+      - year: 2028
+        id: ada-2028
+        link: https://professional.diabetes.org/scientific-sessions
+        date: June 9-12, 2028
+        place: George R. Brown Convention Center, Houston, Texas, USA
+        source: https://professional.diabetes.org/scientific-sessions
 
   - title: EASD Annual Meeting
     description: Annual Meeting of the European Association for the Study of Diabetes
@@ -291,6 +305,12 @@ series:
           - abstract_deadline: '2026-11-04 17:00:00'
             comment: Scientific abstracts and case reports
         source: https://site.thoracic.org/conference/program/call-for-scientific-abstracts-and-case-reports
+      - year: 2028
+        id: ats-2028
+        link: https://site.thoracic.org/conference/attendees/future-conferences
+        date: May 19-24, 2028
+        place: San Francisco, California, USA
+        source: https://site.thoracic.org/conference/attendees/future-conferences
 
   # ---------------------------------------------------------------- GI
   - title: DDW

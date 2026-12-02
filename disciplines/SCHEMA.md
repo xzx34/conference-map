@@ -52,16 +52,25 @@ An edition with deadlines (from `engineering.yml`):
 ```
 
 Rules
-- Editions: list the current and the next edition, and later ones as soon as they are officially
-  announced (the next ICM, in 2030, is listed with `date: TBD`). Meetings held every two or more
-  years list only the years in which they take place.
+- Editions: list this year's edition and every later one up to two years ahead (in 2026: up to
+  2028) as soon as it is officially announced. A meeting held every two or more years lists only
+  the years in which it takes place, and its next edition even when that is further ahead (the
+  next ICM, in 2030, is listed with `date: TBD`).
 - Timeline keys: `abstract_deadline` for an abstract or proposal (shown as 摘要 / Abstract) and
   `deadline` for a full paper (shown as 全文 / Paper). Write times as `'YYYY-MM-DD HH:MM:SS'`
   local to `timezone`; a date given with no time means `'23:59:59'`.
 - When two official pages give different closing times, list the earlier one and say so in
   `comment`. When only the date is announced and the organiser closed at an earlier hour last
   time, list that hour and say so. Someone who trusts the page must never be late.
+- List abstract and paper deadlines. List a proposal deadline only when proposals are the main way
+  to take part (APA, ISA); a call for symposium or workshop proposals alone would read as the
+  abstract deadline on the page.
+- A deadline published without a time zone is left out until the organiser states one (say so in a
+  YAML comment), unless another official page of the same meeting gives the time zone of all its
+  deadlines (ESA: "all deadlines are 5:00 PM Eastern").
 - If the next city is not yet announced but the meeting will certainly happen, use `place: TBD`.
+- A meeting held in several cities at the same time lists them separated by `;`
+  (`place: Munich, Germany; London, UK`).
 - Skip anything that is already a computer-science conference in ccfddl/ccf-deadlines
   (e.g. ICRA, IROS, ICASSP, DAC, INFOCOM, ICC, GLOBECOM, ISMB, RECOMB).
 - Skip invitation-only meetings and predatory or commercial "conference series".

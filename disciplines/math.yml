@@ -39,12 +39,14 @@ series:
     society: European Mathematical Society
     link: https://www.euromathsoc.org/ecm
     confs:
+      # Dates from the organisers' interim website; the EMS pages name only the city so far
+      # (https://euromathsoc.org/news/bologna-will-host-the-10th-edition-of-the-european-congress-of-mathematics-in-2028!-120).
       - year: 2028
         id: ecm-2028
-        link: https://www.euromathsoc.org/ecm
-        date: TBD
+        link: https://sites.google.com/view/bo-ecm2028/home
+        date: July 17-21, 2028
         place: Bologna, Italy
-        source: https://euromathsoc.org/news/bologna-will-host-the-10th-edition-of-the-european-congress-of-mathematics-in-2028!-120
+        source: https://sites.google.com/view/bo-ecm2028/home
 
   - title: JMM
     description: Joint Mathematics Meetings
@@ -113,6 +115,7 @@ series:
             comment: Minisymposium proposals and poster abstracts
         source: https://iciam2027.org/
 
+  # SIAM has announced no Annual Meeting for 2027 (the year of ICIAM 2027); AN28 is the next one.
   - title: SIAM AN
     description: SIAM Annual Meeting
     title_zh: 美国工业与应用数学学会年会
@@ -127,6 +130,12 @@ series:
         date: July 6-10, 2026
         place: Huntington Convention Center of Cleveland, Cleveland, Ohio, USA
         source: https://www.siam.org/conferences-events/siam-conferences/an26/
+      - year: 2028
+        id: siam-an-2028
+        link: https://www.siam.org/conferences-events/siam-conferences/an28/
+        date: August 7-11, 2028
+        place: Hyatt Regency Minneapolis, Minneapolis, Minnesota, USA
+        source: https://www.siam.org/conferences-events/siam-conferences/an28/
 
   - title: FoCM
     description: Foundations of Computational Mathematics Conference
@@ -222,6 +231,13 @@ series:
           - abstract_deadline: '2027-02-01 23:59:00'
             comment: Contributed abstracts (held with JSM 2027)
         source: https://imstat.org/meetings-calendar/2027-joint-statistical-meetings-ims-annual-meeting/
+      # 2028: held as the Bernoulli-IMS 12th World Congress in Probability and Statistics.
+      - year: 2028
+        id: ims-2028
+        link: https://wc2028.com/
+        date: July 24-28, 2028
+        place: National University of Singapore, Singapore
+        source: https://imstat.org/meetings-calendar/bernoulli-ims-12th-world-congress-in-probability-and-statistics/
 
   - title: ISI WSC
     description: ISI World Statistics Congress

@@ -11,6 +11,9 @@ discipline:
     GEN: {zh: "综合地球科学", en: "General Earth Sciences"}
 
 series:
+  # ---------------------------------------------------------------- GEN
+  # 2028: the AGU28 page (header and FAQ) gives 11-15 December; agu.org/meetings/all-meetings
+  # says 9-16 December. The edition page is followed.
   - title: AGU Annual Meeting
     description: American Geophysical Union Annual Meeting (formerly AGU Fall Meeting)
     title_zh: 美国地球物理联合会年会
@@ -31,6 +34,12 @@ series:
         date: December 13-17, 2027
         place: Washington, D.C., USA
         source: https://www.agu.org/agu27
+      - year: 2028
+        id: agu-2028
+        link: https://www.agu.org/agu28
+        date: December 11-15, 2028
+        place: San Diego Convention Center, San Diego, California, USA
+        source: https://www.agu.org/agu28
 
   - title: EGU General Assembly
     description: European Geosciences Union General Assembly
@@ -56,3 +65,385 @@ series:
           - abstract_deadline: '2027-01-12 13:00:00'
             comment: Abstract submission
         source: https://www.egu27.eu/
+      - year: 2028
+        id: egu-2028
+        link: https://www.egu.eu/meetings/general-assembly/meetings/
+        date: April 23-28, 2028
+        place: Vienna, Austria
+        source: https://www.egu.eu/meetings/general-assembly/meetings/
+
+  - title: AOGS Annual Meeting
+    description: Asia Oceania Geosciences Society Annual Meeting
+    title_zh: 亚洲大洋洲地球科学学会年会
+    sub: GEN
+    tier: 2
+    society: Asia Oceania Geosciences Society
+    link: https://www.asiaoceania.org/
+    confs:
+      - year: 2026
+        id: aogs-2026
+        link: https://www.asiaoceania.org/AOGS2026/Home
+        date: August 2-7, 2026
+        place: Fukuoka International Congress Centre, Fukuoka, Japan
+        source: https://www.asiaoceania.org/society/public.asp?page=annual_meetings_2026.asp
+      - year: 2027
+        id: aogs-2027
+        link: https://www.asiaoceania.org/AOGS2027/Home
+        date: July 25-30, 2027
+        place: Sands Expo & Convention Centre, Singapore
+        timezone: Asia/Singapore
+        timeline:
+          - abstract_deadline: '2027-01-15 23:59:00'
+            comment: Abstracts and funding requests, 23:59 Singapore time
+        source: https://www.asiaoceania.org/AOGS2027/Home
+
+  # 2026 was the JpGU-AGU Joint Meeting.
+  - title: JpGU Meeting
+    description: Japan Geoscience Union Meeting
+    title_zh: 日本地球惑星科学联合会大会
+    sub: GEN
+    tier: 2
+    society: Japan Geoscience Union
+    link: https://www.jpgu.org/en/
+    confs:
+      - year: 2026
+        id: jpgu-2026
+        link: https://www.jpgu.org/meeting_e2026/
+        date: May 24-29, 2026
+        place: Makuhari Messe, Chiba, Japan
+        source: https://www.jpgu.org/meeting_e2026/about.php
+      - year: 2027
+        id: jpgu-2027
+        link: https://www.jpgu.org/meeting_e2027/
+        date: May 23-28, 2027
+        place: Makuhari Messe, Chiba, Japan
+        timezone: Asia/Tokyo
+        timeline:
+          - abstract_deadline: '2027-02-16 17:00:00'
+            comment: >-
+              Final abstract deadline, 17:00 JST (jpgu.org/meeting_e2027/submission.php); the early
+              deadline, with a lower fee, is 23:59 JST on February 3.
+        source: https://www.jpgu.org/meeting_e2027/about.php
+
+  # Every four years.
+  - title: IUGG General Assembly
+    description: General Assembly of the International Union of Geodesy and Geophysics
+    title_zh: 国际大地测量与地球物理学联合会大会
+    sub: GEN
+    tier: 1
+    society: International Union of Geodesy and Geophysics
+    link: https://iugg.org/meetings/iugg-general-assemblies/
+    confs:
+      - year: 2027
+        id: iugg-2027
+        link: https://iugg2027korea.org/
+        date: July 16-22, 2027
+        place: Songdo ConvensiA, Incheon, South Korea
+        timezone: Pacific/Honolulu
+        timeline:
+          - abstract_deadline: '2027-02-16 23:59:00'
+            comment: Abstract submission, 23:59 HST (UTC-10)
+        source: https://iugg2027korea.org/fairContents.do?FAIRMENU_IDX=23482&hl=ENG
+
+  # ---------------------------------------------------------------- GEO
+  - title: GSA Connects
+    description: Geological Society of America Annual Meeting (GSA Connects)
+    title_zh: 美国地质学会年会
+    sub: GEO
+    tier: 1
+    society: Geological Society of America
+    link: https://connects.geosociety.org/
+    confs:
+      - year: 2026
+        id: gsa-2026
+        link: https://connects.geosociety.org/
+        date: October 11-14, 2026
+        place: Colorado Convention Center, Denver, Colorado, USA
+        source: https://www.geosociety.org/news/media-invitation-gsa-connects-2026-cover-the-conversations-shaping-the-future-of-earth-science
+      - year: 2027
+        id: gsa-2027
+        link: https://connects.geosociety.org/future-meetings
+        date: October 17-20, 2027
+        place: Montréal, Quebec, Canada
+        source: https://connects.geosociety.org/future-meetings
+      - year: 2028
+        id: gsa-2028
+        link: https://connects.geosociety.org/future-meetings
+        date: October 8-11, 2028
+        place: Portland, Oregon, USA
+        source: https://connects.geosociety.org/future-meetings
+
+  # The 2027 abstract deadline (25 February) has no time zone.
+  - title: Goldschmidt
+    description: Goldschmidt Conference (Geochemical Society and European Association of Geochemistry)
+    title_zh: Goldschmidt 国际地球化学大会
+    sub: GEO
+    tier: 1
+    society: Geochemical Society; European Association of Geochemistry
+    link: https://goldschmidt.info/
+    confs:
+      - year: 2026
+        id: goldschmidt-2026
+        link: https://conf.goldschmidt.info/goldschmidt/2026/meetingapp.cgi
+        date: July 12-17, 2026
+        place: Palais des congrès de Montréal, Montreal, Quebec, Canada
+        source: https://geochemsoc.org/events/goldschmidt-conference
+      - year: 2027
+        id: goldschmidt-2027
+        link: https://conf.goldschmidt.info/goldschmidt/2027/meetingapp.cgi
+        date: July 11-16, 2027
+        place: Palais des Congrès de Paris, Paris, France
+        source: https://geochemsoc.org/events/goldschmidt-conference
+      - year: 2028
+        id: goldschmidt-2028
+        link: https://geochemsoc.org/news/announcing-goldschmidt-2028
+        date: July 9-14, 2028
+        place: Tokyo International Forum, Tokyo, Japan
+        source: https://geochemsoc.org/news/announcing-goldschmidt-2028
+
+  # Every four years. The scientific programme runs 14-18 August, with field trips around it.
+  - title: IGC
+    description: International Geological Congress
+    title_zh: 国际地质大会
+    sub: GEO
+    tier: 1
+    society: International Union of Geological Sciences
+    link: https://www.iugs.org/about-igc/
+    confs:
+      - year: 2028
+        id: igc-2028
+        link: https://www.igc2028canada.org/
+        date: August 12-20, 2028
+        place: BMO Centre, Calgary, Alberta, Canada
+        source: https://www.iugs.org/about-igc/next-igc/
+
+  # ---------------------------------------------------------------- ATM
+  - title: AMS Annual Meeting
+    description: American Meteorological Society Annual Meeting
+    title_zh: 美国气象学会年会
+    sub: ATM
+    tier: 1
+    society: American Meteorological Society
+    link: https://www.ametsoc.org/ams/meetings-events/upcoming-meetings/annual-meeting/
+    confs:
+      - year: 2026
+        id: ams-2026
+        link: https://annual.ametsoc.org/2026/
+        date: January 25-29, 2026
+        place: Houston, Texas, USA
+        source: https://annual.ametsoc.org/2026/
+      - year: 2027
+        id: ams-2027
+        link: https://annual.ametsoc.org/2027/
+        date: January 10-14, 2027
+        place: Denver, Colorado, USA
+        source: https://annual.ametsoc.org/2027/
+      - year: 2028
+        id: ams-2028
+        link: https://www.ametsoc.org/ams/meetings-events/upcoming-meetings/annual-meeting/
+        date: January 30-February 3, 2028
+        place: Baltimore, Maryland, USA
+        source: https://www.ametsoc.org/ams/meetings-events/upcoming-meetings/annual-meeting/
+
+  # The 2027 abstract deadline (24 March) has no time zone.
+  - title: EMS Annual Meeting
+    description: Annual Meeting of the European Meteorological Society
+    title_zh: 欧洲气象学会年会
+    sub: ATM
+    tier: 2
+    society: European Meteorological Society
+    link: https://www.emetsoc.org/events/ems-annual-meetings/
+    confs:
+      - year: 2026
+        id: ems-2026
+        link: https://www.ems2026.eu/
+        date: September 6-11, 2026
+        place: Jaarbeurs, Utrecht, Netherlands
+        source: https://www.ems2026.eu/about/updates/call-for-abstracts.html
+      - year: 2027
+        id: ems-2027
+        link: https://www.ems2027.eu/
+        date: September 5-10, 2027
+        place: Auditorium Maximum, Jagiellonian University, Kraków, Poland
+        source: https://www.ems2027.eu/
+      - year: 2028
+        id: ems-2028
+        link: https://www.emetsoc.org/events/ems-annual-meetings/
+        date: September 10-15, 2028
+        place: University of Zagreb, Zagreb, Croatia
+        source: https://www.emetsoc.org/events/ems-annual-meetings/
+
+  # ---------------------------------------------------------------- OCEAN
+  # Every two years (even years).
+  - title: Ocean Sciences Meeting
+    description: Ocean Sciences Meeting (AGU, ASLO and The Oceanography Society)
+    title_zh: 海洋科学大会
+    sub: OCEAN
+    tier: 1
+    society: American Geophysical Union; Association for the Sciences of Limnology and Oceanography; The Oceanography Society
+    link: https://www.agu.org/ocean-sciences-meeting
+    confs:
+      - year: 2026
+        id: osm-2026
+        link: https://www.agu.org/ocean-sciences-meeting-2026
+        date: February 22-27, 2026
+        place: Glasgow, UK
+        source: https://www.aslo.org/meetings/
+      - year: 2028
+        id: osm-2028
+        link: https://www.agu.org/ocean-sciences-meeting
+        date: February 27-March 3, 2028
+        place: Vancouver, British Columbia, Canada
+        source: https://www.agu.org/ocean-sciences-meeting
+
+  # Odd years. In 2026 ASLO met jointly with SIL, and in 2028 it takes part in a Joint Aquatic
+  # Sciences Meeting; those are not listed as editions of this meeting.
+  - title: ASLO Aquatic Sciences Meeting
+    description: Aquatic Sciences Meeting of the Association for the Sciences of Limnology and Oceanography
+    title_zh: 美国湖沼与海洋学会水科学大会
+    sub: OCEAN
+    tier: 2
+    society: Association for the Sciences of Limnology and Oceanography
+    link: https://www.aslo.org/meetings/
+    confs:
+      - year: 2027
+        id: aslo-2027
+        link: https://www.aslo.org/san-juan-2027/
+        date: February 28-March 5, 2027
+        place: Puerto Rico Convention Center, San Juan, Puerto Rico, USA
+        timezone: America/Chicago
+        timeline:
+          - abstract_deadline: '2027-01-19 23:59:00'
+            comment: Late-breaking posters, 11:59 pm CST (aslo.org/san-juan-2027/late-breaking-posters)
+        source: https://www.aslo.org/san-juan-2027/
+
+  # ---------------------------------------------------------------- ECO
+  # The 2027 poster-only deadline ("15 January") has no time zone.
+  - title: SETAC Europe Annual Meeting
+    description: Society of Environmental Toxicology and Chemistry Europe Annual Meeting
+    title_zh: 国际环境毒理学与化学学会欧洲年会
+    sub: ECO
+    tier: 2
+    society: Society of Environmental Toxicology and Chemistry
+    link: https://www.setac.org/discover-events/global-meetings.html
+    confs:
+      - year: 2026
+        id: setac-europe-2026
+        link: https://www.setac.org/discover-events/global-meetings/setac-europe-36th-annual-meeting.html
+        date: May 17-21, 2026
+        place: MECC Maastricht, Maastricht, Netherlands
+        source: https://www.setac.org/discover-events/global-meetings/setac-europe-36th-annual-meeting.html
+      - year: 2027
+        id: setac-europe-2027
+        link: https://www.setac.org/discover-events/global-meetings/setac-europe-37th-annual-meeting.html
+        date: April 25-29, 2027
+        place: Palexpo, Geneva, Switzerland
+        source: https://www.setac.org/discover-events/global-meetings/setac-europe-37th-annual-meeting.html
+
+  - title: SETAC North America Annual Meeting
+    description: Society of Environmental Toxicology and Chemistry North America Annual Meeting
+    title_zh: 国际环境毒理学与化学学会北美年会
+    sub: ECO
+    tier: 2
+    society: Society of Environmental Toxicology and Chemistry
+    link: https://www.setac.org/discover-events/global-meetings.html
+    confs:
+      - year: 2026
+        id: setac-na-2026
+        link: https://www.setac.org/discover-events/global-meetings/setac-north-america-47th-annual-meeting.html
+        date: November 2-5, 2026
+        place: Palais des congrès de Montréal, Montreal, Quebec, Canada
+        source: https://www.setac.org/discover-events/global-meetings/setac-north-america-47th-annual-meeting.html
+      - year: 2027
+        id: setac-na-2027
+        link: https://www.setac.org/discover-events/global-meetings/setac-north-america-48th-annual-meeting.html
+        date: November 1-4, 2027
+        place: Long Beach Convention and Entertainment Center, Long Beach, California, USA
+        source: https://www.setac.org/discover-events/global-meetings/setac-north-america-48th-annual-meeting.html
+      - year: 2028
+        id: setac-na-2028
+        link: https://www.setac.org/discover-events/ems-event-calendar/setac-north-america-49th-annual-meeting.html
+        date: October 30-November 2, 2028
+        place: Phoenix Convention Center, Phoenix, Arizona, USA
+        source: https://www.setac.org/discover-events/ems-event-calendar/setac-north-america-49th-annual-meeting.html
+
+  # ---------------------------------------------------------------- RS
+  - title: IGARSS
+    description: IEEE International Geoscience and Remote Sensing Symposium
+    title_zh: 国际地球科学与遥感大会
+    sub: RS
+    tier: 1
+    society: IEEE Geoscience and Remote Sensing Society
+    link: https://www.grss-ieee.org/conferences/future-igarss/
+    confs:
+      - year: 2026
+        id: igarss-2026
+        link: https://2026.ieeeigarss.org/
+        date: August 9-14, 2026
+        place: Washington Hilton, Washington, DC, USA
+        source: https://2026.ieeeigarss.org/
+      - year: 2027
+        id: igarss-2027
+        link: https://2027.ieeeigarss.org/
+        date: July 11-16, 2027
+        place: Harpa Concert Hall & Conference Centre, Reykjavík, Iceland
+        timezone: AoE
+        timeline:
+          - deadline: '2027-01-11 23:59:00'
+            comment: Full papers and abstracts, 11:59 PM AoE (2027.ieeeigarss.org/papers.php)
+        source: https://2027.ieeeigarss.org/
+      - year: 2028
+        id: igarss-2028
+        link: https://www.grss-ieee.org/conferences/future-igarss/
+        date: TBD
+        place: Auckland, New Zealand
+        source: https://www.grss-ieee.org/conferences/future-igarss/
+
+  # Every four years until 2026; from 2029 the Congress is held every year.
+  - title: ISPRS Congress
+    description: Congress of the International Society for Photogrammetry and Remote Sensing
+    title_zh: 国际摄影测量与遥感学会大会
+    sub: RS
+    tier: 2
+    society: International Society for Photogrammetry and Remote Sensing
+    link: https://www.isprs.org/society/congress.aspx
+    confs:
+      - year: 2026
+        id: isprs-2026
+        link: https://www.isprs2026toronto.com/
+        date: July 4-11, 2026
+        place: Metro Toronto Convention Centre, Toronto, Ontario, Canada
+        source: https://www.isprs.org/society/congress.aspx
+      - year: 2029
+        id: isprs-2029
+        link: https://www.isprs2029.com/
+        date: TBD
+        place: Sydney, New South Wales, Australia
+        source: https://www.isprs.org/news/announcements/
+
+  - title: AAG Annual Meeting
+    description: American Association of Geographers Annual Meeting
+    title_zh: 美国地理学家协会年会
+    sub: RS
+    tier: 1
+    society: American Association of Geographers
+    link: https://www.aag.org/all-events/
+    confs:
+      - year: 2026
+        id: aag-2026
+        link: https://www.aag.org/events/aag2026/
+        date: March 17-21, 2026
+        place: Hilton Union Square, San Francisco, California, USA
+        source: https://www.aag.org/events/aag2026/
+      - year: 2027
+        id: aag-2027
+        link: https://www.aag.org/events/aag2027/
+        date: February 8-12, 2027
+        place: New York Hilton Midtown, New York, USA
+        source: https://www.aag.org/events/aag2027/
+      - year: 2028
+        id: aag-2028
+        link: https://www.aag.org/all-events/
+        date: March 14-18, 2028
+        place: Chicago, Illinois, USA
+        source: https://www.aag.org/all-events/

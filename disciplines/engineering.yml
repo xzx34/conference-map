@@ -122,6 +122,12 @@ series:
           - deadline: '2026-10-20 12:00:00'
             comment: Abstract and summary submission, 12:00 noon ET (ofcconference.org/submit-a-paper/author-timeline)
         source: https://www.ofcconference.org/about/
+      - year: 2028
+        id: ofc-2028
+        link: https://www.ofcconference.org/about/
+        date: March 26-30, 2028
+        place: Los Angeles Convention Center, Los Angeles, California, USA
+        source: https://www.ofcconference.org/about/
 
   - title: ECOC
     description: European Conference on Optical Communication
@@ -170,6 +176,12 @@ series:
         date: May 23-28, 2027
         place: Henry B. Gonzalez Convention Center, San Antonio, Texas, USA
         source: https://ims-ieee.org/ims2027-sanantonio
+      - year: 2028
+        id: ims-2028
+        link: https://ims-ieee.org/about-ims/past-and-future-ims
+        date: May 21-26, 2028
+        place: Phoenix, Arizona, USA
+        source: https://ims-ieee.org/about-ims/past-and-future-ims
 
   # ---------------------------------------------------------------- EE
   - title: IEEE PES GM

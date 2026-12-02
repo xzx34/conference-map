@@ -1,5 +1,3 @@
-# No series yet. Add them with an official source for every edition (see SCHEMA.md);
-# the discipline is published once it has at least 5 series.
 discipline:
   slug: life
   name: 生命科学
@@ -14,4 +12,513 @@ discipline:
     EVO: {zh: "进化与生态", en: "Evolution & Ecology"}
     BIOPHYS: {zh: "生物物理", en: "Biophysics"}
 
-series: []
+series:
+  # ---------------------------------------------------------------- NEURO
+  - title: SfN Annual Meeting
+    description: Society for Neuroscience Annual Meeting (Neuroscience 2026, Neuroscience 2027, ...)
+    title_zh: 美国神经科学学会年会
+    sub: NEURO
+    tier: 1
+    society: Society for Neuroscience
+    link: https://www.sfn.org/meetings
+    confs:
+      - year: 2026
+        id: sfn-2026
+        link: https://www.sfn.org/meetings/neuroscience-2026
+        date: November 14-18, 2026
+        place: Walter E. Washington Convention Center, Washington, DC, USA
+        source: https://www.sfn.org/meetings/neuroscience-2026/housing-and-travel
+      - year: 2027
+        id: sfn-2027
+        link: https://www.sfn.org/meetings/neuroscience-2027
+        date: October 23-27, 2027
+        place: McCormick Place, Chicago, Illinois, USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2027-05-25 17:00:00'
+            comment: Abstract submission, 5 p.m. EDT (sfn.org/meetings/neuroscience-2027/general-information/dates-and-deadlines)
+        source: https://www.sfn.org/meetings/neuroscience-2027/housing-and-travel
+      - year: 2028
+        id: sfn-2028
+        link: https://www.sfn.org/meetings/past-and-future-sfn-meetings
+        date: November 11-15, 2028
+        place: San Diego, California, USA
+        source: https://www.sfn.org/meetings/past-and-future-sfn-meetings
+
+  # Biennial (even years). FENS moved the 2028 Forum from Glasgow (8-12 July) to London on
+  # 12 November 2026; some FENS pages still show Glasgow.
+  - title: FENS Forum
+    description: FENS Forum of Neuroscience (Federation of European Neuroscience Societies)
+    title_zh: 欧洲神经科学学会联合会论坛
+    sub: NEURO
+    tier: 2
+    society: Federation of European Neuroscience Societies
+    link: https://www.fens.org/meetings/fens-forum
+    confs:
+      - year: 2026
+        id: fens-forum-2026
+        link: https://fensforum.org/
+        date: July 6-10, 2026
+        place: Fira Gran Via, Barcelona, Spain
+        source: https://www.fens.org/meetings/fens-forum/upcoming-fens-forums
+      - year: 2028
+        id: fens-forum-2028
+        link: https://www.fens.org/news-activities/news/fens-forum-2028-see-you-in-london
+        date: July 1-5, 2028
+        place: London, UK
+        source: https://www.fens.org/news-activities/news/fens-forum-2028-see-you-in-london
+
+  # ---------------------------------------------------------------- CELL
+  - title: ASCB|EMBO Cell Bio
+    description: Cell Bio, the joint annual meeting of the American Society for Cell Biology and EMBO
+    title_zh: 美国细胞生物学会年会
+    sub: CELL
+    tier: 1
+    society: American Society for Cell Biology; EMBO
+    link: https://www.ascb.org/meetings-events/future-ascb-meetings/
+    confs:
+      - year: 2026
+        id: cellbio-2026
+        link: https://www.ascb.org/cellbio2026/
+        date: December 12-15, 2026
+        place: San Diego Convention Center, San Diego, California, USA
+        source: https://www.ascb.org/cellbio2026/
+      - year: 2027
+        id: cellbio-2027
+        link: https://www.ascb.org/meetings-events/future-ascb-meetings/
+        date: December 11-14, 2027
+        place: Philadelphia, Pennsylvania, USA
+        source: https://www.ascb.org/meetings-events/future-ascb-meetings/
+      - year: 2028
+        id: cellbio-2028
+        link: https://www.ascb.org/meetings-events/future-ascb-meetings/
+        date: December 9-13, 2028
+        place: Washington, DC, USA
+        source: https://www.ascb.org/meetings-events/future-ascb-meetings/
+
+  # The 2027 abstract deadlines ("Dec. 8", "Jan. 27") are published without a time or time zone.
+  - title: ASBMB Annual Meeting
+    description: American Society for Biochemistry and Molecular Biology Annual Meeting
+    title_zh: 美国生物化学与分子生物学学会年会
+    sub: CELL
+    tier: 2
+    society: American Society for Biochemistry and Molecular Biology
+    link: https://www.asbmb.org/annual-meeting
+    confs:
+      - year: 2026
+        id: asbmb-2026
+        link: https://www.asbmb.org/annual-meeting/2026
+        date: March 7-10, 2026
+        place: Gaylord National Harbor Resort and Convention Center, National Harbor, Maryland, USA
+        source: https://www.asbmb.org/annual-meeting/2026
+      - year: 2027
+        id: asbmb-2027
+        link: https://www.asbmb.org/annual-meeting
+        date: April 3-6, 2027
+        place: John B. Hynes Veterans Memorial Convention Center, Boston, Massachusetts, USA
+        source: https://www.asbmb.org/annual-meeting/general-information/future-meetings
+
+  - title: FEBS Congress
+    description: Congress of the Federation of European Biochemical Societies
+    title_zh: 欧洲生物化学学会联合会大会
+    sub: CELL
+    tier: 2
+    society: Federation of European Biochemical Societies
+    link: https://www.febs.org/events/congress/
+    confs:
+      - year: 2026
+        id: febs-2026
+        link: https://2026.febscongress.org/
+        date: July 4-8, 2026
+        place: MECC Maastricht, Maastricht, Netherlands
+        source: https://www.febs.org/announcements/the-50th-febs-congress-celebrates-scientific-excellence-and-looks-ahead-to-the-next-50-years/
+      - year: 2027
+        id: febs-2027
+        link: https://febscongress.org/
+        date: July 3-7, 2027
+        place: Radisson Blu Latvija Conference & Spa Hotel, Riga, Latvia
+        timezone: CET
+        timeline:
+          - abstract_deadline: '2027-03-01 23:59:00'
+            comment: Abstract submission, 23:59 CET (febscongress.org/call-for-abstracts)
+        source: https://febscongress.org/
+      - year: 2028
+        id: febs-2028
+        link: https://www.febs.org/events/congress/
+        date: July 1-5, 2028
+        place: Belfast, UK
+        source: https://www.febs.org/events/congress/
+
+  # Every three years. The 2027 abstract deadline (12 February) has no time zone.
+  - title: IUBMB Congress
+    description: Congress of the International Union of Biochemistry and Molecular Biology
+    title_zh: 国际生物化学与分子生物学大会
+    sub: CELL
+    tier: 2
+    society: International Union of Biochemistry and Molecular Biology
+    link: https://iubmb.org/
+    confs:
+      - year: 2027
+        id: iubmb-2027
+        link: https://www.iubmbcongress2027.co.za/
+        date: September 19-23, 2027
+        place: Cape Town International Convention Centre, Cape Town, South Africa
+        source: https://www.iubmbcongress2027.co.za/
+
+  # ---------------------------------------------------------------- GEN
+  - title: ASHG Annual Meeting
+    description: American Society of Human Genetics Annual Meeting
+    title_zh: 美国人类遗传学会年会
+    sub: GEN
+    tier: 1
+    society: American Society of Human Genetics
+    link: https://www.ashg.org/meetings/future-past/
+    confs:
+      - year: 2026
+        id: ashg-2026
+        link: https://www.ashg.org/publications-news/press-releases/ashg-2026-press-registration-announcement/
+        date: October 20-24, 2026
+        place: Palais des Congrès de Montréal, Montreal, Quebec, Canada
+        source: https://www.ashg.org/publications-news/press-releases/ashg-2026-press-registration-announcement/
+      - year: 2027
+        id: ashg-2027
+        link: https://ashgmeeting.ashg.org/
+        date: October 26-30, 2027
+        place: Nashville, Tennessee, USA
+        source: https://www.ashg.org/meetings/future-past/
+      - year: 2028
+        id: ashg-2028
+        link: https://www.ashg.org/meetings/future-past/
+        date: October 25-29, 2028
+        place: San Diego, California, USA
+        source: https://www.ashg.org/meetings/future-past/
+
+  # 2028: the ESHG 2027 site and the ESHG 2026 programme name Helsinki; the society's
+  # future-meetings page still says "venue to be announced" (same dates).
+  - title: ESHG Conference
+    description: European Human Genetics Conference (European Society of Human Genetics)
+    title_zh: 欧洲人类遗传学会年会
+    sub: GEN
+    tier: 2
+    society: European Society of Human Genetics
+    link: https://www.eshg.org/conferences/future-eshg-meetings
+    confs:
+      - year: 2026
+        id: eshg-2026
+        link: https://2026.eshg.org/
+        date: June 13-16, 2026
+        place: Svenska Mässan, Gothenburg, Sweden
+        source: https://2026.eshg.org/
+      - year: 2027
+        id: eshg-2027
+        link: https://2027.eshg.org/
+        date: June 12-15, 2027
+        place: Rotterdam Ahoy, Rotterdam, Netherlands
+        timezone: CET
+        timeline:
+          - abstract_deadline: '2027-02-04 23:59:00'
+            comment: Abstract submission, 23:59 CET (2027.eshg.org/abstracts)
+        source: https://2027.eshg.org/
+      - year: 2028
+        id: eshg-2028
+        link: https://www.eshg.org/conferences/future-eshg-meetings
+        date: June 17-20, 2028
+        place: Helsinki, Finland
+        source: https://2027.eshg.org/myconference/e-literature-and-future-meetings/
+
+  # ---------------------------------------------------------------- IMM
+  - title: AAI Annual Meeting
+    description: The American Association of Immunologists Annual Meeting (IMMUNOLOGY2026, IMMUNOLOGY2027, ...)
+    title_zh: 美国免疫学家协会年会
+    sub: IMM
+    tier: 1
+    society: The American Association of Immunologists
+    link: https://www.aai.org/Meetings/Future-AAI-Annual-Meetings
+    confs:
+      - year: 2026
+        id: aai-2026
+        link: https://immunology2026.aai.org/
+        date: April 15-19, 2026
+        place: Thomas M. Menino Convention & Exhibition Center, Boston, Massachusetts, USA
+        source: https://immunology2026.aai.org/faq/
+      # Venue from the IMMUNOLOGY2027 FAQ (immunology2027.aai.org/faq).
+      - year: 2027
+        id: aai-2027
+        link: https://immunology2027.aai.org/
+        date: April 30-May 4, 2027
+        place: Los Angeles Convention Center, Los Angeles, California, USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2026-11-17 23:59:00'
+            comment: Regular abstracts (immunology2027.aai.org/abstracts/abstract-submission-guidelines)
+          - abstract_deadline: '2027-01-27 23:59:00'
+            comment: Late-breaking abstracts
+        source: https://www.aai.org/Meetings/Future-AAI-Annual-Meetings
+      - year: 2028
+        id: aai-2028
+        link: https://www.aai.org/Meetings/Future-AAI-Annual-Meetings
+        date: April 30-May 4, 2028
+        place: San Antonio, Texas, USA
+        source: https://www.aai.org/Meetings/Future-AAI-Annual-Meetings
+
+  # Every three years (the 19th was Vienna, 2025). The host society gives only "Toronto in
+  # August 2028"; iuis.org was not readable (bot check), so the dates stay TBD.
+  - title: IUIS Congress
+    description: International Congress of Immunology (International Union of Immunological Societies)
+    title_zh: 国际免疫学大会
+    sub: IMM
+    tier: 1
+    society: International Union of Immunological Societies
+    link: https://iuis.org/
+    confs:
+      - year: 2028
+        id: iuis-2028
+        link: https://iuis.org/
+        date: TBD
+        place: Toronto, Ontario, Canada
+        source: https://www.csi-sci.ca/_Library/_documents/Bulletin2024-FINAL.pdf
+
+  # Every three years. The 2027 abstract deadline (15 March) has no time zone.
+  - title: ECI
+    description: European Congress of Immunology (European Federation of Immunological Societies)
+    title_zh: 欧洲免疫学大会
+    sub: IMM
+    tier: 2
+    society: European Federation of Immunological Societies
+    link: https://www.efis.org/events/eci
+    confs:
+      - year: 2027
+        id: eci-2027
+        link: https://eci2027.org/
+        date: September 5-8, 2027
+        place: Fortezza da Basso, Florence, Italy
+        source: https://www.efis.org/events/eci
+
+  # ---------------------------------------------------------------- MICRO
+  - title: ASM Microbe
+    description: ASM Microbe, the annual meeting of the American Society for Microbiology
+    title_zh: 美国微生物学会年会
+    sub: MICRO
+    tier: 1
+    society: American Society for Microbiology
+    link: https://asm.org/events/asm-microbe/home
+    confs:
+      - year: 2026
+        id: asm-microbe-2026
+        link: https://asm.org/events/asm-microbe/home
+        date: June 4-7, 2026
+        place: Walter E. Washington Convention Center, Washington, DC, USA
+        source: https://asm.org/articles/2026/july/synthetic-biology-sheds-light-on-microbial-evoluti
+      - year: 2027
+        id: asm-microbe-2027
+        link: https://asm.org/events/asm-microbe/home
+        date: June 22-25, 2027
+        place: McCormick Place West, Chicago, Illinois, USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2027-01-20 14:00:00'
+            comment: Regular abstracts, 2:00 p.m. ET
+        source: https://asm.org/events/asm-microbe/home
+
+  # Every two years (odd years); called the FEMS Congress of European Microbiologists until 2023.
+  - title: FEMS MICRO
+    description: FEMS MICRO Congress & Exhibition (Federation of European Microbiological Societies)
+    title_zh: 欧洲微生物学会联合会大会
+    sub: MICRO
+    tier: 2
+    society: Federation of European Microbiological Societies
+    link: https://fems-microbiology.org/about_fems/network-and-activities/congress/
+    confs:
+      - year: 2027
+        id: fems-micro-2027
+        link: https://www.femsmicro.org/
+        date: July 5-8, 2027
+        place: GR - Ljubljana Exhibition and Convention Centre, Ljubljana, Slovenia
+        timezone: CET
+        timeline:
+          - abstract_deadline: '2026-12-15 23:59:00'
+            comment: Abstract submission, 23:59 CET
+        source: https://fems-microbiology.org/opportunities/fems-micro-2027-congress-exhibition/
+
+  # ---------------------------------------------------------------- PLANT
+  # 2026 was held jointly with the Canadian Society of Plant Biologists. The 2027 abstract
+  # deadline (January 8) has no time zone.
+  - title: ASPB Plant Biology
+    description: Plant Biology, the annual meeting of the American Society of Plant Biologists
+    title_zh: 美国植物生物学家学会年会
+    sub: PLANT
+    tier: 1
+    society: American Society of Plant Biologists
+    link: https://plantbiology.aspb.org/
+    confs:
+      - year: 2026
+        id: plant-biology-2026
+        link: https://blog.aspb.org/aspb-presidents-update-plant-biology-2026-recap/
+        date: July 18-22, 2026
+        place: Ottawa, Ontario, Canada
+        source: https://aspb.org/wp-content/uploads/2026/03/ASPB-26_ASPBNews-Q2_v3_Web.pdf
+      - year: 2027
+        id: plant-biology-2027
+        link: https://plantbiology.aspb.org/
+        date: July 31-August 3, 2027
+        place: Albuquerque Convention Center, Albuquerque, New Mexico, USA
+        source: https://plantbiology.aspb.org/hotel-and-travel/
+
+  # Every six years (the last was Madrid, 2024).
+  - title: IBC
+    description: International Botanical Congress
+    title_zh: 国际植物学大会
+    sub: PLANT
+    tier: 1
+    society: International Association of Botanical and Mycological Societies
+    link: https://www.iaptglobal.org/iabms
+    confs:
+      - year: 2029
+        id: ibc-2029
+        link: https://ibccapetown2029.co.za/
+        date: July 21-28, 2029
+        place: Cape Town International Convention Centre, Cape Town, South Africa
+        source: https://ibccapetown2029.co.za/congress/
+
+  # ---------------------------------------------------------------- EVO
+  # The 2027 talk and poster deadlines are published without a year or time zone.
+  - title: Evolution Meeting
+    description: Evolution, the joint annual meeting of the Society for the Study of Evolution, the American Society of Naturalists and the Society of Systematic Biologists
+    title_zh: 进化生物学联合年会
+    sub: EVO
+    tier: 1
+    society: Society for the Study of Evolution; American Society of Naturalists; Society of Systematic Biologists
+    link: https://www.evolutionmeetings.org/
+    confs:
+      - year: 2026
+        id: evolution-2026
+        link: https://www.systbio.org/evolution-2026.html
+        date: June 20-24, 2026
+        place: Cleveland, Ohio, USA
+        source: https://www.systbio.org/meetings.html
+      - year: 2027
+        id: evolution-2027
+        link: https://www.evolutionmeetings.org/
+        date: June 25-29, 2027
+        place: Puerto Rico Convention Center, San Juan, Puerto Rico, USA
+        source: https://www.evolutionmeetings.org/
+      - year: 2028
+        id: evolution-2028
+        link: https://www.evolutionmeetings.org/past--future-meetings.html
+        date: June 24-28, 2028
+        place: Tacoma, Washington, USA
+        source: https://www.evolutionmeetings.org/past--future-meetings.html
+
+  # Every two years. 2027 is a "hub congress" held at the same time in four cities (Munich is
+  # the lead hub); 2029 is the joint congress with the Evolution societies in Belgium.
+  - title: ESEB Congress
+    description: Congress of the European Society for Evolutionary Biology
+    title_zh: 欧洲进化生物学学会大会
+    sub: EVO
+    tier: 2
+    society: European Society for Evolutionary Biology
+    link: https://eseb.org/congresses/
+    confs:
+      - year: 2027
+        id: eseb-2027
+        link: https://eseb2027.org/
+        date: August 16-20, 2027
+        place: Munich, Germany; London, UK; Gothenburg, Sweden; Istanbul, Turkey
+        timezone: UTC
+        timeline:
+          - abstract_deadline: '2027-01-15 16:59:00'
+            comment: Abstract submission, "4:59 pm GMT" as written on eseb2027.org/abstracts
+        source: https://eseb2027.org/about-us/hub-information/
+
+  # From 2027 the global meeting is held in odd years; even years have regional meetings.
+  - title: SMBE Annual Meeting
+    description: Annual Meeting of the Society for Molecular Biology and Evolution
+    title_zh: 分子生物学与进化学会年会
+    sub: EVO
+    tier: 2
+    society: Society for Molecular Biology and Evolution
+    link: https://www.smbe.org/
+    confs:
+      - year: 2026
+        id: smbe-2026
+        link: https://smbe2026.org/
+        date: June 28-July 2, 2026
+        place: Tivoli Hotel & Congress Center, Copenhagen, Denmark
+        source: https://smbe2026.org/
+      - year: 2027
+        id: smbe-2027
+        link: https://smbe2027.org/
+        date: June 20-24, 2027
+        place: Québec City Convention Centre, Québec City, Quebec, Canada
+        timezone: America/Toronto
+        timeline:
+          - abstract_deadline: '2027-02-01 23:59:00'
+            comment: Abstract submission, 23:59 Eastern Time (smbe2027.org/abstracts)
+        source: https://smbe2027.org/
+
+  - title: ESA Annual Meeting
+    description: Ecological Society of America Annual Meeting
+    title_zh: 美国生态学会年会
+    sub: EVO
+    tier: 1
+    society: Ecological Society of America
+    link: https://esa.org/events/meetings/future-esa-meetings/
+    confs:
+      - year: 2026
+        id: esa-2026
+        link: https://esa.org/saltlake2026/
+        date: July 26-31, 2026
+        place: Salt Palace Convention Center, Salt Lake City, Utah, USA
+        source: https://esa.org/events/meetings/past-annual-meetings/
+      - year: 2027
+        id: esa-2027
+        link: https://esa.org/toronto2027/
+        date: July 25-30, 2027
+        place: Metro Toronto Convention Centre, Toronto, Ontario, Canada
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2027-02-18 17:00:00'
+            comment: >-
+              Contributed abstracts (esa.org/toronto2027/program/important-dates); ESA states that
+              all its annual meeting deadlines are 5:00 PM Eastern.
+        source: https://esa.org/toronto2027/
+      - year: 2028
+        id: esa-2028
+        link: https://esa.org/events/meetings/future-esa-meetings/
+        date: August 6-11, 2028
+        place: Oregon Convention Center, Portland, Oregon, USA
+        source: https://esa.org/events/meetings/future-esa-meetings/
+
+  # ---------------------------------------------------------------- BIOPHYS
+  - title: BPS Annual Meeting
+    description: Biophysical Society Annual Meeting
+    title_zh: 美国生物物理学会年会
+    sub: BIOPHYS
+    tier: 1
+    society: Biophysical Society
+    link: https://www.biophysics.org/upcoming-annual-meetings
+    confs:
+      - year: 2026
+        id: bps-2026
+        link: https://www.biophysics.org/2026meeting
+        date: February 21-25, 2026
+        place: Moscone Center, San Francisco, California, USA
+        source: https://www.biophysics.org/2026meeting/general-info
+      - year: 2027
+        id: bps-2027
+        link: https://www.biophysics.org/2027meeting
+        date: February 20-24, 2027
+        place: Pennsylvania Convention Center, Philadelphia, Pennsylvania, USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2026-10-01 23:59:00'
+            comment: Abstracts (biophysics.org/faq-center/annual-meetings-faq)
+          - abstract_deadline: '2027-01-05 23:59:00'
+            comment: Late abstracts, posters only
+        source: https://www.biophysics.org/upcoming-annual-meetings
+      - year: 2028
+        id: bps-2028
+        link: https://www.biophysics.org/upcoming-annual-meetings
+        date: February 19-23, 2028
+        place: San Diego Convention Center, San Diego, California, USA
+        source: https://www.biophysics.org/upcoming-annual-meetings

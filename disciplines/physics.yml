@@ -135,8 +135,8 @@ series:
         place: Louisville, Kentucky, USA
         source: https://www.aps.org/events/2027/division-plasma-physics-meeting-2027
 
-  # Biennial (even years). ICHEP 2028 will be in Thailand (its chair is at Chulalongkorn
-  # University, per the ICHEP 2026 committee page); dates and city are not announced yet.
+  # Biennial (even years). ICHEP 2028: dates from the organisers' Indico page; the ICHEP 2026
+  # closing talk had given tentative dates of 19-26 July 2028.
   - title: ICHEP
     description: International Conference on High Energy Physics
     title_zh: 国际高能物理大会
@@ -151,6 +151,12 @@ series:
         date: July 30-August 5, 2026
         place: Natal, Brazil
         source: https://indico.cern.ch/event/1522800/overview
+      - year: 2028
+        id: ichep-2028
+        link: https://indico.cern.ch/event/1751285/
+        date: July 20-26, 2028
+        place: Chulalongkorn University, Bangkok, Thailand
+        source: https://indico.cern.ch/event/1751285/
 
   # Biennial (odd years), alternating with ICHEP.
   - title: EPS-HEP

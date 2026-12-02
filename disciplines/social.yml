@@ -37,6 +37,12 @@ series:
           - abstract_deadline: '2027-01-13 17:00:00'
             comment: Proposal submission (all formats)
         source: https://convention.apa.org/proposals
+      - year: 2028
+        id: apa-convention-2028
+        link: https://convention.apa.org/attend/future-conventions
+        date: August 3-5, 2028
+        place: Chicago, Illinois, USA
+        source: https://convention.apa.org/attend/future-conventions
 
   - title: APS Annual Convention
     description: Association for Psychological Science Annual Convention
@@ -201,6 +207,12 @@ series:
           - abstract_deadline: '2026-06-01 23:59:59'
             comment: Proposal submission
         source: https://www.isanet.org/News/ID/6696/ISA-2027-Convention--Preliminary-Program-Launched
+      - year: 2028
+        id: isa-convention-2028
+        link: https://www.isanet.org/Conferences/Upcoming
+        date: March 1-4, 2028
+        place: New Orleans, Louisiana, USA
+        source: https://www.isanet.org/Conferences/Upcoming
 
   - title: IPSA World Congress
     description: IPSA World Congress of Political Science
