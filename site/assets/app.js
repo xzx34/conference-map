@@ -570,6 +570,16 @@ function stars(){
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
   refresh();
 }
+
+/* On a narrow screen the discipline bar scrolls sideways: show the current discipline in it. */
+function centerNav(){
+  const bar = $('.disc'), cur = bar?.querySelector('[aria-current]');
+  if (!cur || bar.scrollWidth <= bar.clientWidth) return;
+  const b = bar.getBoundingClientRect(), c = cur.getBoundingClientRect();
+  bar.scrollLeft += c.left - b.left - (b.width - c.width) / 2;
+}
 start();
 stars();
+centerNav();
+document.addEventListener('langchange', centerNav);
 }

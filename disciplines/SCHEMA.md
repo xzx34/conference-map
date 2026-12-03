@@ -59,20 +59,23 @@ Rules
 - Timeline keys: `abstract_deadline` for an abstract or proposal (shown as 摘要 / Abstract) and
   `deadline` for a full paper (shown as 全文 / Paper). Write times as `'YYYY-MM-DD HH:MM:SS'`
   local to `timezone`; a date given with no time means `'23:59:59'`.
-- When two official pages give different closing times, list the earlier one and say so in
-  `comment`. When only the date is announced and the organiser closed at an earlier hour last
-  time, list that hour and say so. Someone who trusts the page must never be late.
+- When two official pages give different closing times, or one can be read two ways ("12:00
+  midnight" on a date: its start or its end), list the earlier one and say so in `comment`. When
+  only the date is announced and the organiser closed at an earlier hour last time, list that hour
+  and say so. Someone who trusts the page must never be late.
 - List abstract and paper deadlines. List a proposal deadline only when proposals are the main way
   to take part (APA, ISA); a call for symposium or workshop proposals alone would read as the
   abstract deadline on the page.
 - A deadline published without a time zone is left out until the organiser states one (say so in a
   YAML comment), unless another official page of the same meeting gives the time zone of all its
-  deadlines (ESA: "all deadlines are 5:00 PM Eastern").
+  deadlines (ESA: "all deadlines are 5:00 PM Eastern"). A deadline in each submitter's own local
+  time ("11:59 PM in your local time zone") is left out too, since the page shows one moment to
+  everyone.
 - If the next city is not yet announced but the meeting will certainly happen, use `place: TBD`.
 - A meeting held in several cities at the same time lists them separated by `;`
   (`place: Munich, Germany; London, UK`).
 - Skip anything that is already a computer-science conference in ccfddl/ccf-deadlines
-  (e.g. ICRA, IROS, ICASSP, DAC, INFOCOM, ICC, GLOBECOM, ISMB, RECOMB).
+  (e.g. ICRA, IROS, ICASSP, DAC, INFOCOM, ICC, GLOBECOM, ISMB, RECOMB, HICSS).
 - Skip invitation-only meetings and predatory or commercial "conference series".
 - Quote YAML strings that contain ': ' or start with special characters, and the `subs`
   labels (an English label with a comma breaks the `{zh, en}` form otherwise).

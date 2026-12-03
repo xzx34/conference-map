@@ -22,7 +22,7 @@ const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 try {
   let page;
-  for (let i = 0; i < 50 && !page; i++) {
+  for (let i = 0; i < 150 && !page; i++) {  // Chrome can take over 10 s to start
     await sleep(200);
     try { page = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t => t.type === 'page'); } catch {}
   }

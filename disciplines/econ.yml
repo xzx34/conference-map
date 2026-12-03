@@ -1,0 +1,655 @@
+discipline:
+  slug: econ
+  name: 经济管理
+  name_en: Economics & Management
+  subs:
+    ECON: {zh: "经济学", en: "Economics"}
+    FIN: {zh: "金融学", en: "Finance"}
+    ACC: {zh: "会计学", en: "Accounting"}
+    MGT: {zh: "管理学", en: "Management"}
+    MKT: {zh: "市场营销", en: "Marketing"}
+    OM: {zh: "运营与管理科学", en: "Operations & Management Science"}
+    IS: {zh: "信息系统", en: "Information Systems"}
+
+series:
+  # ---------------------------------------------------------------- ECON
+  - title: ASSA Annual Meeting
+    description: Allied Social Science Associations Annual Meeting
+    title_zh: 美国经济学年会
+    sub: ECON
+    tier: 1
+    society: American Economic Association
+    link: https://www.aeaweb.org/conference/
+    confs:
+      - year: 2027
+        id: assa-2027
+        checked: 2026-12-03
+        link: https://www.aeaweb.org/conference/2027-general-information
+        date: January 3-5, 2027
+        place: Marriott Marquis, Washington, DC, USA
+        source: https://www.aeaweb.org/conference/2027-general-information
+      - year: 2028
+        id: assa-2028
+        checked: 2026-12-03
+        link: https://www.aeaweb.org/conference/future-annual-meetings
+        date: January 7-9, 2028
+        place: Atlanta Marriott Marquis, Atlanta, Georgia, USA
+        source: https://www.aeaweb.org/conference/future-annual-meetings
+
+  - title: EEA-ESEM Congress
+    description: European Economic Association Annual Congress and European Meeting of the Econometric Society
+    title_zh: 欧洲经济学会年会暨计量经济学会欧洲会议
+    sub: ECON
+    tier: 1
+    society: European Economic Association and the Econometric Society
+    link: https://eeassoc.org/congress
+    confs:
+      - year: 2027
+        id: eea-esem-2027
+        checked: 2026-12-03
+        link: https://eeassoc.org/events/eea-esem-prague-2027
+        date: August 23-27, 2027
+        place: Prague University of Economics and Business, Prague, Czech Republic
+        timezone: America/Los_Angeles
+        timeline:
+          - deadline: '2027-02-23 23:59:59'
+            comment: Full paper (https://www.eea-esem-congresses.org/submit-your-paper)
+        source: https://eeassoc.org/events/eea-esem-prague-2027
+
+  - title: NASM
+    description: North American Summer Meeting of the Econometric Society
+    title_zh: 计量经济学会北美夏季会议
+    sub: ECON
+    tier: 2
+    society: The Econometric Society
+    link: https://www.econometricsociety.org/
+    confs:
+      # Submissions close on February 1, 2027; no time zone is given: https://econ.jhu.edu/events/nasmes-2027/
+      - year: 2027
+        id: nasm-2027
+        checked: 2026-12-03
+        link: https://econ.jhu.edu/events/nasmes-2027/
+        date: June 10-13, 2027
+        place: Johns Hopkins University, Baltimore, Maryland, USA
+        source: https://econ.jhu.edu/events/nasmes-2027/
+
+  - title: RES Annual Conference
+    description: Royal Economic Society Annual Conference
+    title_zh: 英国皇家经济学会年会
+    sub: ECON
+    tier: 2
+    society: Royal Economic Society
+    link: https://res.org.uk/event-listing/res-conference-overview/
+    confs:
+      - year: 2027
+        id: res-2027
+        checked: 2026-12-03
+        link: https://res.org.uk/event-listing/res2027/
+        date: June 28-30, 2027
+        place: University of Reading, Reading, UK
+        timezone: UTC
+        timeline:
+          - deadline: '2027-01-18 23:55:00'
+            comment: General sessions, for fully developed papers (https://res.org.uk/event-listing/res-2026-annual-conference/submissions/)
+        source: https://res.org.uk/event-listing/res2027/
+
+  - title: SED Annual Meeting
+    description: Society for Economic Dynamics Annual Meeting
+    title_zh: 经济动态学会年会
+    sub: ECON
+    tier: 2
+    society: Society for Economic Dynamics
+    link: https://economicdynamics.org/
+    confs:
+      - year: 2027
+        id: sed-2027
+        checked: 2026-12-03
+        link: https://www.clsbe.lisboa.ucp.pt/news/sed-2027
+        date: July 1-3, 2027
+        place: Lisbon, Portugal
+        source: https://economicdynamics.org/
+
+  # ---------------------------------------------------------------- FIN
+  - title: AFA Annual Meeting
+    description: American Finance Association Annual Meeting
+    title_zh: 美国金融学会年会
+    sub: FIN
+    tier: 1
+    society: American Finance Association
+    link: https://afajof.org/annual-meeting/
+    confs:
+      - year: 2027
+        id: afa-2027
+        checked: 2026-12-03
+        link: https://afajof.org/annual-meeting/
+        date: January 3-5, 2027
+        place: Westin Washington, DC Downtown, Washington, DC, USA
+        source: https://afajof.org/annual-meeting/
+      - year: 2028
+        id: afa-2028
+        checked: 2026-12-03
+        link: https://afajof.org/forthcoming-meetings/
+        date: January 7-9, 2028
+        place: Atlanta, Georgia, USA
+        source: https://afajof.org/forthcoming-meetings/
+
+  - title: WFA Annual Meeting
+    description: Western Finance Association Annual Meeting
+    title_zh: 美国西部金融学会年会
+    sub: FIN
+    tier: 1
+    society: Western Finance Association
+    link: https://westernfinance.org/conference/
+    confs:
+      - year: 2027
+        id: wfa-2027
+        checked: 2026-12-03
+        link: https://westernfinance.org/conference/
+        date: June 27-30, 2027
+        place: Grand Hyatt Indian Wells Resort & Villas, Indian Wells, California, USA
+        timezone: America/Los_Angeles
+        timeline:
+          - deadline: '2026-11-18 23:59:00'
+            comment: Paper submission (https://westernfinance.org/submit-a-paper/)
+        source: https://westernfinance.org/conference/
+      - year: 2028
+        id: wfa-2028
+        checked: 2026-12-03
+        link: https://westernfinance.org/future/
+        date: June 18-21, 2028
+        place: Hyatt Regency Seattle, Seattle, Washington, USA
+        source: https://westernfinance.org/future/
+
+  - title: EFA Annual Meeting
+    description: European Finance Association Annual Meeting
+    title_zh: 欧洲金融学会年会
+    sub: FIN
+    tier: 2
+    society: European Finance Association
+    link: https://www.efa-finance.org/efa-annual-meeting/
+    confs:
+      - year: 2027
+        id: efa-2027
+        checked: 2026-12-03
+        link: https://efa2027.efa-finance.org/
+        date: August 18-21, 2027
+        place: Aarhus University, Aarhus, Denmark
+        timezone: America/Los_Angeles
+        timeline:
+          - deadline: '2027-02-01 12:00:00'
+            comment: >-
+              Paper submission, "February 1, 2027 at midnight Standard Pacific Time". The submission
+              page adds "Midnight is 12pm or 24:00", so the earlier, noon, is listed
+              (https://efa2027.efa-finance.org/submission/)
+        source: https://efa2027.efa-finance.org/aarhus/venue/
+      # The page gives August 2028 and a February 1, 2028 submission deadline with no time zone.
+      - year: 2028
+        id: efa-2028
+        checked: 2026-12-03
+        link: https://www.efa-finance.org/efa-annual-meeting/
+        date: TBD
+        place: Frankfurt, Germany
+        source: https://www.efa-finance.org/efa-annual-meeting/
+
+  - title: SFS Cavalcade North America
+    description: Society for Financial Studies Cavalcade North America
+    title_zh: 金融研究学会北美年会
+    sub: FIN
+    tier: 2
+    society: Society for Financial Studies
+    link: https://sfs.org/financecavalcades/sfs-cavalcade-north-america/
+    confs:
+      - year: 2027
+        id: sfs-cavalcade-2027
+        checked: 2026-12-03
+        link: https://sfs.org/sfs-cavalcade-north-america-2027/
+        date: May 18-21, 2027
+        place: University of Notre Dame, Notre Dame, Indiana, USA
+        timezone: America/New_York
+        timeline:
+          - deadline: '2026-12-10 23:59:00'
+            comment: Paper submission
+        source: https://sfs.org/sfs-cavalcade-north-america-2027/
+      - year: 2028
+        id: sfs-cavalcade-2028
+        checked: 2026-12-03
+        link: https://sfs.org/sfs-cavalcade-north-america-2028/
+        date: May 23-25, 2028
+        place: Boston College, Chestnut Hill, Massachusetts, USA
+        source: https://sfs.org/sfs-cavalcade-north-america-2028/
+
+  # ---------------------------------------------------------------- ACC
+  - title: AAA Annual Meeting
+    description: AAA Global Connect Annual Meeting
+    title_zh: 美国会计学会年会
+    sub: ACC
+    tier: 1
+    society: American Accounting Association
+    link: https://aaahq.org/Meetings/Annual-Meeting
+    confs:
+      # Research papers are due January 13, 2027; no time zone is given on the submissions page.
+      - year: 2027
+        id: aaa-2027
+        checked: 2026-12-03
+        link: https://aaahq.org/Meetings/2027/AAA-Global-Connect
+        date: August 2-4, 2027
+        place: Gaylord Palms Resort & Convention Center, Kissimmee, Florida, USA
+        source: https://aaahq.org/Meetings/2027/AAA-Global-Connect/Submissions
+      - year: 2028
+        id: aaa-2028
+        checked: 2026-12-03
+        link: https://aaahq.org/Meetings/2028/AAA-Global-Connect
+        date: August 7-9, 2028
+        place: Hilton Anaheim and Anaheim Marriott, Anaheim, California, USA
+        source: https://aaahq.org/Meetings/2028/AAA-Global-Connect
+
+  - title: EAA Annual Congress
+    description: Annual Congress of the European Accounting Association
+    title_zh: 欧洲会计学会年会
+    sub: ACC
+    tier: 2
+    society: European Accounting Association
+    link: https://eaa-online.org/eaa-annual-congress/
+    confs:
+      - year: 2027
+        id: eaa-2027
+        checked: 2026-12-03
+        link: https://eaa-online.org/congress-2027/
+        date: May 26-28, 2027
+        place: University of Turin, Turin, Italy
+        timezone: UTC
+        timeline:
+          - deadline: '2026-12-01 00:00:00'
+            comment: >-
+              Full paper, "1st December 2026, 12:00 midnight GMT"; the earlier reading, the start of
+              the day, is listed (https://eaa-online.org/congress-2027/submission-rules/)
+        source: https://eaa-online.org/congress-2027/
+      - year: 2028
+        id: eaa-2028
+        checked: 2026-12-03
+        link: https://eaa-online.org/eaa-annual-congress/
+        date: May 16-19, 2028
+        place: Krakow, Poland
+        source: https://eaa-online.org/eaa-annual-congress/
+
+  # ---------------------------------------------------------------- MGT
+  - title: AOM Annual Meeting
+    description: Annual Meeting of the Academy of Management
+    title_zh: 美国管理学会年会
+    sub: MGT
+    tier: 1
+    society: Academy of Management
+    link: https://www.aom.org/events/annual-meeting/future-and-past-annual-meetings/
+    confs:
+      - year: 2027
+        id: aom-2027
+        checked: 2026-12-03
+        link: https://www.aom.org/events/annual-meeting/
+        date: July 30-August 3, 2027
+        place: Vienna, Austria
+        timezone: America/New_York
+        timeline:
+          - deadline: '2027-01-12 17:00:00'
+            comment: Paper submission (https://www.aom.org/wp-content/uploads/2026/11/2027_Call_for_Submissions.pdf)
+        source: https://www.aom.org/events/annual-meeting/
+      - year: 2028
+        id: aom-2028
+        checked: 2026-12-03
+        link: https://www.aom.org/events/annual-meeting/future-and-past-annual-meetings/
+        date: August 4-8, 2028
+        place: Toronto, Canada
+        source: https://www.aom.org/events/annual-meeting/future-and-past-annual-meetings/
+
+  - title: SMS Annual Conference
+    description: Strategic Management Society Annual Conference
+    title_zh: 战略管理学会年会
+    sub: MGT
+    tier: 2
+    society: Strategic Management Society
+    link: https://www.strategicmanagement.net/conferences-events/sms-conferences/
+    confs:
+      # Proposals are due February 24, 2027; no time zone is given.
+      - year: 2027
+        id: sms-2027
+        checked: 2026-12-03
+        link: https://www.strategicmanagement.net/conferences-events/annual-conference-2027/
+        date: October 16-19, 2027
+        place: Sheraton Vancouver Wall Center, Vancouver, British Columbia, Canada
+        source: https://www.strategicmanagement.net/conferences-events/annual-conference-2027/
+
+  - title: AIB Annual Meeting
+    description: Academy of International Business Annual Meeting
+    title_zh: 国际商务学会年会
+    sub: MGT
+    tier: 2
+    society: Academy of International Business
+    link: https://www.aib.world/events/future-annual-meetings/
+    confs:
+      # Papers are due January 12, 2027 at 11:59 PM in each submitter's own time zone, which the site
+      # cannot show: https://www.aib.world/2027-annual-meeting/contribute/submission-guide/
+      - year: 2027
+        id: aib-2027
+        checked: 2026-12-03
+        link: https://www.aib.world/2027-annual-meeting/
+        date: June 26-30, 2027
+        place: Sunway City, Kuala Lumpur, Malaysia
+        source: https://www.aib.world/event/annual-meeting-aib-2027-kuala-lumpur/
+
+  - title: EGOS Colloquium
+    description: European Group for Organizational Studies Colloquium
+    title_zh: 欧洲组织研究学会年会
+    sub: MGT
+    tier: 2
+    society: European Group for Organizational Studies
+    link: https://www.egos.org/home
+    confs:
+      - year: 2027
+        id: egos-2027
+        checked: 2026-12-03
+        link: https://www.egos.org/2027_Liverpool/CALL_for_short_papers
+        date: July 8-10, 2027
+        place: University of Liverpool Management School, Liverpool, UK
+        timezone: Europe/Berlin
+        timeline:
+          - abstract_deadline: '2027-01-15 12:00:00'
+            comment: Short paper of about 3,000 words; full papers of accepted submissions follow in June
+        source: https://www.egos.org/2027_Liverpool/CALL_for_short_papers
+      - year: 2028
+        id: egos-2028
+        checked: 2026-12-03
+        link: https://www.egos.org/2028_Winterthur/CALL_for_Sub-Themes
+        date: July 6-8, 2028
+        place: ZHAW School of Management and Law, Winterthur, Switzerland
+        source: https://www.egos.org/egos/about_egos/Would_you_like_to_organize_an_EGOS_Colloquium
+
+  - title: EURAM Conference
+    description: European Academy of Management Annual Conference
+    title_zh: 欧洲管理学会年会
+    sub: MGT
+    tier: 2
+    society: European Academy of Management
+    link: https://euram.academy/euram?service=euramEvents
+    confs:
+      - year: 2027
+        id: euram-2027
+        checked: 2026-12-03
+        link: https://conferences.euram.academy/2027conference/
+        date: June 22-25, 2027
+        place: Vrije Universiteit Amsterdam, Amsterdam, Netherlands
+        timezone: Europe/Brussels
+        timeline:
+          - deadline: '2027-01-12 13:00:00'
+            comment: >-
+              Full paper. The calendar says 2 pm CEST (https://conferences.euram.academy/2027conference/),
+              the call 2 pm Belgian time; the earlier, 2 pm CEST, is 13:00 in Brussels in January.
+        source: https://conferences.euram.academy/2027conference/call-for-papers-2/
+
+  # ---------------------------------------------------------------- MKT
+  - title: AMA Summer Academic Conference
+    description: American Marketing Association Summer Academic Conference
+    title_zh: 美国市场营销协会夏季学术会议
+    sub: MKT
+    tier: 1
+    society: American Marketing Association
+    link: https://www.ama.org/events/?event_type=academic
+    confs:
+      # Submissions are due January 27, 2027; no time zone is given:
+      # https://www.ama.org/2027-ama-summer-academic-conference-call-for-papers/
+      - year: 2027
+        id: ama-summer-2027
+        checked: 2026-12-03
+        link: https://www.ama.org/events/academic/2027-ama-summer-academic-conference/
+        date: August 6-8, 2027
+        place: National Harbor, Maryland, USA
+        source: https://www.ama.org/events/academic/2027-ama-summer-academic-conference/
+
+  - title: ISMS Marketing Science Conference
+    description: INFORMS Society for Marketing Science (ISMS) Marketing Science Conference
+    title_zh: 营销科学年会
+    sub: MKT
+    tier: 2
+    society: INFORMS Society for Marketing Science
+    link: https://connect.informs.org/isms/conferences/marketing-science-conference
+    confs:
+      - year: 2027
+        id: isms-2027
+        checked: 2026-12-03
+        link: https://www.informs.org/Meetings-Conferences/INFORMS-Conference-Calendar/2027-ISMS-Marketing-Science-Conference
+        date: June 24-26, 2027
+        place: Sheraton Seattle, Seattle, Washington, USA
+        source: https://www.informs.org/Meetings-Conferences/INFORMS-Conference-Calendar/2027-ISMS-Marketing-Science-Conference
+
+  - title: ACR Conference
+    description: Association for Consumer Research Annual Conference
+    title_zh: 消费者研究协会年会
+    sub: MKT
+    tier: 2
+    society: Association for Consumer Research
+    link: https://acrwebsite.org/events/future/
+    confs:
+      # The accommodation page gives October 28-30:
+      # https://acrwebsite.org/events/anaheim-acr-2027/accommodation-acr2027/
+      - year: 2027
+        id: acr-2027
+        checked: 2026-12-03
+        link: https://acrwebsite.org/events/anaheim-acr-2027/
+        date: October 28-31, 2027
+        place: Anaheim Marriott Hotel, Anaheim, California, USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2027-03-15 23:59:00'
+            comment: All tracks and sessions
+        source: https://acrwebsite.org/events/anaheim-acr-2027/
+
+  - title: EMAC Annual Conference
+    description: Annual Conference of the European Marketing Academy
+    title_zh: 欧洲市场营销学会年会
+    sub: MKT
+    tier: 2
+    society: European Marketing Academy
+    link: https://www.emac.academy/emac-spring-conference/
+    confs:
+      - year: 2027
+        id: emac-2027
+        checked: 2026-12-03
+        link: https://emac2027.org/
+        date: May 25-28, 2027
+        place: Luiss Guido Carli University, Rome, Italy
+        timezone: Europe/Rome
+        timeline:
+          - deadline: '2026-12-01 16:00:00'
+            comment: Competitive paper
+        source: https://emac2027.org/
+
+  # ---------------------------------------------------------------- OM
+  - title: INFORMS Annual Meeting
+    description: Institute for Operations Research and the Management Sciences Annual Meeting
+    title_zh: 运筹学与管理科学学会年会
+    sub: OM
+    tier: 1
+    society: Institute for Operations Research and the Management Sciences
+    link: https://www.informs.org/Meetings-Conferences/INFORMS-Conference-Calendar
+    confs:
+      - year: 2027
+        id: informs-2027
+        checked: 2026-12-03
+        link: https://www.informs.org/Meetings-Conferences/INFORMS-Conference-Calendar/2027-INFORMS-Annual-Meeting
+        date: October 24-27, 2027
+        place: Seattle Convention Center, Seattle, Washington, USA
+        source: https://www.informs.org/Meetings-Conferences/INFORMS-Conference-Calendar/2027-INFORMS-Annual-Meeting
+      - year: 2028
+        id: informs-2028
+        checked: 2026-12-03
+        link: https://www.informs.org/Meetings-Conferences/INFORMS-Conference-Calendar
+        date: TBD
+        place: Phoenix, Arizona, USA
+        source: https://connect.informs.org/discussion/a-message-to-all-members-from-the-executive-committees-of-2026-and-2027
+
+  - title: MSOM Conference
+    description: INFORMS Manufacturing and Service Operations Management (MSOM) Annual Conference
+    title_zh: 制造与服务运营管理学会年会
+    sub: OM
+    tier: 2
+    society: INFORMS Manufacturing and Service Operations Management Society
+    link: https://connect.informs.org/msom/conferences
+    confs:
+      # The call gives "11:59 PM Alberta Time (UTC-6; US Central Time)". Alberta is UTC-7 in
+      # January, so the earlier, UTC-6, is listed.
+      - year: 2027
+        id: msom-2027
+        checked: 2026-12-03
+        link: https://haskayne.ucalgary.ca/msom
+        date: June 20-22, 2027
+        place: Banff Centre for Arts and Creativity, Banff, Alberta, Canada
+        timezone: Etc/GMT+6
+        timeline:
+          - deadline: '2027-01-04 23:59:00'
+            comment: Full paper for the SIG Day mini-conferences
+          - abstract_deadline: '2027-01-18 23:59:00'
+            comment: Extended abstract for the main conference
+        source: https://haskayne.ucalgary.ca/msom
+      - year: 2028
+        id: msom-2028
+        checked: 2026-12-03
+        link: https://www.tilburguniversity.edu/current/events/2028-informs-msom-conference
+        date: June 30-July 3, 2028
+        place: Tilburg University, Tilburg, Netherlands
+        source: https://www.tilburguniversity.edu/current/events/2028-informs-msom-conference
+
+  - title: POMS Annual Conference
+    description: Production and Operations Management Society Annual Conference
+    title_zh: 生产与运营管理学会年会
+    sub: OM
+    tier: 2
+    society: Production and Operations Management Society
+    link: https://www.poms.org/conferences
+    confs:
+      - year: 2027
+        id: poms-2027
+        checked: 2026-12-03
+        link: https://pomsmeetings.org/conf-2027/
+        date: April 22-26, 2027
+        place: Hyatt Regency Orlando, Orlando, Florida, USA
+        timezone: America/New_York
+        timeline:
+          - abstract_deadline: '2026-11-16 23:59:00'
+            comment: Abstract submission, extended (https://www.poms.org/node/1820)
+        source: https://pomsmeetings.org/conf-2027/
+      - year: 2028
+        id: poms-2028
+        checked: 2026-12-03
+        link: https://www.poms.org/conferences
+        date: April 27-May 1, 2028
+        place: Hyatt Regency Dallas, Dallas, Texas, USA
+        source: https://www.poms.org/conferences
+
+  # ---------------------------------------------------------------- IS
+  - title: ICIS
+    description: International Conference on Information Systems
+    title_zh: 国际信息系统会议
+    sub: IS
+    tier: 1
+    society: Association for Information Systems
+    link: https://aisnet.org/conferences/the-international-conference-on-information-systems/
+    confs:
+      - year: 2026
+        id: icis-2026
+        checked: 2026-12-03
+        link: https://icis2026.aisconferences.org/
+        date: December 13-16, 2026
+        place: Lisbon Congress Centre, Lisbon, Portugal
+        source: https://icis2026.aisconferences.org/about/first-time-attendee/
+      - year: 2027
+        id: icis-2027
+        checked: 2026-12-03
+        link: https://aisnet.org/conferences/the-international-conference-on-information-systems/
+        date: December 12-15, 2027
+        place: Orlando, Florida, USA
+        source: https://aisnet.org/conferences/the-international-conference-on-information-systems/
+      - year: 2028
+        id: icis-2028
+        checked: 2026-12-03
+        link: https://aisnet.org/conferences/the-international-conference-on-information-systems/
+        date: December 10-13, 2028
+        place: Cape Town, South Africa
+        source: https://aisnet.org/conferences/the-international-conference-on-information-systems/
+
+  - title: ECIS
+    description: European Conference on Information Systems
+    title_zh: 欧洲信息系统会议
+    sub: IS
+    tier: 2
+    society: Association for Information Systems
+    link: https://aisnet.org/conferences/ecis/
+    confs:
+      # Research papers closed on October 30, 2026: https://ecis2027.uni.lu/important-dates/
+      - year: 2027
+        id: ecis-2027
+        checked: 2026-12-03
+        link: https://ecis2027.uni.lu/
+        date: May 24-26, 2027
+        place: European Convention Center Luxembourg, Luxembourg, Luxembourg
+        source: https://ecis2027.uni.lu/
+      # AIS gives June 2028, days to be announced.
+      - year: 2028
+        id: ecis-2028
+        checked: 2026-12-03
+        link: https://aisnet.org/conferences/ecis/
+        date: TBD
+        place: Dublin, Ireland
+        source: https://aisnet.org/conferences/ecis/
+
+  - title: PACIS
+    description: Pacific Asia Conference on Information Systems
+    title_zh: 亚太信息系统会议
+    sub: IS
+    tier: 2
+    society: Association for Information Systems
+    link: https://aisnet.org/conferences/pacis/
+    confs:
+      # Papers are due March 1, 2027; no time zone is given:
+      # https://pacis2027.aisconferences.org/submissions/call-for-papers/
+      - year: 2027
+        id: pacis-2027
+        checked: 2026-12-03
+        link: https://pacis2027.aisconferences.org/
+        date: July 5-9, 2027
+        place: University of Auckland, Auckland, New Zealand
+        source: https://pacis2027.aisconferences.org/
+      # AIS lists July 3-4 separately as the pre-conference events.
+      - year: 2028
+        id: pacis-2028
+        checked: 2026-12-03
+        link: https://aisnet.org/conferences/pacis/
+        date: July 4-7, 2028
+        place: Kaohsiung, Taiwan
+        source: https://aisnet.org/conferences/pacis/
+
+  - title: AMCIS
+    description: Americas Conference on Information Systems
+    title_zh: 美洲信息系统会议
+    sub: IS
+    tier: 2
+    society: Association for Information Systems
+    link: https://aisnet.org/conferences/amcis/
+    confs:
+      # The call for minitrack proposals gives July 26-30, 2027:
+      # https://amcis2027.aisconferences.org/submissions/call-for-minitrack-proposals/
+      - year: 2027
+        id: amcis-2027
+        checked: 2026-12-03
+        link: https://amcis2027.aisconferences.org/
+        date: July 28-30, 2027
+        place: Mackenzie Presbyterian University, São Paulo, Brazil
+        timezone: America/Sao_Paulo
+        timeline:
+          - deadline: '2027-03-01 17:00:00'
+            comment: Full paper (https://amcis2027.aisconferences.org/submissions/call-for-papers/)
+        source: https://amcis2027.aisconferences.org/
+      - year: 2028
+        id: amcis-2028
+        checked: 2026-12-03
+        link: https://aisnet.org/conferences/amcis/
+        date: August 10-12, 2028
+        place: Boston, Massachusetts, USA
+        source: https://aisnet.org/conferences/amcis/
