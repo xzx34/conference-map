@@ -77,8 +77,10 @@ series:
         date: June 14-18, 2026
         place: Pasadena Convention Center, Pasadena, California, USA
         source: https://aas.org/meetings/aas248
+      # No 250th AAS abstract deadline found; the future meetings listing could not be opened: https://aas.org/meetings/future-aas-meetings
       - year: 2027
         id: aas-summer-2027
+        checked: 2026-12-07
         link: https://aas.org/meetings/future-aas-meetings
         date: June 21-25, 2027
         place: Online
@@ -104,8 +106,10 @@ series:
         date: June 1-5, 2026
         place: Rhode Island Convention Center, Providence, Rhode Island, USA
         source: https://meetings-archive.aps.org/damop/2026/
+      # No 2027 abstract deadline found on the APS meeting page: https://www.aps.org/events/2027/damop-2027
       - year: 2027
         id: damop-2027
+        checked: 2026-12-07
         link: https://www.aps.org/events/2027/damop-2027
         date: May 31-June 4, 2027
         place: Chicago, Illinois, USA
@@ -191,8 +195,10 @@ series:
         date: July 26-August 1, 2026
         place: University of Maryland, College Park, Maryland, USA
         source: https://indico.global/event/16565/
+      # The Indico page could not be opened to verify an abstract deadline: https://indico.global/event/16853/
       - year: 2027
         id: lattice-2027
+        checked: 2026-12-07
         link: https://indico.global/event/16853/
         date: June 20-26, 2027
         place: European University Cyprus, Nicosia, Cyprus
@@ -224,8 +230,10 @@ series:
     society: IUPAP Commission C4 (Astroparticle Physics)
     link: https://www.icrc2027.ar/
     confs:
+      # The indexed official page lists 2027-02-08 for abstracts without a time zone; the page could not be opened: https://www.icrc2027.ar/
       - year: 2027
         id: icrc-2027
+        checked: 2026-12-07
         link: https://www.icrc2027.ar/
         date: July 20-29, 2027
         place: Universidad Católica Argentina, Buenos Aires, Argentina

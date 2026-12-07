@@ -243,8 +243,10 @@ series:
         date: May 26-29, 2026
         place: Hilton New Orleans Riverside, New Orleans, Louisiana, USA
         source: https://acc2026.a2c2.org/
+      # Regular papers closed on 2026-10-02. The 2027-01-29 tutorial paper deadline is for invited organizers: https://acc2027.a2c2.org/important-dates/ and https://acc2027.a2c2.org/author-information/
       - year: 2027
         id: acc-2027
+        checked: 2026-12-07
         link: https://acc2027.a2c2.org/
         date: July 7-9, 2027
         place: Philadelphia Marriott Downtown, Philadelphia, Pennsylvania, USA

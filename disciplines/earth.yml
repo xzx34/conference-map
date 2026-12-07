@@ -188,8 +188,10 @@ series:
         date: July 12-17, 2026
         place: Palais des congrès de Montréal, Montreal, Quebec, Canada
         source: https://geochemsoc.org/events/goldschmidt-conference
+      # EAG lists the abstract deadline as 2027-02-25 without a time zone: https://www.eag.org/events/conferences/
       - year: 2027
         id: goldschmidt-2027
+        checked: 2026-12-07
         link: https://conf.goldschmidt.info/goldschmidt/2027/meetingapp.cgi
         date: July 11-16, 2027
         place: Palais des Congrès de Paris, Paris, France

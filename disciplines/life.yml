@@ -398,8 +398,10 @@ series:
         date: June 20-24, 2026
         place: Cleveland, Ohio, USA
         source: https://www.systbio.org/meetings.html
+      # No time zone given for virtual and Hamilton & Mayr talks (2027-04-01), in-person talks (2027-05-01), or posters (2027-06-01): https://www.evolutionmeetings.org/
       - year: 2027
         id: evolution-2027
+        checked: 2026-12-07
         link: https://www.evolutionmeetings.org/
         date: June 25-29, 2027
         place: Puerto Rico Convention Center, San Juan, Puerto Rico, USA
