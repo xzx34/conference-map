@@ -232,8 +232,10 @@ series:
         date: January 25-29, 2026
         place: Houston, Texas, USA
         source: https://annual.ametsoc.org/2026/
+      # The general abstract deadline was 11 August 2026 (https://annual.ametsoc.org/2027/about/important-dates-overall-timeline/).
       - year: 2027
         id: ams-2027
+        checked: 2026-12-07
         link: https://annual.ametsoc.org/2027/
         date: January 10-14, 2027
         place: Denver, Colorado, USA

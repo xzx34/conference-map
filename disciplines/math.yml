@@ -108,15 +108,15 @@ series:
     confs:
       - year: 2027
         id: iciam-2027
-        checked: 2026-12-02
+        checked: 2026-12-07
         link: https://iciam2027.org/
         date: July 12-16, 2027
         place: World Forum, The Hague, Netherlands
         timezone: Europe/Amsterdam
         timeline:
-          - abstract_deadline: '2026-12-07 23:59:00'
-            comment: Minisymposium proposals and poster abstracts
-        source: https://iciam2027.org/
+          - abstract_deadline: '2026-12-14 23:59:00'
+            comment: Minisymposium proposals and poster abstracts (extended from 2026-12-07 23:59 CET)
+        source: https://iciam2027.org/call-for-abstracts/
 
   # SIAM has announced no Annual Meeting for 2027 (the year of ICIAM 2027); AN28 is the next one.
   - title: SIAM AN

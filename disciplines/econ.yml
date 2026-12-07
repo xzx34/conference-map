@@ -201,7 +201,7 @@ series:
     confs:
       - year: 2027
         id: sfs-cavalcade-2027
-        checked: 2026-12-03
+        checked: 2026-12-07
         link: https://sfs.org/sfs-cavalcade-north-america-2027/
         date: May 18-21, 2027
         place: University of Notre Dame, Notre Dame, Indiana, USA
@@ -253,7 +253,7 @@ series:
     confs:
       - year: 2027
         id: eaa-2027
-        checked: 2026-12-03
+        checked: 2026-12-07
         link: https://eaa-online.org/congress-2027/
         date: May 26-28, 2027
         place: University of Turin, Turin, Italy
@@ -451,7 +451,7 @@ series:
     confs:
       - year: 2027
         id: emac-2027
-        checked: 2026-12-03
+        checked: 2026-12-07
         link: https://emac2027.org/
         date: May 25-28, 2027
         place: Luiss Guido Carli University, Rome, Italy

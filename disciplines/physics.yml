@@ -47,8 +47,10 @@ series:
         date: January 4-8, 2026
         place: Phoenix Convention Center, Phoenix, Arizona, USA
         source: https://aas.org/meetings/aas247
+      # Regular abstracts closed on 5 October 2026 and late abstracts on 26 October 2026 (https://aas.org/meetings/aas249/abstracts).
       - year: 2027
         id: aas-winter-2027
+        checked: 2026-12-07
         link: https://aas.org/meetings/aas249
         date: January 10-14, 2027
         place: Salt Palace Convention Center, Salt Lake City, Utah, USA
