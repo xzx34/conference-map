@@ -28,6 +28,7 @@ series:
         source: https://www.aps.org/about/news/2026/01/largest-conference-denver-online-march
       - year: 2027
         id: aps-summit-2027
+        checked: 2026-12-07
         link: https://www.aps.org/events/2027/summit
         date: April 11-16, 2027
         place: Georgia World Congress Center, Atlanta, Georgia, USA
@@ -205,8 +206,10 @@ series:
     tier: 2
     link: https://indico.cern.ch/event/1622375/
     confs:
+      # The Indico dates page could not be opened directly. Its search result lists abstract submission as closed on 2026-09-30: https://indico.cern.ch/event/1622375/page/41198-important-dates
       - year: 2027
         id: qm-2027
+        checked: 2026-12-07
         link: https://indico.cern.ch/event/1622375/
         date: March 21-27, 2027
         place: Jeju International Convention Center, Jeju, South Korea
@@ -242,8 +245,10 @@ series:
         date: May 17-21, 2026
         place: Charlotte Convention Center, Charlotte, North Carolina, USA
         source: https://www.optica.org/events/global_calendar/events/2026/charlotte_convention_center/
+      # Regular submissions are closed. No postdeadline paper submission date was found: https://cleoconference.org/2027-call-for-papers/
       - year: 2027
         id: cleo-2027
+        checked: 2026-12-07
         link: https://www.cleoconference.org/
         date: May 2-7, 2027
         place: Long Beach Convention & Entertainment Center, Long Beach, California, USA

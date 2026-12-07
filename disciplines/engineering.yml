@@ -170,8 +170,10 @@ series:
         date: June 7-12, 2026
         place: Thomas M. Menino Convention and Exhibition Center, Boston, Massachusetts, USA
         source: https://ims-ieee.org/about-ims/past-and-future-ims
+      # Paper deadlines are 2026-12-08 for RFSA/RFTT and 2027-01-06 for RFIC. No time zone was found: https://ims-ieee.org/authortools2027
       - year: 2027
         id: ims-2027
+        checked: 2026-12-07
         link: https://ims-ieee.org/ims2027-sanantonio
         date: May 23-28, 2027
         place: Henry B. Gonzalez Convention Center, San Antonio, Texas, USA

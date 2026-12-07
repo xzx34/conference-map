@@ -64,6 +64,7 @@ series:
         source: https://jointmathematicsmeetings.org/meetings/national/jmm2026/jmm2026-home
       - year: 2027
         id: jmm-2027
+        checked: 2026-12-07
         link: https://jointmathematicsmeetings.org/meetings/national/jmm2027/jmm2027-home
         date: January 12-15, 2027
         place: Chicago, Illinois, USA

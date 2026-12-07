@@ -335,8 +335,10 @@ series:
         date: May 17-21, 2026
         place: MECC Maastricht, Maastricht, Netherlands
         source: https://www.setac.org/discover-events/global-meetings/setac-europe-36th-annual-meeting.html
+      # Poster-only abstracts close on 2027-01-15. The call gives no time zone and the submission portal could not be opened: https://www.setac.org/discover-events/global-meetings/setac-europe-37th-annual-meeting/programme/abstract-submission.html
       - year: 2027
         id: setac-europe-2027
+        checked: 2026-12-07
         link: https://www.setac.org/discover-events/global-meetings/setac-europe-37th-annual-meeting.html
         date: April 25-29, 2027
         place: Palexpo, Geneva, Switzerland
@@ -439,6 +441,7 @@ series:
         source: https://www.aag.org/events/aag2026/
       - year: 2027
         id: aag-2027
+        checked: 2026-12-07
         link: https://www.aag.org/events/aag2027/
         date: February 8-12, 2027
         place: New York Hilton Midtown, New York, USA

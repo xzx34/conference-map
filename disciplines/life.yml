@@ -111,8 +111,10 @@ series:
         date: March 7-10, 2026
         place: Gaylord National Harbor Resort and Convention Center, National Harbor, Maryland, USA
         source: https://www.asbmb.org/annual-meeting/2026
+      # 2026-12-07: a change proposed by GPT was not confirmed on its source, so it was not made: the quote from https://www.asbmb.org/annual-meeting/travel-awards/undergraduate-faculty/ is too short to check. The checker had said: ASBMB’s Undergraduate Faculty Travel Award page identifies the 202
       - year: 2027
         id: asbmb-2027
+        checked: 2026-12-07
         link: https://www.asbmb.org/annual-meeting
         date: April 3-6, 2027
         place: John B. Hynes Veterans Memorial Convention Center, Boston, Massachusetts, USA
