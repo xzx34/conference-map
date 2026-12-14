@@ -28,8 +28,10 @@ series:
         date: December 7-11, 2026
         place: Moscone Center, San Francisco, California, USA
         source: https://www.agu.org/annual-meeting
+      # AGU27 abstracts close in August 2027; no day is listed: https://www.agu.org/meetings/all-meetings/agu27
       - year: 2027
         id: agu-2027
+        checked: 2026-12-14
         link: https://www.agu.org/agu27
         date: December 13-17, 2027
         place: Washington, D.C., USA
@@ -366,10 +368,17 @@ series:
         source: https://www.setac.org/discover-events/global-meetings/setac-north-america-47th-annual-meeting.html
       - year: 2027
         id: setac-na-2027
+        checked: 2026-12-14
         link: https://www.setac.org/discover-events/global-meetings/setac-north-america-48th-annual-meeting.html
         date: November 1-4, 2027
         place: Long Beach Convention and Entertainment Center, Long Beach, California, USA
-        source: https://www.setac.org/discover-events/global-meetings/setac-north-america-48th-annual-meeting.html
+        timezone: America/Los_Angeles
+        timeline:
+          - abstract_deadline: '2027-06-02 17:00:00'
+            comment: Abstract submission (free)
+          - abstract_deadline: '2027-06-09 17:00:00'
+            comment: Abstract submission ($50 fee)
+        source: https://www.setac.org/discover-events/global-meetings/setac-north-america-48th-annual-meeting/general-info/important-dates.html
       - year: 2028
         id: setac-na-2028
         link: https://www.setac.org/discover-events/ems-event-calendar/setac-north-america-49th-annual-meeting.html

@@ -116,8 +116,10 @@ series:
         source: https://www.hematology.org/meetings/annual-meeting/abstracts/call-for-abstracts
       # 2027: from the "save the date" page of the ASH 2026 Program-at-a-Glance, linked from
       # hematology.org/Meetings/Annual-Meeting/Meeting-and-Presenter-Resources/Meeting-Resources.
+      # The official call for abstracts still covers the 2026 meeting: https://www.hematology.org/meetings/annual-meeting/abstracts/call-for-abstracts
       - year: 2027
         id: ash-2027
+        checked: 2026-12-14
         link: https://www.hematology.org/meetings/annual-meeting
         date: December 4-7, 2027
         place: San Diego, California, USA
@@ -142,8 +144,10 @@ series:
           - abstract_deadline: '2026-06-08 18:00:00'
             comment: Abstract submission (extended deadline)
         source: https://professional.heart.org/en/-/media/PHD-Files/Meetings/Scientific-Sessions/2026/Abstract-docs/AHA26-General-Abstract-Submission-Guidelines-2026.pdf
+      # January 4, 2027 is the deadline for session ideas; no abstract deadline is listed: https://professional.heart.org/en/meetings/scientific-sessions
       - year: 2027
         id: aha-2027
+        checked: 2026-12-14
         link: https://professional.heart.org/en/meetings/scientific-sessions
         date: November 5-8, 2027
         place: Thomas M. Menino Convention & Exhibition Center, Boston, Massachusetts, USA

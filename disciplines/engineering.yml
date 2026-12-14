@@ -53,8 +53,10 @@ series:
           - deadline: '2026-07-19 23:59:59'
             comment: Paper submission (extended from July 16, per ieee-iedm.org/submission-details)
         source: https://ieee-iedm.org/wp-content/uploads/2026/07/IEDM-2026-Call-for-Papers-FINAL.pdf
+      # The paper submission deadlines are still for IEDM 2026: https://ieee-iedm.org/submission-details/
       - year: 2027
         id: iedm-2027
+        checked: 2026-12-14
         link: https://ieee-iedm.org/about/future-conferences/
         date: December 4-8, 2027
         place: Hilton San Francisco Union Square, San Francisco, California, USA
@@ -226,12 +228,18 @@ series:
         date: December 15-18, 2026
         place: Hilton Hawaiian Village, Honolulu, Hawaii, USA
         source: https://cdc2026.ieeecss.org/
+      # CDC-only initial papers are due March 31, 2027; no time zone is stated for that track: https://cdc2027.ieeecss.org/events/initial-submissions-cdc
       - year: 2027
         id: cdc-2027
+        checked: 2026-12-14
         link: https://cdc2027.ieeecss.org/
         date: December 14-17, 2027
         place: Lisbon Congress Center, Lisbon, Portugal
-        source: https://cdc2027.ieeecss.org/
+        timezone: America/Los_Angeles
+        timeline:
+          - deadline: '2027-03-17 23:59:00'
+            comment: Joint L-CSS and CDC paper submission
+        source: https://ieeecss.org/publication/ieee-control-systems-letters/author-information
 
   - title: ACC
     description: American Control Conference

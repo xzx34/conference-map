@@ -83,8 +83,10 @@ series:
         date: December 12-15, 2026
         place: San Diego Convention Center, San Diego, California, USA
         source: https://www.ascb.org/cellbio2026/
+      # The 2027 meeting page lists dates and venue but no abstract deadline: https://www.ascb.org/cellbio2027/
       - year: 2027
         id: cellbio-2027
+        checked: 2026-12-14
         link: https://www.ascb.org/meetings-events/future-ascb-meetings/
         date: December 11-14, 2027
         place: Philadelphia, Pennsylvania, USA

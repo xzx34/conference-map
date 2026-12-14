@@ -135,8 +135,10 @@ series:
         date: November 2-6, 2026
         place: Hilton Chicago, Chicago, Illinois, USA
         source: https://engage.aps.org/dpp/meetings/annual-meeting
+      # The DPP abstract submission page still covers the 2026 meeting: https://engage.aps.org/dpp/meetings/annual-meeting/abstract-submission
       - year: 2027
         id: dpp-2027
+        checked: 2026-12-14
         link: https://www.aps.org/events/2027/division-plasma-physics-meeting-2027
         date: November 15-19, 2027
         place: Louisville, Kentucky, USA
