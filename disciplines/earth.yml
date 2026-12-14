@@ -160,8 +160,10 @@ series:
         date: October 11-14, 2026
         place: Colorado Convention Center, Denver, Colorado, USA
         source: https://www.geosociety.org/news/media-invitation-gsa-connects-2026-cover-the-conversations-shaping-the-future-of-earth-science
+      # No time zone is stated for early abstract decisions (18 May 2027) or the regular abstract deadline (5 August 2027) at https://connects.geosociety.org/
       - year: 2027
         id: gsa-2027
+        checked: 2026-12-14
         link: https://connects.geosociety.org/future-meetings
         date: October 17-20, 2027
         place: Montréal, Quebec, Canada

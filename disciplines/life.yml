@@ -160,8 +160,10 @@ series:
     society: International Union of Biochemistry and Molecular Biology
     link: https://iubmb.org/
     confs:
+      # The abstract deadline is 12 February 2027; no time zone is stated at https://www.iubmbcongress2027.co.za/abstracts/
       - year: 2027
         id: iubmb-2027
+        checked: 2026-12-14
         link: https://www.iubmbcongress2027.co.za/
         date: September 19-23, 2027
         place: Cape Town International Convention Centre, Cape Town, South Africa
@@ -182,8 +184,10 @@ series:
         date: October 20-24, 2026
         place: Palais des Congrès de Montréal, Montreal, Quebec, Canada
         source: https://www.ashg.org/publications-news/press-releases/ashg-2026-press-registration-announcement/
+      # The exhibitor rules list 18 May 2027 as tentative for scientific abstracts and give no time zone: https://www.ashg.org/wp-content/uploads/2026/06/2027ASHG-Exhibitor-Rules-Regs.pdf#page=41
       - year: 2027
         id: ashg-2027
+        checked: 2026-12-14
         link: https://ashgmeeting.ashg.org/
         date: October 26-30, 2027
         place: Nashville, Tennessee, USA
@@ -289,8 +293,10 @@ series:
     society: European Federation of Immunological Societies
     link: https://www.efis.org/events/eci
     confs:
+      # The abstract deadline is 15 March 2027; no time zone is stated at https://eci2027.org/call-for-abstracts/
       - year: 2027
         id: eci-2027
+        checked: 2026-12-14
         link: https://eci2027.org/
         date: September 5-8, 2027
         place: Fortezza da Basso, Florence, Italy

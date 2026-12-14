@@ -57,8 +57,10 @@ series:
         date: October 23-27, 2026
         place: IFEMA Madrid, Madrid, Spain
         source: https://www.esmo.org/meeting-calendar/esmo-congress-2026
+      # 2026-12-14: a change proposed by GPT was not confirmed on its source, so it was not made: The official ESMO Congress 2027 abstracts URL opened, but only the footer was readable. I could not verify either deadline (11 May or 3 August 2027 at 14:00 UTC) on a current official page.
       - year: 2027
         id: esmo-2027
+        checked: 2026-12-14
         link: https://www.esmo.org/meeting-calendar/esmo-congress-2027
         date: September 17-21, 2027
         place: Fira Barcelona Gran Via, Barcelona, Spain
@@ -244,8 +246,10 @@ series:
           - abstract_deadline: '2026-04-01 18:00:00'
             comment: General abstract submission
         source: https://www.easd.org/annual-meeting/easd-2026/scientific-submissions/
+      # No 2027 abstract submission deadline was found on the EASD meeting page: https://www.easd.org/annual-meeting/easd-2027/
       - year: 2027
         id: easd-2027
+        checked: 2026-12-14
         link: https://www.easd.org/annual-meeting/easd-2027/
         date: September 20-24, 2027
         place: HUNGEXPO Budapest Congress and Exhibition Centre, Budapest, Hungary
@@ -353,8 +357,10 @@ series:
         date: October 17-20, 2026
         place: Barcelona, Spain
         source: https://web.archive.org/web/20260922175849/https://ueg.eu/week
+      # 2026-12-14: a change proposed by GPT was not confirmed on its source, so it was not made: UEG explicitly gives both 2027 deadlines and labels each one CEST. The dates and times match. The Europe/Copenhagen identifier is consistent with CEST on those dates, but UEG does not explicitly name 
       - year: 2027
         id: ueg-2027
+        checked: 2026-12-14
         link: https://ueg.eu/week
         date: October 16-19, 2027
         place: Bella Center, Copenhagen, Denmark

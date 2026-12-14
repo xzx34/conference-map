@@ -143,8 +143,10 @@ series:
         date: September 20-24, 2026
         place: FYCMA, Málaga, Spain
         source: https://www.ecoc2026.org/ECOC2026
+      # Regular and demo papers are due 25 April 2027; no time zone is stated at https://ecoc2027.org/important-dates/
       - year: 2027
         id: ecoc-2027
+        checked: 2026-12-14
         link: https://www.ecocexhibition.com/future-dates/
         date: October 10-14, 2027
         place: MiCo Milano Convention Centre, Milan, Italy
