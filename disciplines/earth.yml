@@ -264,8 +264,10 @@ series:
         date: September 6-11, 2026
         place: Jaarbeurs, Utrecht, Netherlands
         source: https://www.ems2026.eu/about/updates/call-for-abstracts.html
+      # Abstracts are due 2027-03-24. The timeline gives no time zone for this deadline. https://www.ems2027.eu/about/timeline.html
       - year: 2027
         id: ems-2027
+        checked: 2026-12-14
         link: https://www.ems2027.eu/
         date: September 5-10, 2027
         place: Auditorium Maximum, Jagiellonian University, Kraków, Poland

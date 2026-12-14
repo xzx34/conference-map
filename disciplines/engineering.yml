@@ -200,8 +200,10 @@ series:
         date: July 19-23, 2026
         place: Palais des congrès de Montréal, Montréal, Quebec, Canada
         source: https://pes-gm.org/2026-montreal/
+      # Paper submissions closed on 2026-11-13. https://pes-gm.org/2027-san-francisco/2027-call-for-papers/
       - year: 2027
         id: ieee-pes-gm-2027
+        checked: 2026-12-14
         link: https://pes-gm.org/2027-san-francisco/
         date: July 25-29, 2027
         place: San Francisco, California, USA

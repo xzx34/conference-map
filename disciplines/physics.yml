@@ -174,8 +174,11 @@ series:
     society: European Physical Society, High Energy and Particle Physics Division
     link: https://eps-hepp.web.cern.ch/
     confs:
+      # The conference site lists a 2027-07-26 start, while Indico lists 2027-07-25. https://www.eps-hep2027.eu/registration.html and https://indico.cern.ch/event/1748914/overview
+      # Abstract submissions close on 2027-04-29. The conference site gives no deadline time zone and the Indico call could not be opened. https://www.eps-hep2027.eu/registration.html
       - year: 2027
         id: eps-hep-2027
+        checked: 2026-12-14
         link: https://indico.cern.ch/event/1748914/
         date: July 26-30, 2027
         place: University of Bucharest, Bucharest, Romania

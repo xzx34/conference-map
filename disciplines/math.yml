@@ -109,7 +109,7 @@ series:
     confs:
       - year: 2027
         id: iciam-2027
-        checked: 2026-12-07
+        checked: 2026-12-14
         link: https://iciam2027.org/
         date: July 12-16, 2027
         place: World Forum, The Hague, Netherlands
@@ -166,8 +166,10 @@ series:
     society: Mathematical Optimization Society
     link: https://www.mathopt.org/
     confs:
+      # Contributed talk abstracts are due 2027-01-15 and invited talks are due 2027-03-01. No deadline time zone was found. https://ismp2027.mathopt.nl/
       - year: 2027
         id: ismp-2027
+        checked: 2026-12-14
         link: https://ismp2027.mathopt.nl/
         date: July 25-30, 2027
         place: Amsterdam, Netherlands

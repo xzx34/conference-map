@@ -333,6 +333,7 @@ series:
     confs:
       - year: 2027
         id: fems-micro-2027
+        checked: 2026-12-14
         link: https://www.femsmicro.org/
         date: July 5-8, 2027
         place: GR - Ljubljana Exhibition and Convention Centre, Ljubljana, Slovenia
@@ -359,8 +360,10 @@ series:
         date: July 18-22, 2026
         place: Ottawa, Ontario, Canada
         source: https://aspb.org/wp-content/uploads/2026/03/ASPB-26_ASPBNews-Q2_v3_Web.pdf
+      # Independent abstract proposals close on 2027-01-08. The call gives no time zone and the linked submission portal could not be opened. https://plantbiology.aspb.org/submit-a-proposal-or-abstract/
       - year: 2027
         id: plant-biology-2027
+        checked: 2026-12-14
         link: https://plantbiology.aspb.org/
         date: July 31-August 3, 2027
         place: Albuquerque Convention Center, Albuquerque, New Mexico, USA
